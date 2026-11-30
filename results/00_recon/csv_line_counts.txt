@@ -1,0 +1,10 @@
+# raw: wc -l M04_Resources/data/*.csv  (run 2026-11-30T16:29:54Z)
+  136613 M04_Resources/data/billing.csv
+      34 M04_Resources/data/departments.csv
+  255613 M04_Resources/data/diagnoses.csv
+  138689 M04_Resources/data/encounters.csv
+   40521 M04_Resources/data/patients.csv
+  126378 M04_Resources/data/procedures.csv
+     319 M04_Resources/data/providers.csv
+      13 M04_Resources/data/specialties.csv
+  698180 total
