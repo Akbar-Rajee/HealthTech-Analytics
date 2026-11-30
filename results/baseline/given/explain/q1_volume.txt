@@ -1,0 +1,22 @@
+measured plan
+GroupAggregate  (cost=19639.42..22179.64 rows=26280 width=44) (actual time=325.566..391.887 rows=864 loops=1)
+  Group Key: sp.specialty_name, ((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date), e.visit_type
+  Buffers: shared hit=1562, temp read=770 written=772
+  ->  Sort  (cost=19639.42..19986.14 rows=138688 width=32) (actual time=325.520..370.543 rows=138688 loops=1)
+        Sort Key: sp.specialty_name, ((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date), e.visit_type, e.patient_id
+        Sort Method: external merge  Disk: 6160kB
+        Buffers: shared hit=1562, temp read=770 written=772
+        ->  Hash Join  (cost=1.27..4472.94 rows=138688 width=32) (actual time=0.026..74.087 rows=138688 loops=1)
+              Hash Cond: (e.specialty_id = sp.specialty_id)
+              Buffers: shared hit=1553
+              ->  Seq Scan on encounters e  (cost=0.00..2938.88 rows=138688 width=22) (actual time=0.003..9.783 rows=138688 loops=1)
+                    Buffers: shared hit=1552
+              ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.008..0.009 rows=12 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on specialties sp  (cost=0.00..1.12 rows=12 width=18) (actual time=0.002..0.004 rows=12 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=138
+Planning Time: 0.472 ms
+Execution Time: 392.837 ms

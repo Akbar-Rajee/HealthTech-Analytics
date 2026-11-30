@@ -1,0 +1,10 @@
+factor 10.8: 10 full copies plus 0.800 of the rows
+specialties         12 rows (not scaled)
+departments         33 rows (not scaled)
+providers          318 rows (not scaled)
+patients       445,265 rows
+encounters   1,497,830 rows
+diagnoses    2,765,591 rows
+procedures   1,366,897 rows
+billing      1,477,421 rows
+written to data\scaled\x10.8\data

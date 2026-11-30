@@ -1,0 +1,24 @@
+plan only, not executed: timeout after 120 s
+Sort  (cost=32370528353.67..32370528353.70 rows=12 width=62)
+  Sort Key: (round(((100.0 * (count(*) FILTER (WHERE (SubPlan 2)))::numeric) / (count(*))::numeric), 2)) DESC
+  ->  GroupAggregate  (cost=40811.76..32370528353.45 rows=12 width=62)
+        Group Key: sp.specialty_name
+        ->  Gather Merge  (cost=40811.76..75819.83 rows=300585 width=26)
+              Workers Planned: 2
+              ->  Sort  (cost=39811.73..40124.84 rows=125244 width=26)
+                    Sort Key: sp.specialty_name
+                    ->  Hash Join  (cost=1.27..26207.58 rows=125244 width=26)
+                          Hash Cond: (e.specialty_id = sp.specialty_id)
+                          ->  Parallel Seq Scan on encounters e  (cost=0.00..25761.44 rows=125244 width=16)
+                                Filter: ((discharge_date IS NOT NULL) AND (discharge_disposition <> ALL ('{expired,planned_readmission}'::text[])) AND (visit_type = 'inpatient'::text))
+                          ->  Hash  (cost=1.12..1.12 rows=12 width=18)
+                                ->  Seq Scan on specialties sp  (cost=0.00..1.12 rows=12 width=18)
+        SubPlan 1
+          ->  Seq Scan on encounters r  (cost=0.00..53845.75 rows=1 width=0)
+                Filter: ((encounter_id <> e.encounter_id) AND (admission_date > e.discharge_date) AND (patient_id = e.patient_id) AND (visit_type = 'inpatient'::text) AND (admission_date <= (e.discharge_date + 30)))
+        SubPlan 2
+          ->  Seq Scan on encounters r_1  (cost=0.00..53845.75 rows=1 width=0)
+                Filter: ((encounter_id <> e.encounter_id) AND (admission_date > e.discharge_date) AND (patient_id = e.patient_id) AND (visit_type = 'inpatient'::text) AND (admission_date <= (e.discharge_date + 30)))
+JIT:
+  Functions: 28
+  Options: Inlining true, Optimization true, Expressions true, Deforming true

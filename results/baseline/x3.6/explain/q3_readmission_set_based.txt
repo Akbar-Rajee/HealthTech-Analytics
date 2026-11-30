@@ -1,0 +1,52 @@
+measured plan
+Sort  (cost=47705.12..47705.15 rows=12 width=62) (actual time=330.660..330.665 rows=12 loops=1)
+  Sort Key: (round(((100.0 * (count(i_1.encounter_id))::numeric) / (count(*))::numeric), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=167 read=10877, temp read=306 written=306
+  CTE index_discharges
+    ->  Seq Scan on encounters e  (cost=0.00..12943.89 rows=99798 width=16) (actual time=0.020..111.110 rows=96296 loops=1)
+          Filter: ((discharge_date IS NOT NULL) AND (discharge_disposition <> ALL ('{expired,planned_readmission}'::text[])) AND (visit_type = 'inpatient'::text))
+          Rows Removed by Filter: 402981
+          Buffers: shared hit=97 read=5423
+  ->  HashAggregate  (cost=34760.75..34761.02 rows=12 width=62) (actual time=330.620..330.630 rows=12 loops=1)
+        Group Key: sp.specialty_name
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=164 read=10877, temp read=306 written=306
+        ->  Hash Left Join  (cost=32436.30..34715.84 rows=5988 width=18) (actual time=272.043..312.548 rows=96296 loops=1)
+              Hash Cond: (i.encounter_id = i_1.encounter_id)
+              Buffers: shared hit=164 read=10877, temp read=306 written=306
+              ->  Hash Join  (cost=1.27..2264.75 rows=5988 width=18) (actual time=0.050..27.475 rows=96296 loops=1)
+                    Hash Cond: (i.specialty_id = sp.specialty_id)
+                    Buffers: shared hit=1 read=1, temp read=306 written=1
+                    ->  CTE Scan on index_discharges i  (cost=0.00..1995.96 rows=99798 width=8) (actual time=0.022..9.622 rows=96296 loops=1)
+                          Buffers: shared read=1, temp read=306 written=1
+                    ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.011..0.011 rows=12 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on specialties sp  (cost=0.00..1.12 rows=12 width=18) (actual time=0.004..0.005 rows=12 loops=1)
+                                Buffers: shared hit=1
+              ->  Hash  (cost=32432.53..32432.53 rows=200 width=4) (actual time=271.979..271.981 rows=5246 loops=1)
+                    Buckets: 8192 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 249kB
+                    Buffers: shared hit=163 read=10876, temp written=305
+                    ->  HashAggregate  (cost=32430.53..32432.53 rows=200 width=4) (actual time=270.047..270.900 rows=5246 loops=1)
+                          Group Key: i_1.encounter_id
+                          Batches: 1  Memory Usage: 481kB
+                          Buffers: shared hit=163 read=10876, temp written=305
+                          ->  Hash Join  (cost=13031.54..32392.07 rows=15384 width=4) (actual time=73.720..267.860 rows=5660 loops=1)
+                                Hash Cond: (i_1.patient_id = r.patient_id)
+                                Join Filter: ((r.encounter_id <> i_1.encounter_id) AND (r.admission_date > i_1.discharge_date) AND (r.admission_date <= (i_1.discharge_date + 30)))
+                                Rows Removed by Join Filter: 234086
+                                Buffers: shared hit=163 read=10876, temp written=305
+                                ->  CTE Scan on index_discharges i_1  (cost=0.00..1995.96 rows=99798 width=12) (actual time=0.000..142.404 rows=96296 loops=1)
+                                      Buffers: shared hit=97 read=5422, temp written=305
+                                ->  Hash  (cost=11706.58..11706.58 rows=105997 width=12) (actual time=73.146..73.146 rows=105737 loops=1)
+                                      Buckets: 131072  Batches: 1  Memory Usage: 5568kB
+                                      Buffers: shared hit=66 read=5454
+                                      ->  Seq Scan on encounters r  (cost=0.00..11706.58 rows=105997 width=12) (actual time=0.004..56.273 rows=105737 loops=1)
+                                            Filter: (visit_type = 'inpatient'::text)
+                                            Rows Removed by Filter: 393540
+                                            Buffers: shared hit=66 read=5454
+Planning:
+  Buffers: shared hit=193
+Planning Time: 0.646 ms
+Execution Time: 331.286 ms

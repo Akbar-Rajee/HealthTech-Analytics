@@ -1,0 +1,28 @@
+label = given
+===== q1_volume (budget 900s, 3 warm runs) =====
+warm 1: 0.347 s server, 0.6 s wall
+warm 2: 0.368 s server, 0.6 s wall
+warm 3: 0.343 s server, 0.6 s wall
+cold: 0.370 s server, 0.7 s wall
+
+===== q2_diagnosis_procedure_pairs (budget 900s, 3 warm runs) =====
+warm 1: 0.629 s server, 1.0 s wall
+warm 2: 0.559 s server, 0.8 s wall
+warm 3: 0.570 s server, 0.9 s wall
+cold: 0.584 s server, 0.9 s wall
+
+===== q3_readmission_naive (budget 120s, 1 warm runs) =====
+warm 1: timeout after 120 s after 120.3 s
+
+===== q3_readmission_set_based (budget 900s, 3 warm runs) =====
+warm 1: 0.082 s server, 0.5 s wall
+warm 2: 0.071 s server, 0.4 s wall
+warm 3: 0.069 s server, 0.4 s wall
+cold: 0.083 s server, 0.5 s wall
+
+===== q4_revenue (budget 900s, 3 warm runs) =====
+warm 1: 0.112 s server, 0.4 s wall
+warm 2: 0.108 s server, 0.4 s wall
+warm 3: 0.120 s server, 0.4 s wall
+cold: 0.144 s server, 0.7 s wall
+

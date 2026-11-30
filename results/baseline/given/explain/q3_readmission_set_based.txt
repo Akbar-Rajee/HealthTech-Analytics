@@ -1,0 +1,52 @@
+measured plan
+Sort  (cost=11225.86..11225.89 rows=12 width=62) (actual time=75.459..75.464 rows=12 loops=1)
+  Sort Key: (round(((100.0 * (count(i_1.encounter_id))::numeric) / (count(*))::numeric), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3108
+  CTE index_discharges
+    ->  Seq Scan on encounters e  (cost=0.00..3632.32 rows=27566 width=16) (actual time=0.005..24.655 rows=26706 loops=1)
+          Filter: ((discharge_date IS NOT NULL) AND (discharge_disposition <> ALL ('{expired,planned_readmission}'::text[])) AND (visit_type = 'inpatient'::text))
+          Rows Removed by Filter: 111982
+          Buffers: shared hit=1552
+  ->  HashAggregate  (cost=7593.05..7593.32 rows=12 width=62) (actual time=75.423..75.432 rows=12 loops=1)
+        Group Key: sp.specialty_name
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=3105
+        ->  Hash Left Join  (cost=6951.00..7580.65 rows=1654 width=18) (actual time=61.811..71.193 rows=26706 loops=1)
+              Hash Cond: (i.encounter_id = i_1.encounter_id)
+              Buffers: shared hit=3105
+              ->  Hash Join  (cost=1.27..626.49 rows=1654 width=18) (actual time=0.033..6.253 rows=26706 loops=1)
+                    Hash Cond: (i.specialty_id = sp.specialty_id)
+                    Buffers: shared hit=2
+                    ->  CTE Scan on index_discharges i  (cost=0.00..551.32 rows=27566 width=8) (actual time=0.007..1.918 rows=26706 loops=1)
+                          Buffers: shared hit=1
+                    ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.011..0.011 rows=12 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on specialties sp  (cost=0.00..1.12 rows=12 width=18) (actual time=0.004..0.005 rows=12 loops=1)
+                                Buffers: shared hit=1
+              ->  Hash  (cost=6947.23..6947.23 rows=200 width=4) (actual time=61.744..61.745 rows=1551 loops=1)
+                    Buckets: 2048 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 71kB
+                    Buffers: shared hit=3103
+                    ->  HashAggregate  (cost=6945.23..6947.23 rows=200 width=4) (actual time=61.449..61.594 rows=1551 loops=1)
+                          Group Key: i_1.encounter_id
+                          Batches: 1  Memory Usage: 145kB
+                          Buffers: shared hit=3103
+                          ->  Hash Join  (cost=3651.63..6936.93 rows=3320 width=4) (actual time=20.928..61.041 rows=1682 loops=1)
+                                Hash Cond: (i_1.patient_id = r.patient_id)
+                                Join Filter: ((r.encounter_id <> i_1.encounter_id) AND (r.admission_date > i_1.discharge_date) AND (r.admission_date <= (i_1.discharge_date + 30)))
+                                Rows Removed by Join Filter: 67645
+                                Buffers: shared hit=3103
+                                ->  CTE Scan on index_discharges i_1  (cost=0.00..551.32 rows=27566 width=12) (actual time=0.001..31.221 rows=26706 loops=1)
+                                      Buffers: shared hit=1551
+                                ->  Hash  (cost=3285.60..3285.60 rows=29282 width=12) (actual time=20.692..20.693 rows=29470 loops=1)
+                                      Buckets: 32768  Batches: 1  Memory Usage: 1523kB
+                                      Buffers: shared hit=1552
+                                      ->  Seq Scan on encounters r  (cost=0.00..3285.60 rows=29282 width=12) (actual time=0.004..16.283 rows=29470 loops=1)
+                                            Filter: (visit_type = 'inpatient'::text)
+                                            Rows Removed by Filter: 109218
+                                            Buffers: shared hit=1552
+Planning:
+  Buffers: shared hit=193
+Planning Time: 0.577 ms
+Execution Time: 75.794 ms

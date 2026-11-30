@@ -1,0 +1,6 @@
+query,status,warm_runs,median_warm_s,min_warm_s,max_warm_s,cold_s
+q1_volume,ok,3,1.362,1.355,1.516,1.323
+q2_diagnosis_procedure_pairs,ok,3,1.08,1.008,1.193,1.094
+q3_readmission_naive,timeout after 120 s,0,,,,
+q3_readmission_set_based,ok,3,0.292,0.283,0.293,0.297
+q4_revenue,ok,3,0.29,0.265,0.313,0.32
