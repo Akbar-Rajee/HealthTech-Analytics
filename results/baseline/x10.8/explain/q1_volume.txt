@@ -1,26 +1,26 @@
 measured plan
-GroupAggregate  (cost=273249.45..296176.80 rows=26280 width=44) (actual time=3843.971..4546.159 rows=864 loops=1)
+GroupAggregate  (cost=273249.45..296176.80 rows=26280 width=44) (actual time=4967.572..5813.915 rows=864 loops=1)
   Group Key: sp.specialty_name, ((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date), e.visit_type
   Buffers: shared hit=42 read=16368, temp read=16598 written=16629
-  ->  Sort  (cost=273249.45..276994.02 rows=1497830 width=32) (actual time=3843.555..4323.874 rows=1497830 loops=1)
+  ->  Sort  (cost=273249.45..276994.02 rows=1497830 width=32) (actual time=4966.939..5544.148 rows=1497830 loops=1)
         Sort Key: sp.specialty_name, ((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date), e.visit_type, e.patient_id
         Sort Method: external merge  Disk: 66400kB
         Buffers: shared hit=42 read=16368, temp read=16598 written=16629
-        ->  Hash Join  (cost=1.27..47933.71 rows=1497830 width=32) (actual time=9.760..693.225 rows=1497830 loops=1)
+        ->  Hash Join  (cost=1.27..47933.71 rows=1497830 width=32) (actual time=11.843..883.932 rows=1497830 loops=1)
               Hash Cond: (e.specialty_id = sp.specialty_id)
               Buffers: shared hit=33 read=16368
-              ->  Seq Scan on encounters e  (cost=0.00..31378.30 rows=1497830 width=22) (actual time=0.027..110.124 rows=1497830 loops=1)
+              ->  Seq Scan on encounters e  (cost=0.00..31378.30 rows=1497830 width=22) (actual time=0.032..145.476 rows=1497830 loops=1)
                     Buffers: shared hit=32 read=16368
-              ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=9.710..9.711 rows=12 loops=1)
+              ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=11.786..11.787 rows=12 loops=1)
                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
                     Buffers: shared hit=1
-                    ->  Seq Scan on specialties sp  (cost=0.00..1.12 rows=12 width=18) (actual time=9.688..9.692 rows=12 loops=1)
+                    ->  Seq Scan on specialties sp  (cost=0.00..1.12 rows=12 width=18) (actual time=11.764..11.768 rows=12 loops=1)
                           Buffers: shared hit=1
 Planning:
   Buffers: shared hit=138
-Planning Time: 0.376 ms
+Planning Time: 0.413 ms
 JIT:
   Functions: 16
   Options: Inlining false, Optimization false, Expressions true, Deforming true
-  Timing: Generation 0.779 ms, Inlining 0.000 ms, Optimization 0.430 ms, Emission 9.287 ms, Total 10.496 ms
-Execution Time: 4566.246 ms
+  Timing: Generation 0.894 ms, Inlining 0.000 ms, Optimization 0.488 ms, Emission 11.329 ms, Total 12.711 ms
+Execution Time: 5843.693 ms

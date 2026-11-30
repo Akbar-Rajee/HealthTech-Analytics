@@ -121,13 +121,13 @@ as: what the clinical schema costs today, before any reporting layer exists.
 | default (3.6x) | 499,277 | q3 readmission, correlated | timeout at 120 s | not run |
 | default (3.6x) | 499,277 | q3 readmission, set-based | 0.292 s | 0.297 s |
 | default (3.6x) | 499,277 | q4 revenue | 0.290 s | 0.320 s |
-| 3x default (10.8x) | 1,497,830 | q1 volume | 4.426 s | 4.210 s |
-| 3x default (10.8x) | 1,497,830 | q2 diagnosis + procedure | 4.357 s | 4.092 s |
+| 3x default (10.8x) | 1,497,830 | q1 volume | 5.605 s | 5.615 s |
+| 3x default (10.8x) | 1,497,830 | q2 diagnosis + procedure | 5.146 s | 4.954 s |
 | 3x default (10.8x) | 1,497,830 | q3 readmission, correlated | timeout at 120 s | not run |
-| 3x default (10.8x) | 1,497,830 | q3 readmission, set-based | 0.828 s | 0.842 s |
-| 3x default (10.8x) | 1,497,830 | q4 revenue | 0.918 s | 0.930 s |
+| 3x default (10.8x) | 1,497,830 | q3 readmission, set-based | 0.908 s | 0.853 s |
+| 3x default (10.8x) | 1,497,830 | q4 revenue | 0.918 s | 0.953 s |
 
-Three warm runs at the given and default scales, two at 3x default. Raw output,
+Three warm runs at every scale, plus one cold run. Raw output,
 plans and server settings are in `results/baseline/<label>/`.
 
 The clinical schema misses the 1 s warm budget for two of the four questions at
