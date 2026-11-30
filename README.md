@@ -1,1 +1,151 @@
-# HealthTech-Analytics-Reporting-Layer-Engagement-Data-Modeling-Star-Schema-Design-
+# HealthTech Analytics reporting layer
+
+A separate reporting layer over HealthTech's clinical extract, built so Dr. Efua
+Mensah's four leadership questions can be answered without touching the clinical
+database. This repository currently holds the phase 1 baseline: the extract
+loaded unchanged into PostgreSQL 16, and the four questions timed against the
+clinical schema as it is.
+
+## Prerequisites
+
+- Docker with Compose
+- Python 3.11 or newer (standard library only)
+- About 6 GB of free disk for the database volume, the scaled extracts and the
+  baseline output
+
+## Quick start
+
+```bash
+cp .env.example .env          # then change POSTGRES_PASSWORD
+docker compose up -d --wait
+./scripts/load_clinical.sh M04_Resources
+python measure.py --label given --warm 3
+```
+
+`./run_all.sh` runs those last three steps in order.
+
+The database listens on `127.0.0.1:5433` by default, so it does not collide with
+a local PostgreSQL on 5432. Credentials come from `.env`, which is never
+committed.
+
+## Loading the extract
+
+`scripts/load_clinical.sh` takes any directory that contains a `data/`
+subdirectory with the eight CSVs, mounts the repository read-only inside the
+container, and runs the given `schema.sql` and `load.sql` unmodified from that
+directory. The given `load.sql` reads `data/*.csv` relative to its working
+directory, which is why the script sets the working directory rather than
+rewriting paths.
+
+```bash
+./scripts/load_clinical.sh M04_Resources      # the extract as given
+./scripts/load_clinical.sh data/scaled/x3.6   # a scaled extract
+```
+
+`schema.sql` drops and recreates the `clinical` schema, so every load starts
+clean. Load times from `\timing` are printed by `load.sql` itself.
+
+Neither file is edited: they are given resources.
+
+## Scaling the data
+
+`scale_up.py` grows the extract by copying every row `factor` times with fresh
+ids and remapping patient and encounter references consistently, so the
+relationships and the defects survive the copy. Dates are not shifted, so every
+copy covers the same 24 months and only volume changes. The dimension tables
+(specialties, departments, providers) stay at their real size.
+
+```bash
+python scale_up.py --factor 3.6    # writes data/scaled/x3.6/data/*.csv
+python scale_up.py --factor 10.8   # three times the default factor
+```
+
+The default factor is 3.6, which turns the 138,688 given encounters into about
+500,000, the production scale the brief describes. Three times that factor is
+about 1.5 million encounters, the size the design has to survive next year.
+Scaled data lives under `data/` and is not committed.
+
+`docker-compose.yml`, `.env.example`, `scale_up.py`, `measure.py`, this README
+and the baseline queries are reconstructions. The brief describes them as
+provided, but only `schema.sql`, `load.sql` and the CSVs arrived in the bundle.
+
+## Measuring
+
+```bash
+python measure.py --label given --warm 3            # the extract as given
+python measure.py --label x3.6 --warm 3
+python measure.py --label x10.8 --warm 2
+```
+
+The harness runs each query in `sql/baseline/` several times warm and once cold,
+takes the median of the warm runs, and writes the raw `psql` output, the
+`EXPLAIN (ANALYZE, BUFFERS)` plan, a one-row-per-query `summary.csv` and the
+server settings and row counts to `results/baseline/<label>/`.
+
+Cold means the database was restarted first, so shared buffers are empty. The
+host page cache is not dropped, which makes the cold figure optimistic. That
+limit is stated in `meta.txt` and in every document that quotes a cold number.
+
+A query file can carry its own budget with `-- measure-timeout: <seconds>`, and
+a query that exceeds it is recorded as a timeout with a plan-only EXPLAIN rather
+than dropped.
+
+## Repository map
+
+```
+docker-compose.yml        PostgreSQL 16, default settings, credentials from .env
+.env.example              the variables compose reads
+run_all.sh                bring up, load the given extract, measure
+scale_up.py               grow the extract, defects included
+measure.py                warm and cold timing harness
+scripts/load_clinical.sh  run the given schema and load scripts unmodified
+sql/baseline/             the four questions against the clinical schema
+results/baseline/         raw timing output, plans, server metadata
+M04_Resources/            the given extract, schema and load script (read-only)
+```
+
+## Baseline results
+
+The table below is filled from `results/baseline/<label>/summary.csv`. Read it
+as: what the clinical schema costs today, before any reporting layer exists.
+
+| scale | encounters | query | median warm | cold |
+|---|---|---|---|---|
+| given | 138,688 | q1 volume | 0.347 s | 0.370 s |
+| given | 138,688 | q2 diagnosis + procedure | 0.570 s | 0.584 s |
+| given | 138,688 | q3 readmission, correlated | timeout at 120 s | not run |
+| given | 138,688 | q3 readmission, set-based | 0.071 s | 0.083 s |
+| given | 138,688 | q4 revenue | 0.112 s | 0.144 s |
+| default (3.6x) | 499,277 | q1 volume | 1.362 s | 1.323 s |
+| default (3.6x) | 499,277 | q2 diagnosis + procedure | 1.080 s | 1.094 s |
+| default (3.6x) | 499,277 | q3 readmission, correlated | timeout at 120 s | not run |
+| default (3.6x) | 499,277 | q3 readmission, set-based | 0.292 s | 0.297 s |
+| default (3.6x) | 499,277 | q4 revenue | 0.290 s | 0.320 s |
+| 3x default (10.8x) | 1,497,830 | q1 volume | 4.426 s | 4.210 s |
+| 3x default (10.8x) | 1,497,830 | q2 diagnosis + procedure | 4.357 s | 4.092 s |
+| 3x default (10.8x) | 1,497,830 | q3 readmission, correlated | timeout at 120 s | not run |
+| 3x default (10.8x) | 1,497,830 | q3 readmission, set-based | 0.828 s | 0.842 s |
+| 3x default (10.8x) | 1,497,830 | q4 revenue | 0.918 s | 0.930 s |
+
+Three warm runs at the given and default scales, two at 3x default. Raw output,
+plans and server settings are in `results/baseline/<label>/`.
+
+The clinical schema misses the 1 s warm budget for two of the four questions at
+the default scale, and for all four at 3x default. The literal readmission query
+does not finish at any scale within 120 s: its plan runs one sequential scan of
+`encounters` per index discharge (see
+`results/baseline/given/explain/q3_readmission_naive.txt`). The same definition
+written as a join finishes in 71 ms at the given scale.
+
+## Known limitations
+
+- The extract is a sample whose ids and dates are synthetic; timings are valid
+  for shape and volume, not for any particular hospital's hardware.
+- Cold timings restart the container but do not evict the host page cache, so
+  they understate a genuinely cold start.
+- The readmission query exists in two spellings in `sql/baseline/`: the literal
+  correlated form, which is kept as evidence of the cost, and a set-based form
+  with the same definition, which is the one measured against the latency
+  budget. The two spellings are the same definition, not two definitions.
+- The timeout figures are lower bounds: the query was cancelled at 120 s, so it
+  took at least that long, and the true cost is not measured.
