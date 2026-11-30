@@ -1,0 +1,5 @@
+ inpatient_encounters | open_no_discharge | discharge_before_admission | died | planned | transferred | left_against_advice | usable_index_discharges 
+----------------------+-------------------+----------------------------+------+---------+-------------+---------------------+-------------------------
+                29470 |               450 |                         41 |  595 |    1754 |        1725 |                1131 |                   26665
+(1 row)
+

@@ -1,0 +1,278 @@
+===== 01_monthly_coverage =====
+ first_month | last_month | months_present | smallest_month | average_month | largest_month 
+-------------+------------+----------------+----------------+---------------+---------------
+ 2024-09-01  | 2026-08-01 |             24 |           5286 |          5779 |          6055
+(1 row)
+
+
+===== 02_encounter_duplicates =====
+ duplicate_groups | rows_in_groups 
+------------------+----------------
+              658 |           1317
+(1 row)
+
+ exact_duplicate_groups | rows_in_groups 
+------------------------+----------------
+                    252 |            504
+(1 row)
+
+
+===== 03_diagnosis_duplicates =====
+ duplicate_groups | rows_in_groups 
+------------------+----------------
+             2100 |           4200
+(1 row)
+
+
+===== 04_procedure_duplicates =====
+ duplicate_groups | rows_in_groups 
+------------------+----------------
+                0 |               
+(1 row)
+
+
+===== 05_primary_diagnosis_multiplicity =====
+ exactly_one_primary | more_than_one_primary | extra_primary_rows | encounters_with_no_diagnosis_row 
+---------------------+-----------------------+--------------------+----------------------------------
+              134367 |                  1515 |               1517 |                             2806
+(1 row)
+
+
+===== 06_child_coverage =====
+ encounters | without_diagnosis | without_procedure | without_billing | without_diagnosis_or_billing 
+------------+-------------------+-------------------+-----------------+------------------------------
+     138688 |              2806 |             54152 |            2806 |                         2806
+(1 row)
+
+
+===== 07_procedure_coverage_by_visit_type =====
+ visit_type | encounters | without_procedure | without_procedure_pct 
+------------+------------+-------------------+-----------------------
+ emergency  |      28542 |             11142 |                  39.0
+ inpatient  |      29470 |             10954 |                  37.2
+ outpatient |      80676 |             32056 |                  39.7
+(3 rows)
+
+
+===== 08_icd10_format =====
+ distinct_codes_as_written | distinct_codes_without_dots | codes_with_more_than_one_spelling 
+---------------------------+-----------------------------+-----------------------------------
+                        37 |                          20 |                                17
+(1 row)
+
+ bare_code | spellings |     examples      
+-----------+-----------+-------------------
+ B509      |         2 | B50.9, B509
+ C50911    |         2 | C50.911, C50911
+ D571      |         2 | D57.1, D571
+ E119      |         2 | E11.9, E119
+ E785      |         2 | E78.5, E785
+ F329      |         2 | F32.9, F329
+ I509      |         2 | I50.9, I509
+ I639      |         2 | I63.9, I639
+ J189      |         2 | J18.9, J189
+ J449      |         2 | J44.9, J449
+ J45909    |         2 | J45.909, J45909
+ K3580     |         2 | K35.80, K3580
+ N183      |         2 | N18.3, N183
+ N390      |         2 | N39.0, N390
+ R079      |         2 | R07.9, R079
+ S72001A   |         2 | S72.001A, S72001A
+ Z3800     |         2 | Z38.00, Z3800
+(17 rows)
+
+
+===== 09_diagnosis_timing =====
+ diagnosis_rows | before_admission | after_discharge | undated 
+----------------+------------------+-----------------+---------
+         255612 |                0 |             314 |       0
+(1 row)
+
+
+===== 10_procedure_timing =====
+ procedure_rows | before_admission | after_discharge | undated 
+----------------+------------------+-----------------+---------
+         126377 |                0 |             159 |       0
+(1 row)
+
+
+===== 11_stay_validity =====
+ visit_type | encounters | discharge_before_admission | open_stay | same_day | multi_day | no_admission_date 
+------------+------------+----------------------------+-----------+----------+-----------+-------------------
+ emergency  |      28542 |                         37 |       115 |     5262 |     23128 |                 0
+ inpatient  |      29470 |                         41 |       450 |     5150 |     23829 |                 0
+ outpatient |      80676 |                        102 |         0 |    80574 |         0 |                 0
+(3 rows)
+
+
+===== 12_department_availability =====
+   month    | encounters | without_department 
+------------+------------+--------------------
+ 2024-09-01 |       5523 |               5523
+ 2024-10-01 |       5833 |               5833
+ 2024-11-01 |       5624 |               5624
+ 2024-12-01 |       5995 |               5995
+ 2025-01-01 |       5930 |               5930
+ 2025-02-01 |       5318 |               5318
+ 2025-03-01 |       5837 |               5837
+ 2025-04-01 |       5809 |               5809
+ 2025-05-01 |       5847 |               5847
+ 2025-06-01 |       5718 |               5718
+ 2025-07-01 |       5842 |                  0
+ 2025-08-01 |       5795 |                  0
+ 2025-09-01 |       5598 |                  0
+ 2025-10-01 |       5994 |                  0
+ 2025-11-01 |       5755 |                  0
+ 2025-12-01 |       5894 |                  0
+ 2026-01-01 |       5918 |                  0
+ 2026-02-01 |       5286 |                  0
+ 2026-03-01 |       5929 |                  0
+ 2026-04-01 |       5709 |                  0
+ 2026-05-01 |       6055 |                  0
+ 2026-06-01 |       5710 |                  0
+ 2026-07-01 |       5939 |                  0
+ 2026-08-01 |       5830 |                  0
+(24 rows)
+
+ with_department | department_name_differs_from_specialty 
+-----------------+----------------------------------------
+           81254 |                                   2681
+(1 row)
+
+
+===== 13_billing_multiplicity =====
+ encounters_with_multiple_billing_rows | billing_rows_in_those | paid_in_those | paid_all_rows | most_rows_on_one_encounter 
+---------------------------------------+-----------------------+---------------+---------------+----------------------------
+                                   421 |                   842 |    1193568.44 |  183612932.65 |                          2
+(1 row)
+
+
+===== 14_billing_orphans =====
+ billing_rows_without_encounter |  charged  | paid 
+--------------------------------+-----------+------
+                            311 | 636177.56 | 0.00
+(1 row)
+
+
+===== 15_billing_signs =====
+      anomaly      | rows |   amount   
+-------------------+------+------------
+ negative charge   |  141 | -297981.30
+ paid above charge |  577 |  763755.79
+(2 rows)
+
+    payer_type     | payment_status | rows |  charged  |   paid   
+-------------------+----------------+------+-----------+----------
+ NHIS              | paid           |   33 | -39466.91 | 21200.87
+ NHIS              | partially_paid |   20 | -55451.45 | 31499.12
+ NHIS              | outstanding    |   12 | -16385.68 | 11916.28
+ corporate         | paid           |   11 | -16364.39 |  4665.62
+ private_insurance | paid           |    9 |  -3473.64 |  2592.74
+ corporate         | partially_paid |    8 | -23813.58 | 17079.14
+ self_pay          | paid           |    8 | -34049.47 | 29700.93
+ self_pay          | written_off    |    7 | -32960.30 | 26190.65
+ NHIS              | written_off    |    6 | -13603.80 | 12383.72
+ corporate         | written_off    |    6 | -17407.18 | 16042.61
+ private_insurance | outstanding    |    5 | -12262.38 |  7462.34
+ corporate         | outstanding    |    4 |  -6759.16 |  6703.20
+ private_insurance | partially_paid |    4 |  -3786.76 |  2476.19
+ self_pay          | partially_paid |    4 |  -3191.20 |  3137.82
+ private_insurance | written_off    |    3 | -10698.80 |  8984.08
+ self_pay          | outstanding    |    1 |  -8306.60 |  8306.60
+(16 rows)
+
+
+===== 16_payment_status_consistency =====
+ payment_status | rows  | paid_zero | paid_part_of_charge | paid_whole_charge | paid_above_charge |   charged    |    paid     
+----------------+-------+-----------+---------------------+-------------------+-------------------+--------------+-------------
+ outstanding    | 27444 |      4861 |               13546 |              9004 |                36 |  53618619.65 | 36782812.60
+ paid           | 54113 |      9056 |               27209 |             17759 |                98 | 104518459.25 | 72456762.18
+ partially_paid | 27947 |      4573 |               14069 |              8910 |               398 |  53815951.35 | 37398107.60
+ written_off    | 27108 |      4542 |               13599 |              8923 |                45 |  53321176.76 | 36975250.27
+(4 rows)
+
+
+===== 17_billing_dates =====
+ billing_rows_with_encounter | billed_before_admission | billed_after_discharge | fewest_days_from_admission | most_days_from_admission 
+-----------------------------+-------------------------+------------------------+----------------------------+--------------------------
+                      136301 |                       0 |                    175 |                          0 |                        0
+(1 row)
+
+
+===== 18_reference_gaps =====
+ encounters_with_unknown_patient | encounters_with_unknown_provider | procedures_with_unknown_provider 
+---------------------------------+----------------------------------+----------------------------------
+                              95 |                              240 |                                0
+(1 row)
+
+
+===== 19_patient_demographics =====
+ sex_as_recorded | patients 
+-----------------+----------
+ F               |     6713
+ M               |     6557
+ f               |     3511
+ m               |     3467
+ Female          |     3431
+ U               |     3403
+ 1               |     3375
+ <blank>         |     3372
+ Male            |     3354
+ 2               |     3337
+(10 rows)
+
+ patients | born_in_the_future | born_before_1900 | registered_before_birth | earliest_birth | latest_birth 
+----------+--------------------+------------------+-------------------------+----------------+--------------
+    40520 |                 24 |               70 |                    1645 | 1860-02-19     | 2027-09-28
+(1 row)
+
+
+===== 20_provider_activity =====
+ providers | inactive | encounters_under_inactive_provider | encounters_before_provider_hire | department_name_differs_from_specialty 
+-----------+----------+------------------------------------+---------------------------------+----------------------------------------
+       318 |       12 |                               5229 |                               0 |                                      0
+(1 row)
+
+
+===== 21_readmission_exposure =====
+ inpatient_encounters | open_no_discharge | discharge_before_admission | died | planned | transferred | left_against_advice | usable_index_discharges 
+----------------------+-------------------+----------------------------+------+---------+-------------+---------------------+-------------------------
+                29470 |               450 |                         41 |  595 |    1754 |        1725 |                1131 |                   26665
+(1 row)
+
+
+===== 22_billing_date_identity =====
+ billing_rows_with_encounter | billed_on_admission_date | billed_on_another_date 
+-----------------------------+--------------------------+------------------------
+                      136301 |                   136301 |                      0
+(1 row)
+
+
+===== 23_negative_charge_payments =====
+ negative_charge_rows | encounters |  charged   |   paid    | rows_whose_encounter_has_a_positive_charge 
+----------------------+------------+------------+-----------+--------------------------------------------
+                  141 |        140 | -297981.30 | 210341.91 |                                          0
+(1 row)
+
+
+===== 24_open_stay_recency =====
+ open_inpatient_stays | admitted_before_the_final_month | earliest_open_admission | latest_open_admission 
+----------------------+---------------------------------+-------------------------+-----------------------
+                  450 |                             312 | 2024-09-01              | 2026-08-31
+(1 row)
+
+
+===== 25_duplicate_encounter_content =====
+ encounters_in_duplicate_groups | diagnosis_rows | procedure_rows |  charged  
+--------------------------------+----------------+----------------+-----------
+                            504 |            460 |            221 | 482008.23
+(1 row)
+
+
+===== 26_icd10_split_share =====
+ primary_diagnoses | on_a_split_code | on_a_split_code_pct 
+-------------------+-----------------+---------------------
+            137399 |          117035 |                85.2
+(1 row)
+
+

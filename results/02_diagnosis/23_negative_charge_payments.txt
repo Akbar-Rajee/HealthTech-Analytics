@@ -1,0 +1,5 @@
+ negative_charge_rows | encounters |  charged   |   paid    | rows_whose_encounter_has_a_positive_charge 
+----------------------+------------+------------+-----------+--------------------------------------------
+                  141 |        140 | -297981.30 | 210341.91 |                                          0
+(1 row)
+

@@ -1,0 +1,5 @@
+ duplicate_groups | rows_in_groups 
+------------------+----------------
+             2100 |           4200
+(1 row)
+

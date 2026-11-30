@@ -1,0 +1,5 @@
+ billing_rows_with_encounter | billed_on_admission_date | billed_on_another_date 
+-----------------------------+--------------------------+------------------------
+                      136301 |                   136301 |                      0
+(1 row)
+

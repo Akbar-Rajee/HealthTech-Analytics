@@ -1,0 +1,5 @@
+ encounters_with_unknown_patient | encounters_with_unknown_provider | procedures_with_unknown_provider 
+---------------------------------+----------------------------------+----------------------------------
+                              95 |                              240 |                                0
+(1 row)
+

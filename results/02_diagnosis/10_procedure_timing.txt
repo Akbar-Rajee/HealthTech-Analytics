@@ -1,0 +1,5 @@
+ procedure_rows | before_admission | after_discharge | undated 
+----------------+------------------+-----------------+---------
+         126377 |                0 |             159 |       0
+(1 row)
+

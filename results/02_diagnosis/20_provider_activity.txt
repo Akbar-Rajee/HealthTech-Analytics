@@ -1,0 +1,5 @@
+ providers | inactive | encounters_under_inactive_provider | encounters_before_provider_hire | department_name_differs_from_specialty 
+-----------+----------+------------------------------------+---------------------------------+----------------------------------------
+       318 |       12 |                               5229 |                               0 |                                      0
+(1 row)
+

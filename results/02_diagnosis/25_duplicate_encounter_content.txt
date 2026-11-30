@@ -1,0 +1,5 @@
+ encounters_in_duplicate_groups | diagnosis_rows | procedure_rows |  charged  
+--------------------------------+----------------+----------------+-----------
+                            504 |            460 |            221 | 482008.23
+(1 row)
+

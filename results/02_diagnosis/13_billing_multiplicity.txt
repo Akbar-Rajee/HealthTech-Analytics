@@ -1,0 +1,5 @@
+ encounters_with_multiple_billing_rows | billing_rows_in_those | paid_in_those | paid_all_rows | most_rows_on_one_encounter 
+---------------------------------------+-----------------------+---------------+---------------+----------------------------
+                                   421 |                   842 |    1193568.44 |  183612932.65 |                          2
+(1 row)
+

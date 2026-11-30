@@ -1,0 +1,36 @@
+ billing_rows | billed_on_admission_date | billed_on_other_date 
+--------------+--------------------------+----------------------
+       136301 |                   136301 |                    0
+(1 row)
+
+ rows | smallest | median | largest  |   total   
+------+----------+--------+----------+-----------
+  577 |     0.54 | 469.31 | 44302.32 | 763755.79
+(1 row)
+
+ providers | department_name_differs 
+-----------+-------------------------
+       318 |                       0
+(1 row)
+
+      department_name       | department_rows | hospitals 
+----------------------------+-----------------+-----------
+ Cardiology                 |               3 |         3
+ Emergency Medicine         |               3 |         3
+ General Medicine           |               3 |         3
+ General Surgery            |               3 |         3
+ Nephrology                 |               3 |         3
+ Neurology                  |               2 |         2
+ Obstetrics and Gynaecology |               3 |         3
+ Oncology                   |               2 |         2
+ Orthopaedics               |               3 |         3
+ Paediatrics                |               3 |         3
+ Psychiatry                 |               2 |         2
+ Pulmonology                |               3 |         3
+(12 rows)
+
+ rows | negative_stay | same_day_stay 
+------+---------------+---------------
+  175 |           175 |             0
+(1 row)
+

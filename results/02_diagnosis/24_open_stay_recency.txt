@@ -1,0 +1,5 @@
+ open_inpatient_stays | admitted_before_the_final_month | earliest_open_admission | latest_open_admission 
+----------------------+---------------------------------+-------------------------+-----------------------
+                  450 |                             312 | 2024-09-01              | 2026-08-31
+(1 row)
+

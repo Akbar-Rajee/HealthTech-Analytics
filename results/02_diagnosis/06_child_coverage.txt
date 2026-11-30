@@ -1,0 +1,5 @@
+ encounters | without_diagnosis | without_procedure | without_billing | without_diagnosis_or_billing 
+------------+-------------------+-------------------+-----------------+------------------------------
+     138688 |              2806 |             54152 |            2806 |                         2806
+(1 row)
+

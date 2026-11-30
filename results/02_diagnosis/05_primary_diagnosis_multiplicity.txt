@@ -1,0 +1,5 @@
+ exactly_one_primary | more_than_one_primary | extra_primary_rows | encounters_with_no_diagnosis_row 
+---------------------+-----------------------+--------------------+----------------------------------
+              134367 |                  1515 |               1517 |                             2806
+(1 row)
+

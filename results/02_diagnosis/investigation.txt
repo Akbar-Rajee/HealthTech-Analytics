@@ -1,0 +1,111 @@
+ billing_null_encounter | encounter_null_patient | encounter_null_provider 
+------------------------+------------------------+-------------------------
+                      0 |                      0 |                       0
+(1 row)
+
+ billing_null_encounter 
+------------------------
+                      0
+(1 row)
+
+ encounters_null_patient 
+-------------------------
+                       0
+(1 row)
+
+ encounters_null_provider 
+--------------------------
+                        0
+(1 row)
+
+ encounter_id | rows 
+--------------+------
+      2000451 |    1
+      2000653 |    1
+      2001052 |    1
+      2001663 |    1
+      2001780 |    1
+(5 rows)
+
+ patient_id | rows 
+------------+------
+     999000 |    1
+     999009 |    1
+     999010 |    1
+     999017 |    1
+     999025 |    1
+(5 rows)
+
+ provider_id | rows 
+-------------+------
+        9001 |    1
+        9003 |    1
+        9004 |    2
+        9008 |    1
+        9010 |    1
+(5 rows)
+
+ min_days | max_days | billed_after_admission | billed_after_discharge_null_unsafe 
+----------+----------+------------------------+------------------------------------
+        0 |        0 |                      0 |                                175
+(1 row)
+
+ departments | specialties | matching_names 
+-------------+-------------+----------------
+          33 |          12 |             33
+(1 row)
+
+ with_department | department_name_differs 
+-----------------+-------------------------
+           81254 |                    2681
+(1 row)
+
+ duplicate_groups | groups_with_different_dates 
+------------------+-----------------------------
+             2100 |                           0
+(1 row)
+
+   month    | open_stays 
+------------+------------
+ 2024-09-01 |         13
+ 2024-10-01 |         11
+ 2024-11-01 |         16
+ 2024-12-01 |         15
+ 2025-01-01 |         17
+ 2025-02-01 |          9
+ 2025-03-01 |         18
+ 2025-04-01 |         13
+ 2025-05-01 |         14
+ 2025-06-01 |         15
+ 2025-07-01 |         18
+ 2025-08-01 |         14
+ 2025-09-01 |          8
+ 2025-10-01 |         16
+ 2025-11-01 |         10
+ 2025-12-01 |          9
+ 2026-01-01 |          9
+ 2026-02-01 |         10
+ 2026-03-01 |         11
+ 2026-04-01 |          9
+ 2026-05-01 |         20
+ 2026-06-01 |         20
+ 2026-07-01 |         17
+ 2026-08-01 |        138
+(24 rows)
+
+ visit_type | encounters 
+------------+------------
+ emergency  |        257
+ inpatient  |        270
+ outpatient |       2279
+(3 rows)
+
+ negative_charge_rows | encounter_also_has_positive_charge | encounters_touched 
+----------------------+------------------------------------+--------------------
+                  141 |                                  0 |                140
+(1 row)
+
+ERROR:  function round(double precision, integer) does not exist
+LINE 4:     round(percentile_cont(0.5) WITHIN GROUP (ORDER BY paid_a...
+            ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.

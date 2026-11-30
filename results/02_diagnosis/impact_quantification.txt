@@ -1,0 +1,46 @@
+ rows |  charged   |   paid    
+------+------------+-----------
+  141 | -297981.30 | 210341.91
+(1 row)
+
+ orphan_billing_encounters | unknown_patients | unknown_providers 
+---------------------------+------------------+-------------------
+                       309 |               92 |               218
+(1 row)
+
+ encounters_in_duplicate_groups | diagnosis_rows | procedure_rows |  charged  
+--------------------------------+----------------+----------------+-----------
+                            504 |            460 |            221 | 482008.23
+(1 row)
+
+ icd10_code | primary_diagnoses 
+------------+-------------------
+ C50.911    |              7258
+ I10        |              6857
+ A09        |              6772
+ O80        |              6735
+ S72.001A   |              6469
+ I50.9      |              6437
+ J44.9      |              6411
+ J18.9      |              6407
+ J45.909    |              6389
+ R07.9      |              6387
+(10 rows)
+
+ bare_code | primary_diagnoses | spellings 
+-----------+-------------------+-----------
+ C50911    |              7720 |         2
+ S72001A   |              6937 |         2
+ I509      |              6926 |         2
+ J449      |              6905 |         2
+ J189      |              6888 |         2
+ R079      |              6884 |         2
+ J45909    |              6860 |         2
+ I10       |              6857 |         1
+ N390      |              6849 |         2
+ D571      |              6847 |         2
+(10 rows)
+
+ERROR:  DISTINCT is not implemented for window functions
+LINE 8:         count(DISTINCT d2.icd10_code) OVER (PARTITION BY rep...
+                ^

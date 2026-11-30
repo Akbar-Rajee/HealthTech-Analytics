@@ -1,0 +1,5 @@
+ first_month | last_month | months_present | smallest_month | average_month | largest_month 
+-------------+------------+----------------+----------------+---------------+---------------
+ 2024-09-01  | 2026-08-01 |             24 |           5286 |          5779 |          6055
+(1 row)
+

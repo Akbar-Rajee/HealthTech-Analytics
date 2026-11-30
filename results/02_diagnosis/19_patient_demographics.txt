@@ -1,0 +1,19 @@
+ sex_as_recorded | patients 
+-----------------+----------
+ F               |     6713
+ M               |     6557
+ f               |     3511
+ m               |     3467
+ Female          |     3431
+ U               |     3403
+ 1               |     3375
+ <blank>         |     3372
+ Male            |     3354
+ 2               |     3337
+(10 rows)
+
+ patients | born_in_the_future | born_before_1900 | registered_before_birth | earliest_birth | latest_birth 
+----------+--------------------+------------------+-------------------------+----------------+--------------
+    40520 |                 24 |               70 |                    1645 | 1860-02-19     | 2027-09-28
+(1 row)
+

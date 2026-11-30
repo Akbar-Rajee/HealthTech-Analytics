@@ -1,0 +1,7 @@
+ visit_type | encounters | discharge_before_admission | open_stay | same_day | multi_day | no_admission_date 
+------------+------------+----------------------------+-----------+----------+-----------+-------------------
+ emergency  |      28542 |                         37 |       115 |     5262 |     23128 |                 0
+ inpatient  |      29470 |                         41 |       450 |     5150 |     23829 |                 0
+ outpatient |      80676 |                        102 |         0 |    80574 |         0 |                 0
+(3 rows)
+

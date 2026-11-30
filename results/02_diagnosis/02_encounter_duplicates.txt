@@ -1,0 +1,10 @@
+ duplicate_groups | rows_in_groups 
+------------------+----------------
+              658 |           1317
+(1 row)
+
+ exact_duplicate_groups | rows_in_groups 
+------------------------+----------------
+                    252 |            504
+(1 row)
+

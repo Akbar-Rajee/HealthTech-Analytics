@@ -1,0 +1,5 @@
+ billing_rows_without_encounter |  charged  | paid 
+--------------------------------+-----------+------
+                            311 | 636177.56 | 0.00
+(1 row)
+

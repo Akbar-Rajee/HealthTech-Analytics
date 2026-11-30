@@ -1,0 +1,26 @@
+      anomaly      | rows |   amount   
+-------------------+------+------------
+ negative charge   |  141 | -297981.30
+ paid above charge |  577 |  763755.79
+(2 rows)
+
+    payer_type     | payment_status | rows |  charged  |   paid   
+-------------------+----------------+------+-----------+----------
+ NHIS              | paid           |   33 | -39466.91 | 21200.87
+ NHIS              | partially_paid |   20 | -55451.45 | 31499.12
+ NHIS              | outstanding    |   12 | -16385.68 | 11916.28
+ corporate         | paid           |   11 | -16364.39 |  4665.62
+ private_insurance | paid           |    9 |  -3473.64 |  2592.74
+ corporate         | partially_paid |    8 | -23813.58 | 17079.14
+ self_pay          | paid           |    8 | -34049.47 | 29700.93
+ self_pay          | written_off    |    7 | -32960.30 | 26190.65
+ NHIS              | written_off    |    6 | -13603.80 | 12383.72
+ corporate         | written_off    |    6 | -17407.18 | 16042.61
+ private_insurance | outstanding    |    5 | -12262.38 |  7462.34
+ corporate         | outstanding    |    4 |  -6759.16 |  6703.20
+ private_insurance | partially_paid |    4 |  -3786.76 |  2476.19
+ self_pay          | partially_paid |    4 |  -3191.20 |  3137.82
+ private_insurance | written_off    |    3 | -10698.80 |  8984.08
+ self_pay          | outstanding    |    1 |  -8306.60 |  8306.60
+(16 rows)
+

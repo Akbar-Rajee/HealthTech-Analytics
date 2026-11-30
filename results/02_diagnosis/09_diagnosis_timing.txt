@@ -1,0 +1,5 @@
+ diagnosis_rows | before_admission | after_discharge | undated 
+----------------+------------------+-----------------+---------
+         255612 |                0 |             314 |       0
+(1 row)
+

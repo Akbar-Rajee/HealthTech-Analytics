@@ -1,0 +1,5 @@
+ billing_rows_with_encounter | billed_before_admission | billed_after_discharge | fewest_days_from_admission | most_days_from_admission 
+-----------------------------+-------------------------+------------------------+----------------------------+--------------------------
+                      136301 |                       0 |                    175 |                          0 |                        0
+(1 row)
+

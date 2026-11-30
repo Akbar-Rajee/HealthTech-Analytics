@@ -1,0 +1,7 @@
+ visit_type | encounters | without_procedure | without_procedure_pct 
+------------+------------+-------------------+-----------------------
+ emergency  |      28542 |             11142 |                  39.0
+ inpatient  |      29470 |             10954 |                  37.2
+ outpatient |      80676 |             32056 |                  39.7
+(3 rows)
+

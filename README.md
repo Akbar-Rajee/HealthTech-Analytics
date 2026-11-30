@@ -20,6 +20,7 @@ cp .env.example .env          # then change POSTGRES_PASSWORD
 docker compose up -d --wait
 ./scripts/load_clinical.sh M04_Resources
 python measure.py --label given --warm 3
+./scripts/run_diagnosis.sh
 ```
 
 `./run_all.sh` runs those last three steps in order.
@@ -99,8 +100,12 @@ run_all.sh                bring up, load the given extract, measure
 scale_up.py               grow the extract, defects included
 measure.py                warm and cold timing harness
 scripts/load_clinical.sh  run the given schema and load scripts unmodified
+scripts/run_diagnosis.sh  run every detection query and save the raw output
 sql/baseline/             the four questions against the clinical schema
+sql/diagnosis/            one detection query per data finding
 results/baseline/         raw timing output, plans, server metadata
+results/02_diagnosis/     raw detection output for the findings memo
+docs/findings.md          findings ranked by risk, with evidence and cleared items
 M04_Resources/            the given extract, schema and load script (read-only)
 ```
 
