@@ -103,8 +103,10 @@ scripts/load_clinical.sh  run the given schema and load scripts unmodified
 scripts/run_diagnosis.sh  run every detection query and save the raw output
 sql/baseline/             the four questions against the clinical schema
 sql/diagnosis/            one detection query per data finding
+sql/readmission/          the transfer sensitivity calculation for question 3
 results/baseline/         raw timing output, plans, server metadata
 results/02_diagnosis/     raw detection output for the findings memo
+results/readmission/      raw output of the transfer sensitivity calculation
 docs/findings.md          findings ranked by risk, with evidence and cleared items
 M04_Resources/            the given extract, schema and load script (read-only)
 ```

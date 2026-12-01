@@ -1,0 +1,21 @@
+ denom_primary | readmits_primary | rate_primary_pct | denom_sensitivity | readmits_sensitivity | rate_sensitivity_pct | transfer_index_stays | transfer_readmits 
+---------------+------------------+------------------+-------------------+----------------------+----------------------+----------------------+-------------------
+         24969 |             1459 |             5.84 |             26665 |                 1549 |                 5.81 |                 1696 |                90
+(1 row)
+
+       specialty_name       | denom_primary | readmits_primary | rate_primary_pct | denom_sensitivity | readmits_sensitivity | rate_sensitivity_pct | delta_pp 
+----------------------------+---------------+------------------+------------------+-------------------+----------------------+----------------------+----------
+ Neurology                  |          1628 |               92 |             5.65 |              1725 |                  100 |                 5.80 |    -0.15
+ General Surgery            |          1402 |               92 |             6.56 |              1504 |                  100 |                 6.65 |    -0.09
+ Cardiology                 |          1661 |              102 |             6.14 |              1771 |                  109 |                 6.15 |    -0.01
+ Nephrology                 |          2175 |              127 |             5.84 |              2328 |                  136 |                 5.84 |     0.00
+ Paediatrics                |          2441 |              119 |             4.88 |              2596 |                  126 |                 4.85 |     0.02
+ General Medicine           |          3024 |              173 |             5.72 |              3234 |                  184 |                 5.69 |     0.03
+ Obstetrics and Gynaecology |          1758 |               95 |             5.40 |              1878 |                  101 |                 5.38 |     0.03
+ Psychiatry                 |          1979 |              120 |             6.06 |              2116 |                  127 |                 6.00 |     0.06
+ Pulmonology                |          2170 |              128 |             5.90 |              2329 |                  136 |                 5.84 |     0.06
+ Oncology                   |          2659 |              163 |             6.13 |              2854 |                  173 |                 6.06 |     0.07
+ Emergency Medicine         |          2102 |              123 |             5.85 |              2253 |                  129 |                 5.73 |     0.13
+ Orthopaedics               |          1970 |              125 |             6.35 |              2077 |                  128 |                 6.16 |     0.18
+(12 rows)
+
