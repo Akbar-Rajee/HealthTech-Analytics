@@ -12,3 +12,12 @@ procedures = 126377
 billing = 136301
 encounters = 138436
 diagnoses = 253512
+===== 2026-12-01 09:18:35 building reporting_a =====
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+built reporting_a in 18 s
+readmit index = 24921
+bridge = 126377
+procedures = 126377
+diagnoses = 253512
+encounters = 138436
+billing = 136301

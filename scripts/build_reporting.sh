@@ -22,16 +22,19 @@ else
 fi
 echo "building $target"
 
+mkdir -p results/reporting
+log=results/reporting/build.log
+echo "===== $(date -u '+%Y-%m-%d %H:%M:%S') building $target =====" >> "$log"
+
 started=$(date +%s)
 psql_run -v build_schema="$target" -f /work/sql/reporting/schema.sql
 psql_run -v build_schema="$target" -f /work/sql/reporting/build.sql
-psql_run -v build_schema="$target" -f /work/sql/reporting/validate.sql
+psql_run -v build_schema="$target" -f /work/sql/reporting/validate.sql 2>&1 | tee -a "$log"
 psql_run -v build_schema="$target" -1 -f /work/sql/reporting/publish.sql
 finished=$(date +%s)
 
-mkdir -p results/reporting
 {
-    echo "===== $(date -u '+%Y-%m-%d %H:%M:%S') built $target in $((finished - started)) s ====="
+    echo "built $target in $((finished - started)) s"
     psql_run -c "SELECT 'encounters = ' || count(*) FROM $target.fact_encounter
 UNION ALL SELECT 'diagnoses = ' || count(*) FROM $target.fact_diagnosis
 UNION ALL SELECT 'procedures = ' || count(*) FROM $target.fact_procedure
