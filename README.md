@@ -122,12 +122,31 @@ run at each scale:
 | 3x default (10.8x) | 1,494,377 | q3 readmission | 0.002 s | 0.003 s |
 | 3x default (10.8x) | 1,494,377 | q4 revenue | 0.002 s | 0.003 s |
 
-The layer holds fewer encounters than the extract because the duplicate
-encounters are quarantined: 1,007 at 3.6x and 3,453 at 3x default. Answers are
-saved per scale in `results/reporting/<label>/answers/`.
+Every extract row is accounted for. `sql/reporting/audit.sql` runs after each
+build and writes this reconciliation to `results/reporting/build.log`:
 
-At the largest scale the layer rebuilds in 177 s after a 39 s load, so a nightly
-refresh fits comfortably inside a night. That cost is in
+| scale | encounters loaded | quarantined | in fact | diagnoses on duplicates | procedures on duplicates | billing excluded | paid excluded |
+|---|---|---|---|---|---|---|---|
+| given | 138,688 | 252 | 138,436 | 0 | 0 | 311 | 0.00 |
+| 3.6x | 499,277 | 1,007 | 498,270 | 489 | 226 | 1,180 | 312,562.07 |
+| 3x default | 1,497,830 | 3,453 | 1,494,377 | 1,791 | 827 | 4,025 | 1,166,012.91 |
+
+The quarantined encounters are exact duplicates of an earlier admission, keeping
+the lowest `encounter_id`: 1,007 extras across 851 duplicate groups at 3.6x, and
+3,453 across 2,615 at 3x default. Nothing is dropped for a quality reason; birth
+anomalies, negative charges and unknown patients are flagged or nulled and stay
+in the facts.
+
+Diagnoses and procedures attached to a quarantined encounter leave with it, and
+billing rows on it are quarantined separately. The revenue mart therefore totals
+the kept billing, not the raw extract: 662,385,509.41 of 662,698,071.48 at 3.6x,
+and 1,984,644,619.47 of 1,985,810,632.38 at 3x default. At the given scale every
+excluded billing row had zero paid, so the two totals matched exactly.
+
+Answers are saved per scale in `results/reporting/<label>/answers/`.
+
+At the largest scale the layer rebuilds in 177 to 192 s after a 39 s load, so a
+nightly refresh fits comfortably inside a night. That cost is in
 `results/reporting/build.log`.
 
 ## Repository map
@@ -146,7 +165,7 @@ sql/baseline/             the four questions against the clinical schema
 sql/diagnosis/            one detection query per data finding
 sql/readmission/          the transfer sensitivity calculation for question 3
 sql/design/               design-input queries: bridge size, provider exposure
-sql/reporting/            layer DDL, build, validation, publish and questions
+sql/reporting/            layer DDL, build, validation, audit, publish and questions
 results/baseline/         raw timing output, plans, server metadata
 results/02_diagnosis/     raw detection output for the findings memo
 results/readmission/      raw output of the transfer sensitivity calculation

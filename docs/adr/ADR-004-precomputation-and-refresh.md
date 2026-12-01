@@ -66,7 +66,8 @@ the default scale, where the clinical baseline already takes 5.6 s for q1.
 **Good.** Every refresh produces a complete, testable snapshot; readers never
 see a half-built layer; a failed validation leaves the previous build serving;
 the whole layer can be rebuilt from the extract in about four minutes at the
-largest measured scale (39 s load, 177 s build in `results/reporting/build.log`);
+largest measured scale (39 s load, 177 to 192 s build in
+`results/reporting/build.log`);
 rollback is a view flip, not a restore.
 
 **Bad.** Two copies of the marts exist during a build; the nightly job needs
