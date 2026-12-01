@@ -184,6 +184,7 @@ results/design/           raw output of the design-input queries
 results/reporting/        layer answers, timings and build log
 results/05_verify/        fresh-rebuild logs and before/after comparison
 docs/findings.md          findings ranked by risk, with evidence and cleared items
+docs/memo.md              one-page memo to Dr. Mensah
 docs/design.md            target ERD, grain table and refresh design
 docs/adr/                 decision records for the reporting layer
 M04_Resources/            the given extract, schema and load script (read-only)
