@@ -1,0 +1,100 @@
+ Container healthtech-pg16 Stopping 
+ Container healthtech-pg16 Stopped 
+ Container healthtech-pg16 Removing 
+ Container healthtech-pg16 Removed 
+ Network healthtech-analytics_default Removing 
+ Volume healthtech-analytics_pgdata Removing 
+ Network healthtech-analytics_default Removed 
+ Volume healthtech-analytics_pgdata Removed 
+ Volume healthtech-analytics_pgdata Creating 
+ Network healthtech-analytics_default Creating 
+ Volume healthtech-analytics_pgdata Created 
+ Network healthtech-analytics_default Created 
+ Container healthtech-pg16 Creating 
+ Container healthtech-pg16 Created 
+ Container healthtech-pg16 Starting 
+ Container healthtech-pg16 Started 
+DROP SCHEMA
+psql:/work/M04_Resources/schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+SET
+Time: 0.195 ms
+COPY 12
+Time: 4.646 ms
+COPY 33
+Time: 4.246 ms
+COPY 318
+Time: 5.908 ms
+COPY 159314
+Time: 714.942 ms
+COPY 499277
+Time: 2410.437 ms (00:02.410)
+COPY 924019
+Time: 5202.575 ms (00:05.203)
+COPY 456597
+Time: 2548.615 ms (00:02.549)
+COPY 493320
+Time: 2661.867 ms (00:02.662)
+ANALYZE
+Time: 1035.384 ms (00:01.035)
+ table_name  | count  
+-------------+--------
+ billing     | 493320
+ departments |     33
+ diagnoses   | 924019
+ encounters  | 499277
+ patients    | 159314
+ procedures  | 456597
+ providers   |    318
+ specialties |     12
+(8 rows)
+
+Time: 172.291 ms
+building reporting_a
+psql:/work/sql/reporting/schema.sql:7: NOTICE:  schema "reporting_a" does not exist, skipping
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+encounters_loaded|499277
+encounters_quarantined|1007
+encounters_quarantined_groups|851
+encounters_in_fact|498270
+diagnoses_loaded|924019
+diagnoses_on_quarantined|489
+diagnoses_duplicate_rows|7591
+diagnoses_in_fact|915944
+procedures_loaded|456597
+procedures_on_quarantined|226
+procedures_in_fact|456371
+billing_loaded|493320
+billing_quarantined_orphan|933
+billing_quarantined_duplicate|247
+billing_in_fact|492140
+billing_paid_loaded|662698071.48
+billing_paid_quarantined|312562.07
+billing_paid_in_fact|662385509.41
+revenue_mart_paid|662385509.41
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_a in 69 s
+readmit index = 89845
+bridge = 456371
+procedures = 456371
+diagnoses = 915944
+encounters = 498270
+billing = 492140

@@ -206,3 +206,77 @@ procedures = 1366070
 diagnoses = 2741111
 billing = 1473396
 encounters = 1494377
+===== 2026-12-01 10:42:48 building reporting_a =====
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+encounters_loaded|499277
+encounters_quarantined|1007
+encounters_quarantined_groups|851
+encounters_in_fact|498270
+diagnoses_loaded|924019
+diagnoses_on_quarantined|489
+diagnoses_duplicate_rows|7591
+diagnoses_in_fact|915944
+procedures_loaded|456597
+procedures_on_quarantined|226
+procedures_in_fact|456371
+billing_loaded|493320
+billing_quarantined_orphan|933
+billing_quarantined_duplicate|247
+billing_in_fact|492140
+billing_paid_loaded|662698071.48
+billing_paid_quarantined|312562.07
+billing_paid_in_fact|662385509.41
+revenue_mart_paid|662385509.41
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_a in 69 s
+readmit index = 89845
+bridge = 456371
+procedures = 456371
+diagnoses = 915944
+encounters = 498270
+billing = 492140
+===== 2026-12-01 10:46:56 building reporting_a =====
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+encounters_loaded|1497830
+encounters_quarantined|3453
+encounters_quarantined_groups|2615
+encounters_in_fact|1494377
+diagnoses_loaded|2765591
+diagnoses_on_quarantined|1791
+diagnoses_duplicate_rows|22709
+diagnoses_in_fact|2741111
+procedures_loaded|1366897
+procedures_on_quarantined|827
+procedures_in_fact|1366070
+billing_loaded|1477421
+billing_quarantined_orphan|3110
+billing_quarantined_duplicate|915
+billing_in_fact|1473396
+billing_paid_loaded|1985810632.38
+billing_paid_quarantined|1166012.91
+billing_paid_in_fact|1984644619.47
+revenue_mart_paid|1984644619.47
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_a in 210 s
+readmit index = 269314
+bridge = 1366070
+procedures = 1366070
+diagnoses = 2741111
+billing = 1473396
+encounters = 1494377

@@ -74,6 +74,18 @@ compared where the definition did not change.
 - The before numbers are the saved Phase 1 and Phase 2 runs on this machine and
   these settings, not re-run in this phase.
 
+## Independent clinical-side check
+
+The q1 and q4 answers were also recomputed from `clinical.*` alone, with only
+the documented duplicate and orphan exclusions carried over, and compared with
+the published layer at both scales (`sql/independent/`,
+`scripts/check_independent_answers.sh`). q4 matches row for row. q1 matches on
+every key and every encounter count; the patient count is short in the layer
+because 92 encounter patient ids have no row in `clinical.patients` and the
+fact's foreign key nulls them (95 specialty-month-visit-type groups, so 88 of
+864 rows at 3.6x and 89 at 10.8x differ). The comparison, the raw answers and
+the rebuild logs are in `results/05_verify/independent/summary.md`.
+
 ## Provided tests
 
 The brief and the working agreement refer to test scripts in the bundle.

@@ -1,0 +1,864 @@
+Cardiology|2024-09-01|emergency|799|799
+Cardiology|2024-09-01|inpatient|924|924
+Cardiology|2024-09-01|outpatient|2260|2250
+Cardiology|2024-10-01|emergency|805|805
+Cardiology|2024-10-01|inpatient|785|785
+Cardiology|2024-10-01|outpatient|2312|2302
+Cardiology|2024-11-01|emergency|869|869
+Cardiology|2024-11-01|inpatient|913|913
+Cardiology|2024-11-01|outpatient|2354|2343
+Cardiology|2024-12-01|emergency|867|867
+Cardiology|2024-12-01|inpatient|854|854
+Cardiology|2024-12-01|outpatient|2861|2838
+Cardiology|2025-01-01|emergency|720|720
+Cardiology|2025-01-01|inpatient|1047|1047
+Cardiology|2025-01-01|outpatient|2636|2625
+Cardiology|2025-02-01|emergency|741|741
+Cardiology|2025-02-01|inpatient|656|656
+Cardiology|2025-02-01|outpatient|2085|2074
+Cardiology|2025-03-01|emergency|923|923
+Cardiology|2025-03-01|inpatient|891|891
+Cardiology|2025-03-01|outpatient|2396|2353
+Cardiology|2025-04-01|emergency|760|760
+Cardiology|2025-04-01|inpatient|969|969
+Cardiology|2025-04-01|outpatient|2438|2394
+Cardiology|2025-05-01|emergency|985|985
+Cardiology|2025-05-01|inpatient|798|788
+Cardiology|2025-05-01|outpatient|2547|2537
+Cardiology|2025-06-01|emergency|883|883
+Cardiology|2025-06-01|inpatient|696|696
+Cardiology|2025-06-01|outpatient|2435|2435
+Cardiology|2025-07-01|emergency|773|773
+Cardiology|2025-07-01|inpatient|672|672
+Cardiology|2025-07-01|outpatient|2512|2501
+Cardiology|2025-08-01|emergency|783|783
+Cardiology|2025-08-01|inpatient|1145|1145
+Cardiology|2025-08-01|outpatient|2218|2177
+Cardiology|2025-09-01|emergency|864|864
+Cardiology|2025-09-01|inpatient|919|919
+Cardiology|2025-09-01|outpatient|2233|2223
+Cardiology|2025-10-01|emergency|910|910
+Cardiology|2025-10-01|inpatient|646|646
+Cardiology|2025-10-01|outpatient|2416|2416
+Cardiology|2025-11-01|emergency|910|910
+Cardiology|2025-11-01|inpatient|818|808
+Cardiology|2025-11-01|outpatient|2467|2456
+Cardiology|2025-12-01|emergency|888|888
+Cardiology|2025-12-01|inpatient|779|779
+Cardiology|2025-12-01|outpatient|2519|2497
+Cardiology|2026-01-01|emergency|754|754
+Cardiology|2026-01-01|inpatient|943|943
+Cardiology|2026-01-01|outpatient|2494|2473
+Cardiology|2026-02-01|emergency|648|648
+Cardiology|2026-02-01|inpatient|741|741
+Cardiology|2026-02-01|outpatient|2059|2048
+Cardiology|2026-03-01|emergency|834|822
+Cardiology|2026-03-01|inpatient|768|757
+Cardiology|2026-03-01|outpatient|2471|2449
+Cardiology|2026-04-01|emergency|830|830
+Cardiology|2026-04-01|inpatient|910|910
+Cardiology|2026-04-01|outpatient|2240|2240
+Cardiology|2026-05-01|emergency|795|795
+Cardiology|2026-05-01|inpatient|898|898
+Cardiology|2026-05-01|outpatient|2357|2336
+Cardiology|2026-06-01|emergency|916|916
+Cardiology|2026-06-01|inpatient|716|716
+Cardiology|2026-06-01|outpatient|2253|2253
+Cardiology|2026-07-01|emergency|907|907
+Cardiology|2026-07-01|inpatient|951|951
+Cardiology|2026-07-01|outpatient|2664|2619
+Cardiology|2026-08-01|emergency|894|884
+Cardiology|2026-08-01|inpatient|866|866
+Cardiology|2026-08-01|outpatient|2480|2459
+Emergency Medicine|2024-09-01|emergency|1145|1145
+Emergency Medicine|2024-09-01|inpatient|968|968
+Emergency Medicine|2024-09-01|outpatient|3241|3198
+Emergency Medicine|2024-10-01|emergency|1337|1316
+Emergency Medicine|2024-10-01|inpatient|1015|1015
+Emergency Medicine|2024-10-01|outpatient|3086|3055
+Emergency Medicine|2024-11-01|emergency|1033|1033
+Emergency Medicine|2024-11-01|inpatient|1123|1123
+Emergency Medicine|2024-11-01|outpatient|3433|3390
+Emergency Medicine|2024-12-01|emergency|1127|1127
+Emergency Medicine|2024-12-01|inpatient|1091|1091
+Emergency Medicine|2024-12-01|outpatient|3319|3319
+Emergency Medicine|2025-01-01|emergency|1249|1249
+Emergency Medicine|2025-01-01|inpatient|1072|1072
+Emergency Medicine|2025-01-01|outpatient|3322|3290
+Emergency Medicine|2025-02-01|emergency|1218|1196
+Emergency Medicine|2025-02-01|inpatient|894|894
+Emergency Medicine|2025-02-01|outpatient|2773|2740
+Emergency Medicine|2025-03-01|emergency|1165|1154
+Emergency Medicine|2025-03-01|inpatient|962|962
+Emergency Medicine|2025-03-01|outpatient|3066|3023
+Emergency Medicine|2025-04-01|emergency|1108|1107
+Emergency Medicine|2025-04-01|inpatient|1078|1078
+Emergency Medicine|2025-04-01|outpatient|3118|3097
+Emergency Medicine|2025-05-01|emergency|1117|1117
+Emergency Medicine|2025-05-01|inpatient|1048|1048
+Emergency Medicine|2025-05-01|outpatient|3278|3236
+Emergency Medicine|2025-06-01|emergency|1084|1084
+Emergency Medicine|2025-06-01|inpatient|1334|1334
+Emergency Medicine|2025-06-01|outpatient|2952|2952
+Emergency Medicine|2025-07-01|emergency|1178|1177
+Emergency Medicine|2025-07-01|inpatient|1200|1200
+Emergency Medicine|2025-07-01|outpatient|3105|3083
+Emergency Medicine|2025-08-01|emergency|1291|1291
+Emergency Medicine|2025-08-01|inpatient|1058|1058
+Emergency Medicine|2025-08-01|outpatient|3275|3221
+Emergency Medicine|2025-09-01|emergency|1139|1139
+Emergency Medicine|2025-09-01|inpatient|959|959
+Emergency Medicine|2025-09-01|outpatient|3458|3404
+Emergency Medicine|2025-10-01|emergency|1212|1191
+Emergency Medicine|2025-10-01|inpatient|1198|1198
+Emergency Medicine|2025-10-01|outpatient|3122|3101
+Emergency Medicine|2025-11-01|emergency|1016|1016
+Emergency Medicine|2025-11-01|inpatient|1006|1006
+Emergency Medicine|2025-11-01|outpatient|2753|2753
+Emergency Medicine|2025-12-01|emergency|1180|1169
+Emergency Medicine|2025-12-01|inpatient|1167|1167
+Emergency Medicine|2025-12-01|outpatient|3151|3141
+Emergency Medicine|2026-01-01|emergency|1250|1250
+Emergency Medicine|2026-01-01|inpatient|1061|1061
+Emergency Medicine|2026-01-01|outpatient|3069|2993
+Emergency Medicine|2026-02-01|emergency|1120|1120
+Emergency Medicine|2026-02-01|inpatient|988|988
+Emergency Medicine|2026-02-01|outpatient|3063|3030
+Emergency Medicine|2026-03-01|emergency|1156|1156
+Emergency Medicine|2026-03-01|inpatient|1097|1097
+Emergency Medicine|2026-03-01|outpatient|3429|3397
+Emergency Medicine|2026-04-01|emergency|1081|1081
+Emergency Medicine|2026-04-01|inpatient|1124|1113
+Emergency Medicine|2026-04-01|outpatient|3155|3134
+Emergency Medicine|2026-05-01|emergency|1123|1123
+Emergency Medicine|2026-05-01|inpatient|1302|1280
+Emergency Medicine|2026-05-01|outpatient|3499|3478
+Emergency Medicine|2026-06-01|emergency|1201|1180
+Emergency Medicine|2026-06-01|inpatient|1227|1227
+Emergency Medicine|2026-06-01|outpatient|2916|2905
+Emergency Medicine|2026-07-01|emergency|1048|1048
+Emergency Medicine|2026-07-01|inpatient|1095|1084
+Emergency Medicine|2026-07-01|outpatient|3345|3333
+Emergency Medicine|2026-08-01|emergency|1270|1259
+Emergency Medicine|2026-08-01|inpatient|1093|1082
+Emergency Medicine|2026-08-01|outpatient|3239|3228
+General Medicine|2024-09-01|emergency|1367|1367
+General Medicine|2024-09-01|inpatient|1453|1443
+General Medicine|2024-09-01|outpatient|3842|3768
+General Medicine|2024-10-01|emergency|1443|1421
+General Medicine|2024-10-01|inpatient|1612|1591
+General Medicine|2024-10-01|outpatient|4339|4315
+General Medicine|2024-11-01|emergency|1456|1445
+General Medicine|2024-11-01|inpatient|1597|1586
+General Medicine|2024-11-01|outpatient|4122|4058
+General Medicine|2024-12-01|emergency|1602|1591
+General Medicine|2024-12-01|inpatient|1579|1579
+General Medicine|2024-12-01|outpatient|4223|4169
+General Medicine|2025-01-01|emergency|1224|1224
+General Medicine|2025-01-01|inpatient|1729|1719
+General Medicine|2025-01-01|outpatient|4316|4293
+General Medicine|2025-02-01|emergency|1535|1515
+General Medicine|2025-02-01|inpatient|1266|1266
+General Medicine|2025-02-01|outpatient|4217|4197
+General Medicine|2025-03-01|emergency|1808|1798
+General Medicine|2025-03-01|inpatient|1613|1613
+General Medicine|2025-03-01|outpatient|4290|4279
+General Medicine|2025-04-01|emergency|1468|1468
+General Medicine|2025-04-01|inpatient|1698|1642
+General Medicine|2025-04-01|outpatient|4128|4096
+General Medicine|2025-05-01|emergency|1330|1330
+General Medicine|2025-05-01|inpatient|1654|1654
+General Medicine|2025-05-01|outpatient|4427|4406
+General Medicine|2025-06-01|emergency|1626|1605
+General Medicine|2025-06-01|inpatient|1654|1644
+General Medicine|2025-06-01|outpatient|4268|4226
+General Medicine|2025-07-01|emergency|1437|1426
+General Medicine|2025-07-01|inpatient|1717|1717
+General Medicine|2025-07-01|outpatient|4466|4444
+General Medicine|2025-08-01|emergency|1503|1503
+General Medicine|2025-08-01|inpatient|1427|1427
+General Medicine|2025-08-01|outpatient|4444|4381
+General Medicine|2025-09-01|emergency|1397|1387
+General Medicine|2025-09-01|inpatient|1675|1663
+General Medicine|2025-09-01|outpatient|4284|4231
+General Medicine|2025-10-01|emergency|1722|1712
+General Medicine|2025-10-01|inpatient|1661|1650
+General Medicine|2025-10-01|outpatient|4448|4372
+General Medicine|2025-11-01|emergency|1462|1462
+General Medicine|2025-11-01|inpatient|1439|1429
+General Medicine|2025-11-01|outpatient|4267|4194
+General Medicine|2025-12-01|emergency|1378|1356
+General Medicine|2025-12-01|inpatient|1385|1384
+General Medicine|2025-12-01|outpatient|4500|4438
+General Medicine|2026-01-01|emergency|1516|1505
+General Medicine|2026-01-01|inpatient|1483|1461
+General Medicine|2026-01-01|outpatient|4259|4204
+General Medicine|2026-02-01|emergency|1288|1288
+General Medicine|2026-02-01|inpatient|1478|1477
+General Medicine|2026-02-01|outpatient|3874|3841
+General Medicine|2026-03-01|emergency|1348|1348
+General Medicine|2026-03-01|inpatient|1588|1577
+General Medicine|2026-03-01|outpatient|4121|4068
+General Medicine|2026-04-01|emergency|1433|1433
+General Medicine|2026-04-01|inpatient|1730|1730
+General Medicine|2026-04-01|outpatient|4279|4237
+General Medicine|2026-05-01|emergency|1627|1617
+General Medicine|2026-05-01|inpatient|1258|1258
+General Medicine|2026-05-01|outpatient|4452|4378
+General Medicine|2026-06-01|emergency|1345|1345
+General Medicine|2026-06-01|inpatient|1583|1582
+General Medicine|2026-06-01|outpatient|4382|4341
+General Medicine|2026-07-01|emergency|1515|1494
+General Medicine|2026-07-01|inpatient|1435|1434
+General Medicine|2026-07-01|outpatient|4641|4598
+General Medicine|2026-08-01|emergency|1404|1404
+General Medicine|2026-08-01|inpatient|1660|1649
+General Medicine|2026-08-01|outpatient|4538|4486
+General Surgery|2024-09-01|emergency|644|644
+General Surgery|2024-09-01|inpatient|819|819
+General Surgery|2024-09-01|outpatient|1904|1904
+General Surgery|2024-10-01|emergency|876|876
+General Surgery|2024-10-01|inpatient|671|661
+General Surgery|2024-10-01|outpatient|2063|2041
+General Surgery|2024-11-01|emergency|590|590
+General Surgery|2024-11-01|inpatient|728|728
+General Surgery|2024-11-01|outpatient|2081|2059
+General Surgery|2024-12-01|emergency|744|744
+General Surgery|2024-12-01|inpatient|874|874
+General Surgery|2024-12-01|outpatient|2086|2044
+General Surgery|2025-01-01|emergency|716|716
+General Surgery|2025-01-01|inpatient|619|619
+General Surgery|2025-01-01|outpatient|1934|1934
+General Surgery|2025-02-01|emergency|724|724
+General Surgery|2025-02-01|inpatient|562|562
+General Surgery|2025-02-01|outpatient|1620|1610
+General Surgery|2025-03-01|emergency|706|706
+General Surgery|2025-03-01|inpatient|903|893
+General Surgery|2025-03-01|outpatient|1866|1864
+General Surgery|2025-04-01|emergency|540|540
+General Surgery|2025-04-01|inpatient|778|778
+General Surgery|2025-04-01|outpatient|1939|1929
+General Surgery|2025-05-01|emergency|666|666
+General Surgery|2025-05-01|inpatient|618|607
+General Surgery|2025-05-01|outpatient|2016|2016
+General Surgery|2025-06-01|emergency|552|552
+General Surgery|2025-06-01|inpatient|726|726
+General Surgery|2025-06-01|outpatient|2127|2116
+General Surgery|2025-07-01|emergency|719|719
+General Surgery|2025-07-01|inpatient|696|696
+General Surgery|2025-07-01|outpatient|1708|1708
+General Surgery|2025-08-01|emergency|704|703
+General Surgery|2025-08-01|inpatient|769|769
+General Surgery|2025-08-01|outpatient|1808|1797
+General Surgery|2025-09-01|emergency|639|639
+General Surgery|2025-09-01|inpatient|687|687
+General Surgery|2025-09-01|outpatient|2021|2021
+General Surgery|2025-10-01|emergency|774|774
+General Surgery|2025-10-01|inpatient|776|776
+General Surgery|2025-10-01|outpatient|2090|2068
+General Surgery|2025-11-01|emergency|563|563
+General Surgery|2025-11-01|inpatient|755|744
+General Surgery|2025-11-01|outpatient|2157|2157
+General Surgery|2025-12-01|emergency|760|759
+General Surgery|2025-12-01|inpatient|719|719
+General Surgery|2025-12-01|outpatient|1982|1981
+General Surgery|2026-01-01|emergency|715|715
+General Surgery|2026-01-01|inpatient|581|581
+General Surgery|2026-01-01|outpatient|1741|1730
+General Surgery|2026-02-01|emergency|608|608
+General Surgery|2026-02-01|inpatient|661|661
+General Surgery|2026-02-01|outpatient|1944|1944
+General Surgery|2026-03-01|emergency|659|659
+General Surgery|2026-03-01|inpatient|715|715
+General Surgery|2026-03-01|outpatient|1977|1945
+General Surgery|2026-04-01|emergency|507|507
+General Surgery|2026-04-01|inpatient|565|565
+General Surgery|2026-04-01|outpatient|2096|2074
+General Surgery|2026-05-01|emergency|819|809
+General Surgery|2026-05-01|inpatient|823|823
+General Surgery|2026-05-01|outpatient|2027|2027
+General Surgery|2026-06-01|emergency|542|542
+General Surgery|2026-06-01|inpatient|680|680
+General Surgery|2026-06-01|outpatient|1962|1931
+General Surgery|2026-07-01|emergency|668|668
+General Surgery|2026-07-01|inpatient|789|789
+General Surgery|2026-07-01|outpatient|2035|2015
+General Surgery|2026-08-01|emergency|835|835
+General Surgery|2026-08-01|inpatient|878|867
+General Surgery|2026-08-01|outpatient|2112|2112
+Nephrology|2024-09-01|emergency|1125|1125
+Nephrology|2024-09-01|inpatient|951|951
+Nephrology|2024-09-01|outpatient|2895|2884
+Nephrology|2024-10-01|emergency|1365|1365
+Nephrology|2024-10-01|inpatient|1216|1216
+Nephrology|2024-10-01|outpatient|3275|3244
+Nephrology|2024-11-01|emergency|1098|1088
+Nephrology|2024-11-01|inpatient|1042|1031
+Nephrology|2024-11-01|outpatient|3183|3128
+Nephrology|2024-12-01|emergency|1180|1180
+Nephrology|2024-12-01|inpatient|1046|1046
+Nephrology|2024-12-01|outpatient|3163|3153
+Nephrology|2025-01-01|emergency|1133|1133
+Nephrology|2025-01-01|inpatient|1244|1233
+Nephrology|2025-01-01|outpatient|3261|3251
+Nephrology|2025-02-01|emergency|985|985
+Nephrology|2025-02-01|inpatient|1071|1071
+Nephrology|2025-02-01|outpatient|3141|3110
+Nephrology|2025-03-01|emergency|1159|1148
+Nephrology|2025-03-01|inpatient|1070|1070
+Nephrology|2025-03-01|outpatient|3085|3063
+Nephrology|2025-04-01|emergency|1200|1200
+Nephrology|2025-04-01|inpatient|1029|1018
+Nephrology|2025-04-01|outpatient|3064|3043
+Nephrology|2025-05-01|emergency|1202|1181
+Nephrology|2025-05-01|inpatient|1111|1110
+Nephrology|2025-05-01|outpatient|3146|3136
+Nephrology|2025-06-01|emergency|1369|1369
+Nephrology|2025-06-01|inpatient|1063|1052
+Nephrology|2025-06-01|outpatient|2864|2832
+Nephrology|2025-07-01|emergency|989|989
+Nephrology|2025-07-01|inpatient|1102|1080
+Nephrology|2025-07-01|outpatient|3307|3296
+Nephrology|2025-08-01|emergency|1215|1203
+Nephrology|2025-08-01|inpatient|1123|1123
+Nephrology|2025-08-01|outpatient|3485|3453
+Nephrology|2025-09-01|emergency|1134|1134
+Nephrology|2025-09-01|inpatient|1072|1072
+Nephrology|2025-09-01|outpatient|2743|2721
+Nephrology|2025-10-01|emergency|1208|1198
+Nephrology|2025-10-01|inpatient|1332|1332
+Nephrology|2025-10-01|outpatient|3295|3273
+Nephrology|2025-11-01|emergency|1133|1133
+Nephrology|2025-11-01|inpatient|1186|1186
+Nephrology|2025-11-01|outpatient|3115|3094
+Nephrology|2025-12-01|emergency|1098|1098
+Nephrology|2025-12-01|inpatient|996|996
+Nephrology|2025-12-01|outpatient|3059|3016
+Nephrology|2026-01-01|emergency|1366|1355
+Nephrology|2026-01-01|inpatient|1265|1264
+Nephrology|2026-01-01|outpatient|3279|3259
+Nephrology|2026-02-01|emergency|1116|1115
+Nephrology|2026-02-01|inpatient|985|985
+Nephrology|2026-02-01|outpatient|2776|2776
+Nephrology|2026-03-01|emergency|1121|1121
+Nephrology|2026-03-01|inpatient|1444|1433
+Nephrology|2026-03-01|outpatient|3253|3201
+Nephrology|2026-04-01|emergency|970|970
+Nephrology|2026-04-01|inpatient|1337|1337
+Nephrology|2026-04-01|outpatient|3050|3029
+Nephrology|2026-05-01|emergency|1161|1150
+Nephrology|2026-05-01|inpatient|1193|1171
+Nephrology|2026-05-01|outpatient|3374|3374
+Nephrology|2026-06-01|emergency|945|945
+Nephrology|2026-06-01|inpatient|1045|1045
+Nephrology|2026-06-01|outpatient|3404|3370
+Nephrology|2026-07-01|emergency|1244|1244
+Nephrology|2026-07-01|inpatient|1041|1041
+Nephrology|2026-07-01|outpatient|3461|3419
+Nephrology|2026-08-01|emergency|1007|997
+Nephrology|2026-08-01|inpatient|1076|1075
+Nephrology|2026-08-01|outpatient|3338|3317
+Neurology|2024-09-01|emergency|864|864
+Neurology|2024-09-01|inpatient|582|582
+Neurology|2024-09-01|outpatient|2226|2205
+Neurology|2024-10-01|emergency|838|838
+Neurology|2024-10-01|inpatient|766|766
+Neurology|2024-10-01|outpatient|2287|2277
+Neurology|2024-11-01|emergency|812|812
+Neurology|2024-11-01|inpatient|738|738
+Neurology|2024-11-01|outpatient|2091|2080
+Neurology|2024-12-01|emergency|917|916
+Neurology|2024-12-01|inpatient|942|942
+Neurology|2024-12-01|outpatient|2515|2483
+Neurology|2025-01-01|emergency|847|847
+Neurology|2025-01-01|inpatient|846|846
+Neurology|2025-01-01|outpatient|2304|2261
+Neurology|2025-02-01|emergency|756|756
+Neurology|2025-02-01|inpatient|923|923
+Neurology|2025-02-01|outpatient|2079|2068
+Neurology|2025-03-01|emergency|870|870
+Neurology|2025-03-01|inpatient|818|818
+Neurology|2025-03-01|outpatient|2495|2451
+Neurology|2025-04-01|emergency|777|765
+Neurology|2025-04-01|inpatient|851|851
+Neurology|2025-04-01|outpatient|2687|2677
+Neurology|2025-05-01|emergency|825|825
+Neurology|2025-05-01|inpatient|999|989
+Neurology|2025-05-01|outpatient|2560|2538
+Neurology|2025-06-01|emergency|874|874
+Neurology|2025-06-01|inpatient|862|862
+Neurology|2025-06-01|outpatient|2356|2346
+Neurology|2025-07-01|emergency|808|808
+Neurology|2025-07-01|inpatient|1073|1063
+Neurology|2025-07-01|outpatient|2738|2738
+Neurology|2025-08-01|emergency|849|849
+Neurology|2025-08-01|inpatient|861|851
+Neurology|2025-08-01|outpatient|2357|2357
+Neurology|2025-09-01|emergency|821|821
+Neurology|2025-09-01|inpatient|734|734
+Neurology|2025-09-01|outpatient|2733|2733
+Neurology|2025-10-01|emergency|945|945
+Neurology|2025-10-01|inpatient|843|843
+Neurology|2025-10-01|outpatient|2184|2184
+Neurology|2025-11-01|emergency|792|792
+Neurology|2025-11-01|inpatient|925|925
+Neurology|2025-11-01|outpatient|2286|2275
+Neurology|2025-12-01|emergency|902|902
+Neurology|2025-12-01|inpatient|758|758
+Neurology|2025-12-01|outpatient|2584|2562
+Neurology|2026-01-01|emergency|1115|1115
+Neurology|2026-01-01|inpatient|865|865
+Neurology|2026-01-01|outpatient|2561|2551
+Neurology|2026-02-01|emergency|806|806
+Neurology|2026-02-01|inpatient|635|635
+Neurology|2026-02-01|outpatient|2243|2233
+Neurology|2026-03-01|emergency|835|835
+Neurology|2026-03-01|inpatient|831|831
+Neurology|2026-03-01|outpatient|2373|2362
+Neurology|2026-04-01|emergency|1018|1007
+Neurology|2026-04-01|inpatient|898|898
+Neurology|2026-04-01|outpatient|2243|2233
+Neurology|2026-05-01|emergency|876|876
+Neurology|2026-05-01|inpatient|821|821
+Neurology|2026-05-01|outpatient|2290|2290
+Neurology|2026-06-01|emergency|1089|1089
+Neurology|2026-06-01|inpatient|735|735
+Neurology|2026-06-01|outpatient|2327|2327
+Neurology|2026-07-01|emergency|901|889
+Neurology|2026-07-01|inpatient|928|918
+Neurology|2026-07-01|outpatient|2761|2750
+Neurology|2026-08-01|emergency|786|786
+Neurology|2026-08-01|inpatient|813|813
+Neurology|2026-08-01|outpatient|2375|2375
+Obstetrics and Gynaecology|2024-09-01|emergency|802|802
+Obstetrics and Gynaecology|2024-09-01|inpatient|801|801
+Obstetrics and Gynaecology|2024-09-01|outpatient|2429|2407
+Obstetrics and Gynaecology|2024-10-01|emergency|985|985
+Obstetrics and Gynaecology|2024-10-01|inpatient|803|803
+Obstetrics and Gynaecology|2024-10-01|outpatient|2569|2558
+Obstetrics and Gynaecology|2024-11-01|emergency|923|922
+Obstetrics and Gynaecology|2024-11-01|inpatient|683|672
+Obstetrics and Gynaecology|2024-11-01|outpatient|2477|2456
+Obstetrics and Gynaecology|2024-12-01|emergency|904|904
+Obstetrics and Gynaecology|2024-12-01|inpatient|1011|1011
+Obstetrics and Gynaecology|2024-12-01|outpatient|2805|2804
+Obstetrics and Gynaecology|2025-01-01|emergency|667|657
+Obstetrics and Gynaecology|2025-01-01|inpatient|925|914
+Obstetrics and Gynaecology|2025-01-01|outpatient|2568|2547
+Obstetrics and Gynaecology|2025-02-01|emergency|789|789
+Obstetrics and Gynaecology|2025-02-01|inpatient|780|780
+Obstetrics and Gynaecology|2025-02-01|outpatient|2775|2753
+Obstetrics and Gynaecology|2025-03-01|emergency|814|814
+Obstetrics and Gynaecology|2025-03-01|inpatient|787|787
+Obstetrics and Gynaecology|2025-03-01|outpatient|2507|2485
+Obstetrics and Gynaecology|2025-04-01|emergency|1095|1083
+Obstetrics and Gynaecology|2025-04-01|inpatient|921|921
+Obstetrics and Gynaecology|2025-04-01|outpatient|2664|2654
+Obstetrics and Gynaecology|2025-05-01|emergency|844|844
+Obstetrics and Gynaecology|2025-05-01|inpatient|941|931
+Obstetrics and Gynaecology|2025-05-01|outpatient|2522|2502
+Obstetrics and Gynaecology|2025-06-01|emergency|753|753
+Obstetrics and Gynaecology|2025-06-01|inpatient|956|946
+Obstetrics and Gynaecology|2025-06-01|outpatient|2573|2552
+Obstetrics and Gynaecology|2025-07-01|emergency|934|923
+Obstetrics and Gynaecology|2025-07-01|inpatient|1001|1001
+Obstetrics and Gynaecology|2025-07-01|outpatient|2607|2587
+Obstetrics and Gynaecology|2025-08-01|emergency|1114|1114
+Obstetrics and Gynaecology|2025-08-01|inpatient|908|908
+Obstetrics and Gynaecology|2025-08-01|outpatient|2620|2609
+Obstetrics and Gynaecology|2025-09-01|emergency|699|699
+Obstetrics and Gynaecology|2025-09-01|inpatient|953|953
+Obstetrics and Gynaecology|2025-09-01|outpatient|2479|2468
+Obstetrics and Gynaecology|2025-10-01|emergency|876|876
+Obstetrics and Gynaecology|2025-10-01|inpatient|911|900
+Obstetrics and Gynaecology|2025-10-01|outpatient|2562|2541
+Obstetrics and Gynaecology|2025-11-01|emergency|1052|1042
+Obstetrics and Gynaecology|2025-11-01|inpatient|1021|1011
+Obstetrics and Gynaecology|2025-11-01|outpatient|2675|2610
+Obstetrics and Gynaecology|2025-12-01|emergency|1069|1058
+Obstetrics and Gynaecology|2025-12-01|inpatient|920|909
+Obstetrics and Gynaecology|2025-12-01|outpatient|2613|2581
+Obstetrics and Gynaecology|2026-01-01|emergency|886|886
+Obstetrics and Gynaecology|2026-01-01|inpatient|843|842
+Obstetrics and Gynaecology|2026-01-01|outpatient|2394|2383
+Obstetrics and Gynaecology|2026-02-01|emergency|835|835
+Obstetrics and Gynaecology|2026-02-01|inpatient|857|857
+Obstetrics and Gynaecology|2026-02-01|outpatient|2762|2761
+Obstetrics and Gynaecology|2026-03-01|emergency|922|901
+Obstetrics and Gynaecology|2026-03-01|inpatient|912|912
+Obstetrics and Gynaecology|2026-03-01|outpatient|2413|2391
+Obstetrics and Gynaecology|2026-04-01|emergency|954|954
+Obstetrics and Gynaecology|2026-04-01|inpatient|1078|1067
+Obstetrics and Gynaecology|2026-04-01|outpatient|2352|2342
+Obstetrics and Gynaecology|2026-05-01|emergency|1057|1057
+Obstetrics and Gynaecology|2026-05-01|inpatient|1007|1007
+Obstetrics and Gynaecology|2026-05-01|outpatient|2639|2617
+Obstetrics and Gynaecology|2026-06-01|emergency|960|960
+Obstetrics and Gynaecology|2026-06-01|inpatient|959|959
+Obstetrics and Gynaecology|2026-06-01|outpatient|2257|2246
+Obstetrics and Gynaecology|2026-07-01|emergency|974|974
+Obstetrics and Gynaecology|2026-07-01|inpatient|902|902
+Obstetrics and Gynaecology|2026-07-01|outpatient|2751|2720
+Obstetrics and Gynaecology|2026-08-01|emergency|854|853
+Obstetrics and Gynaecology|2026-08-01|inpatient|888|888
+Obstetrics and Gynaecology|2026-08-01|outpatient|2712|2690
+Oncology|2024-09-01|emergency|1365|1354
+Oncology|2024-09-01|inpatient|1642|1592
+Oncology|2024-09-01|outpatient|3945|3914
+Oncology|2024-10-01|emergency|1329|1329
+Oncology|2024-10-01|inpatient|1654|1573
+Oncology|2024-10-01|outpatient|3501|3468
+Oncology|2024-11-01|emergency|1322|1312
+Oncology|2024-11-01|inpatient|1692|1612
+Oncology|2024-11-01|outpatient|3631|3588
+Oncology|2024-12-01|emergency|1333|1333
+Oncology|2024-12-01|inpatient|1885|1784
+Oncology|2024-12-01|outpatient|4055|4012
+Oncology|2025-01-01|emergency|1486|1475
+Oncology|2025-01-01|inpatient|1848|1768
+Oncology|2025-01-01|outpatient|3960|3929
+Oncology|2025-02-01|emergency|1272|1262
+Oncology|2025-02-01|inpatient|1514|1494
+Oncology|2025-02-01|outpatient|3493|3459
+Oncology|2025-03-01|emergency|1373|1373
+Oncology|2025-03-01|inpatient|1927|1807
+Oncology|2025-03-01|outpatient|3735|3724
+Oncology|2025-04-01|emergency|1560|1560
+Oncology|2025-04-01|inpatient|1745|1624
+Oncology|2025-04-01|outpatient|3933|3880
+Oncology|2025-05-01|emergency|1216|1205
+Oncology|2025-05-01|inpatient|1811|1740
+Oncology|2025-05-01|outpatient|3833|3780
+Oncology|2025-06-01|emergency|1419|1419
+Oncology|2025-06-01|inpatient|1579|1479
+Oncology|2025-06-01|outpatient|3997|3921
+Oncology|2025-07-01|emergency|1436|1405
+Oncology|2025-07-01|inpatient|2020|1900
+Oncology|2025-07-01|outpatient|3806|3731
+Oncology|2025-08-01|emergency|1255|1233
+Oncology|2025-08-01|inpatient|1753|1672
+Oncology|2025-08-01|outpatient|3903|3851
+Oncology|2025-09-01|emergency|1239|1228
+Oncology|2025-09-01|inpatient|1895|1784
+Oncology|2025-09-01|outpatient|3413|3392
+Oncology|2025-10-01|emergency|1366|1366
+Oncology|2025-10-01|inpatient|1774|1644
+Oncology|2025-10-01|outpatient|3887|3811
+Oncology|2025-11-01|emergency|1376|1376
+Oncology|2025-11-01|inpatient|1655|1585
+Oncology|2025-11-01|outpatient|4041|3997
+Oncology|2025-12-01|emergency|1313|1313
+Oncology|2025-12-01|inpatient|1723|1623
+Oncology|2025-12-01|outpatient|4314|4292
+Oncology|2026-01-01|emergency|1421|1421
+Oncology|2026-01-01|inpatient|2074|1974
+Oncology|2026-01-01|outpatient|3872|3839
+Oncology|2026-02-01|emergency|1173|1173
+Oncology|2026-02-01|inpatient|1493|1413
+Oncology|2026-02-01|outpatient|3450|3427
+Oncology|2026-03-01|emergency|1327|1327
+Oncology|2026-03-01|inpatient|1738|1598
+Oncology|2026-03-01|outpatient|4439|4355
+Oncology|2026-04-01|emergency|1118|1118
+Oncology|2026-04-01|inpatient|1742|1632
+Oncology|2026-04-01|outpatient|4269|4226
+Oncology|2026-05-01|emergency|1791|1790
+Oncology|2026-05-01|inpatient|1753|1683
+Oncology|2026-05-01|outpatient|3725|3683
+Oncology|2026-06-01|emergency|1154|1154
+Oncology|2026-06-01|inpatient|1677|1607
+Oncology|2026-06-01|outpatient|4087|4066
+Oncology|2026-07-01|emergency|1150|1150
+Oncology|2026-07-01|inpatient|1494|1474
+Oncology|2026-07-01|outpatient|3794|3762
+Oncology|2026-08-01|emergency|1362|1341
+Oncology|2026-08-01|inpatient|1627|1627
+Oncology|2026-08-01|outpatient|3810|3767
+Orthopaedics|2024-09-01|emergency|942|942
+Orthopaedics|2024-09-01|inpatient|926|926
+Orthopaedics|2024-09-01|outpatient|2489|2478
+Orthopaedics|2024-10-01|emergency|937|926
+Orthopaedics|2024-10-01|inpatient|1030|1030
+Orthopaedics|2024-10-01|outpatient|2877|2866
+Orthopaedics|2024-11-01|emergency|1242|1242
+Orthopaedics|2024-11-01|inpatient|938|938
+Orthopaedics|2024-11-01|outpatient|2684|2672
+Orthopaedics|2024-12-01|emergency|886|886
+Orthopaedics|2024-12-01|inpatient|1006|1006
+Orthopaedics|2024-12-01|outpatient|2771|2750
+Orthopaedics|2025-01-01|emergency|1059|1059
+Orthopaedics|2025-01-01|inpatient|1176|1176
+Orthopaedics|2025-01-01|outpatient|3135|3124
+Orthopaedics|2025-02-01|emergency|1013|1013
+Orthopaedics|2025-02-01|inpatient|925|925
+Orthopaedics|2025-02-01|outpatient|2456|2446
+Orthopaedics|2025-03-01|emergency|933|923
+Orthopaedics|2025-03-01|inpatient|1063|1063
+Orthopaedics|2025-03-01|outpatient|2931|2931
+Orthopaedics|2025-04-01|emergency|980|980
+Orthopaedics|2025-04-01|inpatient|1004|1004
+Orthopaedics|2025-04-01|outpatient|3010|2999
+Orthopaedics|2025-05-01|emergency|936|925
+Orthopaedics|2025-05-01|inpatient|1106|1106
+Orthopaedics|2025-05-01|outpatient|2603|2572
+Orthopaedics|2025-06-01|emergency|944|944
+Orthopaedics|2025-06-01|inpatient|928|928
+Orthopaedics|2025-06-01|outpatient|2721|2700
+Orthopaedics|2025-07-01|emergency|1124|1124
+Orthopaedics|2025-07-01|inpatient|907|897
+Orthopaedics|2025-07-01|outpatient|3070|3070
+Orthopaedics|2025-08-01|emergency|973|973
+Orthopaedics|2025-08-01|inpatient|903|903
+Orthopaedics|2025-08-01|outpatient|2841|2810
+Orthopaedics|2025-09-01|emergency|943|943
+Orthopaedics|2025-09-01|inpatient|958|958
+Orthopaedics|2025-09-01|outpatient|2745|2723
+Orthopaedics|2025-10-01|emergency|919|919
+Orthopaedics|2025-10-01|inpatient|949|949
+Orthopaedics|2025-10-01|outpatient|2909|2909
+Orthopaedics|2025-11-01|emergency|915|915
+Orthopaedics|2025-11-01|inpatient|998|998
+Orthopaedics|2025-11-01|outpatient|3058|3047
+Orthopaedics|2025-12-01|emergency|990|990
+Orthopaedics|2025-12-01|inpatient|986|986
+Orthopaedics|2025-12-01|outpatient|2422|2422
+Orthopaedics|2026-01-01|emergency|1058|1037
+Orthopaedics|2026-01-01|inpatient|934|934
+Orthopaedics|2026-01-01|outpatient|2930|2930
+Orthopaedics|2026-02-01|emergency|1045|1045
+Orthopaedics|2026-02-01|inpatient|721|721
+Orthopaedics|2026-02-01|outpatient|2508|2507
+Orthopaedics|2026-03-01|emergency|1223|1223
+Orthopaedics|2026-03-01|inpatient|1379|1359
+Orthopaedics|2026-03-01|outpatient|2890|2869
+Orthopaedics|2026-04-01|emergency|914|914
+Orthopaedics|2026-04-01|inpatient|1102|1102
+Orthopaedics|2026-04-01|outpatient|2719|2697
+Orthopaedics|2026-05-01|emergency|1130|1130
+Orthopaedics|2026-05-01|inpatient|1010|1010
+Orthopaedics|2026-05-01|outpatient|2804|2794
+Orthopaedics|2026-06-01|emergency|1069|1069
+Orthopaedics|2026-06-01|inpatient|1190|1190
+Orthopaedics|2026-06-01|outpatient|2551|2541
+Orthopaedics|2026-07-01|emergency|1051|1051
+Orthopaedics|2026-07-01|inpatient|915|915
+Orthopaedics|2026-07-01|outpatient|2603|2593
+Orthopaedics|2026-08-01|emergency|1182|1182
+Orthopaedics|2026-08-01|inpatient|993|983
+Orthopaedics|2026-08-01|outpatient|2696|2685
+Paediatrics|2024-09-01|emergency|1202|1202
+Paediatrics|2024-09-01|inpatient|1326|1326
+Paediatrics|2024-09-01|outpatient|3175|3153
+Paediatrics|2024-10-01|emergency|1379|1379
+Paediatrics|2024-10-01|inpatient|1315|1304
+Paediatrics|2024-10-01|outpatient|3502|3480
+Paediatrics|2024-11-01|emergency|1229|1229
+Paediatrics|2024-11-01|inpatient|1326|1326
+Paediatrics|2024-11-01|outpatient|3265|3235
+Paediatrics|2024-12-01|emergency|1461|1461
+Paediatrics|2024-12-01|inpatient|1452|1451
+Paediatrics|2024-12-01|outpatient|3460|3417
+Paediatrics|2025-01-01|emergency|1505|1485
+Paediatrics|2025-01-01|inpatient|1331|1331
+Paediatrics|2025-01-01|outpatient|3568|3526
+Paediatrics|2025-02-01|emergency|1059|1059
+Paediatrics|2025-02-01|inpatient|1148|1148
+Paediatrics|2025-02-01|outpatient|3197|3175
+Paediatrics|2025-03-01|emergency|1035|1024
+Paediatrics|2025-03-01|inpatient|1093|1081
+Paediatrics|2025-03-01|outpatient|3661|3617
+Paediatrics|2025-04-01|emergency|1165|1165
+Paediatrics|2025-04-01|inpatient|1344|1333
+Paediatrics|2025-04-01|outpatient|3296|3275
+Paediatrics|2025-05-01|emergency|1349|1349
+Paediatrics|2025-05-01|inpatient|1132|1132
+Paediatrics|2025-05-01|outpatient|3678|3656
+Paediatrics|2025-06-01|emergency|1233|1233
+Paediatrics|2025-06-01|inpatient|1294|1294
+Paediatrics|2025-06-01|outpatient|3139|3117
+Paediatrics|2025-07-01|emergency|1222|1221
+Paediatrics|2025-07-01|inpatient|1131|1131
+Paediatrics|2025-07-01|outpatient|3388|3355
+Paediatrics|2025-08-01|emergency|1166|1146
+Paediatrics|2025-08-01|inpatient|1075|1075
+Paediatrics|2025-08-01|outpatient|3396|3342
+Paediatrics|2025-09-01|emergency|1321|1321
+Paediatrics|2025-09-01|inpatient|1195|1195
+Paediatrics|2025-09-01|outpatient|3258|3227
+Paediatrics|2025-10-01|emergency|1157|1157
+Paediatrics|2025-10-01|inpatient|1441|1430
+Paediatrics|2025-10-01|outpatient|3811|3744
+Paediatrics|2025-11-01|emergency|1529|1518
+Paediatrics|2025-11-01|inpatient|1133|1133
+Paediatrics|2025-11-01|outpatient|3253|3231
+Paediatrics|2025-12-01|emergency|1205|1205
+Paediatrics|2025-12-01|inpatient|1441|1430
+Paediatrics|2025-12-01|outpatient|4090|4038
+Paediatrics|2026-01-01|emergency|1244|1244
+Paediatrics|2026-01-01|inpatient|1278|1278
+Paediatrics|2026-01-01|outpatient|3535|3481
+Paediatrics|2026-02-01|emergency|1262|1252
+Paediatrics|2026-02-01|inpatient|1062|1061
+Paediatrics|2026-02-01|outpatient|3151|3140
+Paediatrics|2026-03-01|emergency|1168|1158
+Paediatrics|2026-03-01|inpatient|1185|1162
+Paediatrics|2026-03-01|outpatient|3480|3416
+Paediatrics|2026-04-01|emergency|1121|1121
+Paediatrics|2026-04-01|inpatient|1279|1279
+Paediatrics|2026-04-01|outpatient|3543|3486
+Paediatrics|2026-05-01|emergency|1239|1239
+Paediatrics|2026-05-01|inpatient|1136|1116
+Paediatrics|2026-05-01|outpatient|3867|3825
+Paediatrics|2026-06-01|emergency|1255|1255
+Paediatrics|2026-06-01|inpatient|1226|1226
+Paediatrics|2026-06-01|outpatient|3399|3379
+Paediatrics|2026-07-01|emergency|1108|1097
+Paediatrics|2026-07-01|inpatient|1285|1284
+Paediatrics|2026-07-01|outpatient|3819|3775
+Paediatrics|2026-08-01|emergency|1207|1197
+Paediatrics|2026-08-01|inpatient|1312|1312
+Paediatrics|2026-08-01|outpatient|3321|3310
+Psychiatry|2024-09-01|emergency|1065|1054
+Psychiatry|2024-09-01|inpatient|1008|997
+Psychiatry|2024-09-01|outpatient|2981|2940
+Psychiatry|2024-10-01|emergency|1094|1083
+Psychiatry|2024-10-01|inpatient|1115|1105
+Psychiatry|2024-10-01|outpatient|3428|3406
+Psychiatry|2024-11-01|emergency|1016|1005
+Psychiatry|2024-11-01|inpatient|855|845
+Psychiatry|2024-11-01|outpatient|2731|2720
+Psychiatry|2024-12-01|emergency|1096|1086
+Psychiatry|2024-12-01|inpatient|1099|1088
+Psychiatry|2024-12-01|outpatient|2954|2943
+Psychiatry|2025-01-01|emergency|1021|1021
+Psychiatry|2025-01-01|inpatient|1072|1072
+Psychiatry|2025-01-01|outpatient|2752|2730
+Psychiatry|2025-02-01|emergency|887|887
+Psychiatry|2025-02-01|inpatient|1040|1040
+Psychiatry|2025-02-01|outpatient|2712|2690
+Psychiatry|2025-03-01|emergency|1136|1136
+Psychiatry|2025-03-01|inpatient|982|982
+Psychiatry|2025-03-01|outpatient|3352|3319
+Psychiatry|2025-04-01|emergency|879|879
+Psychiatry|2025-04-01|inpatient|1032|1032
+Psychiatry|2025-04-01|outpatient|3058|3036
+Psychiatry|2025-05-01|emergency|1098|1098
+Psychiatry|2025-05-01|inpatient|1018|1018
+Psychiatry|2025-05-01|outpatient|2866|2833
+Psychiatry|2025-06-01|emergency|1017|1017
+Psychiatry|2025-06-01|inpatient|995|975
+Psychiatry|2025-06-01|outpatient|3283|3261
+Psychiatry|2025-07-01|emergency|1095|1095
+Psychiatry|2025-07-01|inpatient|810|810
+Psychiatry|2025-07-01|outpatient|2843|2832
+Psychiatry|2025-08-01|emergency|1164|1164
+Psychiatry|2025-08-01|inpatient|1040|1030
+Psychiatry|2025-08-01|outpatient|2601|2591
+Psychiatry|2025-09-01|emergency|985|985
+Psychiatry|2025-09-01|inpatient|967|966
+Psychiatry|2025-09-01|outpatient|2796|2785
+Psychiatry|2025-10-01|emergency|1156|1156
+Psychiatry|2025-10-01|inpatient|1099|1099
+Psychiatry|2025-10-01|outpatient|3068|3047
+Psychiatry|2025-11-01|emergency|1031|1031
+Psychiatry|2025-11-01|inpatient|888|877
+Psychiatry|2025-11-01|outpatient|2987|2987
+Psychiatry|2025-12-01|emergency|1214|1214
+Psychiatry|2025-12-01|inpatient|1136|1125
+Psychiatry|2025-12-01|outpatient|2822|2811
+Psychiatry|2026-01-01|emergency|1103|1092
+Psychiatry|2026-01-01|inpatient|990|990
+Psychiatry|2026-01-01|outpatient|3247|3225
+Psychiatry|2026-02-01|emergency|1018|1018
+Psychiatry|2026-02-01|inpatient|1002|992
+Psychiatry|2026-02-01|outpatient|2615|2559
+Psychiatry|2026-03-01|emergency|893|893
+Psychiatry|2026-03-01|inpatient|981|971
+Psychiatry|2026-03-01|outpatient|3312|3258
+Psychiatry|2026-04-01|emergency|1055|1053
+Psychiatry|2026-04-01|inpatient|1024|1024
+Psychiatry|2026-04-01|outpatient|2800|2778
+Psychiatry|2026-05-01|emergency|1098|1076
+Psychiatry|2026-05-01|inpatient|1135|1135
+Psychiatry|2026-05-01|outpatient|3019|2997
+Psychiatry|2026-06-01|emergency|1124|1113
+Psychiatry|2026-06-01|inpatient|1019|1008
+Psychiatry|2026-06-01|outpatient|3070|3037
+Psychiatry|2026-07-01|emergency|1039|1039
+Psychiatry|2026-07-01|inpatient|1248|1237
+Psychiatry|2026-07-01|outpatient|2818|2818
+Psychiatry|2026-08-01|emergency|1212|1180
+Psychiatry|2026-08-01|inpatient|802|802
+Psychiatry|2026-08-01|outpatient|3069|3038
+Pulmonology|2024-09-01|emergency|1201|1201
+Pulmonology|2024-09-01|inpatient|1160|1160
+Pulmonology|2024-09-01|outpatient|3105|3095
+Pulmonology|2024-10-01|emergency|1003|993
+Pulmonology|2024-10-01|inpatient|1032|1032
+Pulmonology|2024-10-01|outpatient|3207|3197
+Pulmonology|2024-11-01|emergency|1261|1261
+Pulmonology|2024-11-01|inpatient|1148|1148
+Pulmonology|2024-11-01|outpatient|2913|2882
+Pulmonology|2024-12-01|emergency|1167|1167
+Pulmonology|2024-12-01|inpatient|1322|1322
+Pulmonology|2024-12-01|outpatient|2989|2947
+Pulmonology|2025-01-01|emergency|1165|1155
+Pulmonology|2025-01-01|inpatient|1245|1244
+Pulmonology|2025-01-01|outpatient|3111|3100
+Pulmonology|2025-02-01|emergency|1040|1040
+Pulmonology|2025-02-01|inpatient|1074|1074
+Pulmonology|2025-02-01|outpatient|2853|2809
+Pulmonology|2025-03-01|emergency|1074|1074
+Pulmonology|2025-03-01|inpatient|1015|1015
+Pulmonology|2025-03-01|outpatient|3357|3357
+Pulmonology|2025-04-01|emergency|1115|1115
+Pulmonology|2025-04-01|inpatient|1093|1083
+Pulmonology|2025-04-01|outpatient|3048|3006
+Pulmonology|2025-05-01|emergency|1093|1093
+Pulmonology|2025-05-01|inpatient|1354|1354
+Pulmonology|2025-05-01|outpatient|3291|3270
+Pulmonology|2025-06-01|emergency|996|974
+Pulmonology|2025-06-01|inpatient|1036|1036
+Pulmonology|2025-06-01|outpatient|3125|3094
+Pulmonology|2025-07-01|emergency|1057|1056
+Pulmonology|2025-07-01|inpatient|1118|1118
+Pulmonology|2025-07-01|outpatient|3176|3144
+Pulmonology|2025-08-01|emergency|1113|1102
+Pulmonology|2025-08-01|inpatient|1126|1126
+Pulmonology|2025-08-01|outpatient|3195|3152
+Pulmonology|2025-09-01|emergency|1007|1007
+Pulmonology|2025-09-01|inpatient|966|966
+Pulmonology|2025-09-01|outpatient|3031|3021
+Pulmonology|2025-10-01|emergency|1179|1179
+Pulmonology|2025-10-01|inpatient|1283|1282
+Pulmonology|2025-10-01|outpatient|3483|3472
+Pulmonology|2025-11-01|emergency|1050|1050
+Pulmonology|2025-11-01|inpatient|1089|1079
+Pulmonology|2025-11-01|outpatient|3223|3202
+Pulmonology|2025-12-01|emergency|896|896
+Pulmonology|2025-12-01|inpatient|1247|1247
+Pulmonology|2025-12-01|outpatient|3315|3283
+Pulmonology|2026-01-01|emergency|1092|1072
+Pulmonology|2026-01-01|inpatient|1084|1073
+Pulmonology|2026-01-01|outpatient|3428|3383
+Pulmonology|2026-02-01|emergency|932|932
+Pulmonology|2026-02-01|inpatient|1024|1024
+Pulmonology|2026-02-01|outpatient|3023|3011
+Pulmonology|2026-03-01|emergency|1223|1222
+Pulmonology|2026-03-01|inpatient|1249|1239
+Pulmonology|2026-03-01|outpatient|3059|3037
+Pulmonology|2026-04-01|emergency|1107|1107
+Pulmonology|2026-04-01|inpatient|1006|996
+Pulmonology|2026-04-01|outpatient|2892|2861
+Pulmonology|2026-05-01|emergency|1473|1451
+Pulmonology|2026-05-01|inpatient|1021|1021
+Pulmonology|2026-05-01|outpatient|3644|3613
+Pulmonology|2026-06-01|emergency|1165|1165
+Pulmonology|2026-06-01|inpatient|1012|1012
+Pulmonology|2026-06-01|outpatient|3040|3018
+Pulmonology|2026-07-01|emergency|1040|1039
+Pulmonology|2026-07-01|inpatient|1295|1284
+Pulmonology|2026-07-01|outpatient|3290|3290
+Pulmonology|2026-08-01|emergency|908|908
+Pulmonology|2026-08-01|inpatient|1031|1031
+Pulmonology|2026-08-01|outpatient|3103|3051
