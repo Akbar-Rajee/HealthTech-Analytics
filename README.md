@@ -152,6 +152,12 @@ runs), so a nightly refresh fits comfortably inside a night. That cost is in
 Three fresh-volume rebuilds, the before and after timings and the check that a
 build writes nothing to `clinical` are in `results/05_verify/summary.md`.
 
+q1 and q4 are also answered independently from `clinical.*` and compared with
+the layer at both scales: q4 matches row for row, q1 matches on keys and
+encounter counts, and its patient count is short by the 92 encounter patient
+ids that have no row in `clinical.patients`. See
+`results/05_verify/independent/summary.md`.
+
 ## Repository map
 
 ```
@@ -163,12 +169,14 @@ measure.py                warm and cold timing harness
 scripts/load_clinical.sh  run the given schema and load scripts unmodified
 scripts/run_diagnosis.sh  run every detection query and save the raw output
 scripts/build_reporting.sh build, validate and publish the reporting layer
+scripts/check_independent_answers.sh compare layer answers with the clinical schema
 scripts/answer_reporting.sh save the four layer answers for one label
 sql/baseline/             the four questions against the clinical schema
 sql/diagnosis/            one detection query per data finding
 sql/readmission/          the transfer sensitivity calculation for question 3
 sql/design/               design-input queries: bridge size, provider exposure
 sql/reporting/            layer DDL, build, validation, audit, publish and questions
+sql/independent/          q1 and q4 recomputed from the clinical schema
 results/baseline/         raw timing output, plans, server metadata
 results/02_diagnosis/     raw detection output for the findings memo
 results/readmission/      raw output of the transfer sensitivity calculation
