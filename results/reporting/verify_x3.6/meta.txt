@@ -1,0 +1,19 @@
+measured_at = 2026-12-01 09:54:09 +0000
+server = PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+settings:
+  effective_cache_size = 524288
+  max_parallel_workers_per_gather = 2
+  random_page_cost = 4
+  shared_buffers = 16384
+  work_mem = 4096
+row counts:
+  billing = 493,320
+  diagnoses = 924,019
+  encounters = 499,277
+  patients = 159,314
+  procedures = 456,597
+container:
+  8
+  MemTotal:       16041628 kB
+cold run method: docker compose restart db, then the first run after the restart
+cold run limit: shared buffers are empty; the host page cache is not dropped

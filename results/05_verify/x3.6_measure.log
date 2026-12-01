@@ -1,0 +1,26 @@
+label = verify_x3.6
+===== q1_volume (budget 900s, 3 warm runs) =====
+warm 1: 0.003 s server, 0.4 s wall
+warm 2: 0.003 s server, 0.3 s wall
+warm 3: 0.003 s server, 0.3 s wall
+cold: 0.004 s server, 0.4 s wall
+
+===== q2_condition_procedure (budget 900s, 3 warm runs) =====
+warm 1: 0.179 s server, 0.6 s wall
+warm 2: 0.130 s server, 0.5 s wall
+warm 3: 0.117 s server, 0.4 s wall
+cold: 0.119 s server, 0.4 s wall
+
+===== q3_readmission (budget 900s, 3 warm runs) =====
+warm 1: 0.002 s server, 0.3 s wall
+warm 2: 0.002 s server, 0.3 s wall
+warm 3: 0.002 s server, 0.3 s wall
+cold: 0.003 s server, 0.3 s wall
+
+===== q4_revenue (budget 900s, 3 warm runs) =====
+warm 1: 0.002 s server, 0.3 s wall
+warm 2: 0.002 s server, 0.3 s wall
+warm 3: 0.002 s server, 0.3 s wall
+cold: 0.004 s server, 0.4 s wall
+
+raw output in C:\Users\AkbarRajee\Desktop\HealthTech-Analytics\results\reporting\verify_x3.6

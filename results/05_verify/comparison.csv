@@ -1,0 +1,9 @@
+scale,question,before_median_warm_s,before_cold_s,after_median_warm_s,after_cold_s,speedup_warm
+3.6x,q1_volume,1.362,1.323,0.003,0.004,454
+3.6x,q2_condition_procedure,1.080,1.094,0.130,0.119,8.3
+3.6x,q3_readmission,0.292,0.297,0.002,0.003,146
+3.6x,q4_revenue,0.290,0.320,0.002,0.004,145
+10.8x,q1_volume,5.605,5.615,0.006,0.006,934
+10.8x,q2_condition_procedure,5.146,4.954,0.167,0.147,30.8
+10.8x,q3_readmission,0.908,0.853,0.003,0.003,303
+10.8x,q4_revenue,0.918,0.953,0.002,0.003,459

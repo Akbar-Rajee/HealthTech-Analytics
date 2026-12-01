@@ -1,0 +1,5 @@
+query,status,warm_runs,median_warm_s,min_warm_s,max_warm_s,cold_s
+q1_volume,ok,3,0.006,0.004,0.006,0.006
+q2_condition_procedure,ok,3,0.167,0.166,0.167,0.147
+q3_readmission,ok,3,0.003,0.003,0.004,0.003
+q4_revenue,ok,3,0.002,0.002,0.002,0.003

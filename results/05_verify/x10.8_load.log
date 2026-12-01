@@ -1,0 +1,54 @@
+psql:/work/M04_Resources/schema.sql:6: NOTICE:  drop cascades to 8 other objects
+DETAIL:  drop cascades to table clinical.specialties
+drop cascades to table clinical.departments
+drop cascades to table clinical.providers
+drop cascades to table clinical.patients
+drop cascades to table clinical.encounters
+drop cascades to table clinical.diagnoses
+drop cascades to table clinical.procedures
+drop cascades to table clinical.billing
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+SET
+Time: 0.175 ms
+COPY 12
+Time: 3.993 ms
+COPY 33
+Time: 3.978 ms
+COPY 318
+Time: 5.805 ms
+COPY 445265
+Time: 1181.731 ms (00:01.182)
+COPY 1497830
+Time: 5467.898 ms (00:05.468)
+COPY 2765591
+Time: 13888.439 ms (00:13.888)
+COPY 1366897
+Time: 6519.694 ms (00:06.520)
+COPY 1477421
+Time: 6439.495 ms (00:06.439)
+ANALYZE
+Time: 4556.448 ms (00:04.556)
+ table_name  |  count  
+-------------+---------
+ billing     | 1477421
+ departments |      33
+ diagnoses   | 2765591
+ encounters  | 1497830
+ patients    |  445265
+ procedures  | 1366897
+ providers   |     318
+ specialties |      12
+(8 rows)
+
+Time: 220.642 ms

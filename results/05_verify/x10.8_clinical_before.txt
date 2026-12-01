@@ -1,0 +1,10 @@
+relname|n_tup_ins|n_tup_upd|n_tup_del
+billing|1477421|0|0
+departments|33|0|0
+diagnoses|2765591|0|0
+encounters|1497830|0|0
+patients|445265|0|0
+procedures|1366897|0|0
+providers|318|0|0
+specialties|12|0|0
+(8 rows)

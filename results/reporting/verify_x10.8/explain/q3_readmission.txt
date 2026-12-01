@@ -1,0 +1,25 @@
+measured plan
+Sort  (cost=36.68..37.18 rows=200 width=224) (actual time=0.336..0.338 rows=12 loops=1)
+  Sort Key: (round(((100.0 * sum(mart_readmission.readmissions)) / NULLIF(sum(mart_readmission.index_stays), '0'::numeric)), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=30
+  ->  HashAggregate  (cost=21.04..29.04 rows=200 width=224) (actual time=0.284..0.300 rows=12 loops=1)
+        Group Key: dim_specialty.specialty_name
+        Batches: 1  Memory Usage: 40kB
+        Buffers: shared hit=27
+        ->  Nested Loop  (cost=0.16..17.44 rows=288 width=64) (actual time=0.020..0.192 rows=288 loops=1)
+              Buffers: shared hit=27
+              ->  Seq Scan on mart_readmission  (cost=0.00..5.88 rows=288 width=36) (actual time=0.008..0.038 rows=288 loops=1)
+                    Buffers: shared hit=3
+              ->  Memoize  (cost=0.16..0.35 rows=1 width=36) (actual time=0.000..0.000 rows=1 loops=288)
+                    Cache Key: mart_readmission.specialty_id
+                    Cache Mode: logical
+                    Hits: 276  Misses: 12  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+                    Buffers: shared hit=24
+                    ->  Index Scan using dim_specialty_pkey on dim_specialty  (cost=0.15..0.34 rows=1 width=36) (actual time=0.001..0.001 rows=1 loops=12)
+                          Index Cond: (specialty_id = mart_readmission.specialty_id)
+                          Buffers: shared hit=24
+Planning:
+  Buffers: shared hit=248
+Planning Time: 0.836 ms
+Execution Time: 0.428 ms

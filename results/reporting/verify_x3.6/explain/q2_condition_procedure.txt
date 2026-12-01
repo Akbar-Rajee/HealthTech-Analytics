@@ -1,0 +1,36 @@
+measured plan
+Limit  (cost=14864.52..14864.64 rows=50 width=160) (actual time=146.442..146.453 rows=50 loops=1)
+  Buffers: shared hit=489, temp read=902 written=904
+  ->  Sort  (cost=14864.52..15027.77 rows=65302 width=160) (actual time=146.441..146.448 rows=50 loops=1)
+        Sort Key: (sum(mart_condition_procedure.encounters)) DESC, dim_condition.condition_key, dim_procedure.cpt_code
+        Sort Method: top-N heapsort  Memory: 38kB
+        Buffers: shared hit=489, temp read=902 written=904
+        ->  GroupAggregate  (cost=11225.94..12695.23 rows=65302 width=160) (actual time=118.816..146.231 rows=300 loops=1)
+              Group Key: dim_condition.condition_key, dim_procedure.cpt_code
+              Buffers: shared hit=483, temp read=902 written=904
+              ->  Sort  (cost=11225.94..11389.19 rows=65302 width=136) (actual time=118.708..134.799 rows=65302 loops=1)
+                    Sort Key: dim_condition.condition_key, dim_procedure.cpt_code
+                    Sort Method: external merge  Disk: 7216kB
+                    Buffers: shared hit=483, temp read=902 written=904
+                    ->  Hash Join  (cost=58.92..1537.46 rows=65302 width=136) (actual time=0.056..45.772 rows=65302 loops=1)
+                          Hash Cond: (mart_condition_procedure.cpt_code = dim_procedure.cpt_code)
+                          Buffers: shared hit=483
+                          ->  Hash Join  (cost=29.12..1335.42 rows=65302 width=78) (actual time=0.032..28.251 rows=65302 loops=1)
+                                Hash Cond: (mart_condition_procedure.condition_key = dim_condition.condition_key)
+                                Buffers: shared hit=482
+                                ->  Seq Scan on mart_condition_procedure  (cost=0.00..1134.02 rows=65302 width=19) (actual time=0.007..6.948 rows=65302 loops=1)
+                                      Buffers: shared hit=481
+                                ->  Hash  (cost=18.50..18.50 rows=850 width=64) (actual time=0.012..0.013 rows=20 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on dim_condition  (cost=0.00..18.50 rows=850 width=64) (actual time=0.003..0.005 rows=20 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=18.80..18.80 rows=880 width=64) (actual time=0.012..0.012 rows=15 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on dim_procedure  (cost=0.00..18.80 rows=880 width=64) (actual time=0.004..0.005 rows=15 loops=1)
+                                      Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=216
+Planning Time: 0.735 ms
+Execution Time: 147.649 ms
