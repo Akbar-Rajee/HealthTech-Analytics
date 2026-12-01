@@ -1,6 +1,7 @@
 # ADR-002: Diagnosis-procedure bridge
 
-**Status:** Proposed. Needs the owner's decision (section 3, core data model).
+**Status:** Accepted 2026-12-01 at the Phase 3 checkpoint: one designated
+primary, materialised at refresh.
 
 ## Context
 

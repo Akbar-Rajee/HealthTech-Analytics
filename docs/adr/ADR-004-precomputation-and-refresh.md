@@ -1,7 +1,7 @@
 # ADR-004: Pre-computation and refresh
 
-**Status:** Proposed. Needs the owner's decision (section 3, architecture and
-concurrency).
+**Status:** Accepted 2026-12-01 at the Phase 3 checkpoint: nightly full rebuild
+into the inactive build schema, then an atomic view swap.
 
 ## Context
 

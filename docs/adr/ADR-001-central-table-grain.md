@@ -1,6 +1,7 @@
 # ADR-001: Grain of the central table
 
-**Status:** Proposed. Needs the owner's decision (section 3, core data model).
+**Status:** Accepted 2026-12-01 at the Phase 3 checkpoint: one row per encounter,
+with diagnoses, procedures and billing in their own facts.
 
 ## Context
 

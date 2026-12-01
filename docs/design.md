@@ -10,6 +10,14 @@ scale: volume by specialty and month with distinct patients, diagnosis-procedure
 combinations, readmission by specialty, and revenue by specialty and month. The
 clinical schema is read-only and is never touched.
 
+## Where the layer lives
+
+One database, two schemas. `clinical` is the given extract and stays as it is.
+`reporting` holds the published views. A loader role reads `clinical` and writes
+only the build schemas; a reader role can select from `reporting` and nothing
+else. The schema boundary is the decision (section 3, Phase 3), and it is
+enforced by grants rather than by a second database or server.
+
 ## Source shape
 
 The seven transactional tables plus two dimensions. Every child table hangs off
