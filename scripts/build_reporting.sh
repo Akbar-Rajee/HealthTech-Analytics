@@ -33,6 +33,8 @@ psql_run -v build_schema="$target" -f /work/sql/reporting/validate.sql 2>&1 | te
 psql_run -v build_schema="$target" -1 -f /work/sql/reporting/publish.sql
 finished=$(date +%s)
 
+psql_run -v build_schema="$target" -f /work/sql/reporting/audit.sql | tee -a "$log"
+
 {
     echo "built $target in $((finished - started)) s"
     psql_run -c "SELECT 'encounters = ' || count(*) FROM $target.fact_encounter
