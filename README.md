@@ -132,13 +132,15 @@ as: what the clinical schema costs today, before any reporting layer exists.
 | 3x default (10.8x) | 1,497,830 | q3 readmission, set-based | 0.908 s | 0.853 s |
 | 3x default (10.8x) | 1,497,830 | q4 revenue | 0.918 s | 0.953 s |
 
-Three warm runs at every scale, plus one cold run. Raw output,
+Three warm runs for every query that completed, plus one cold run; the timed-out
+readmission query was attempted once under its 120 s budget. Raw output,
 plans and server settings are in `results/baseline/<label>/`.
 
-The clinical schema misses the 1 s warm budget for two of the four questions at
-the default scale, and for all four at 3x default. The literal readmission query
-does not finish at any scale within 120 s: its plan runs one sequential scan of
-`encounters` per index discharge (see
+The clinical schema misses the 1 s warm budget for q1 and q2 at the default
+scale, and misses it by 4.6 s and 4.1 s at 3x default. q3 and q4 stay under 1 s
+warm at every scale, though q3 has only 92 ms of headroom at 3x default. The
+literal readmission query does not finish at any scale within 120 s: its plan
+runs one sequential scan of `encounters` per index discharge (see
 `results/baseline/given/explain/q3_readmission_naive.txt`). The same definition
 written as a join finishes in 71 ms at the given scale.
 
