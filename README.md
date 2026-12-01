@@ -113,13 +113,13 @@ run at each scale:
 
 | scale | encounters | question | median warm | cold |
 |---|---|---|---|---|
-| default (3.6x) | 498,270 | q1 volume | 0.003 s | 0.003 s |
-| default (3.6x) | 498,270 | q2 conditions + treatments | 0.114 s | 0.123 s |
-| default (3.6x) | 498,270 | q3 readmission | 0.003 s | 0.003 s |
-| default (3.6x) | 498,270 | q4 revenue | 0.002 s | 0.003 s |
-| 3x default (10.8x) | 1,494,377 | q1 volume | 0.003 s | 0.003 s |
-| 3x default (10.8x) | 1,494,377 | q2 conditions + treatments | 0.111 s | 0.117 s |
-| 3x default (10.8x) | 1,494,377 | q3 readmission | 0.002 s | 0.003 s |
+| default (3.6x) | 498,270 | q1 volume | 0.003 s | 0.004 s |
+| default (3.6x) | 498,270 | q2 conditions + treatments | 0.130 s | 0.119 s |
+| default (3.6x) | 498,270 | q3 readmission | 0.002 s | 0.003 s |
+| default (3.6x) | 498,270 | q4 revenue | 0.002 s | 0.004 s |
+| 3x default (10.8x) | 1,494,377 | q1 volume | 0.006 s | 0.006 s |
+| 3x default (10.8x) | 1,494,377 | q2 conditions + treatments | 0.167 s | 0.147 s |
+| 3x default (10.8x) | 1,494,377 | q3 readmission | 0.003 s | 0.003 s |
 | 3x default (10.8x) | 1,494,377 | q4 revenue | 0.002 s | 0.003 s |
 
 Every extract row is accounted for. `sql/reporting/audit.sql` runs after each
@@ -145,9 +145,12 @@ excluded billing row had zero paid, so the two totals matched exactly.
 
 Answers are saved per scale in `results/reporting/<label>/answers/`.
 
-At the largest scale the layer rebuilds in 177 to 192 s after a 39 s load, so a
-nightly refresh fits comfortably inside a night. That cost is in
+At 3x default the layer rebuilds in 187 s after a 39 s load (177 to 192 s across
+runs), so a nightly refresh fits comfortably inside a night. That cost is in
 `results/reporting/build.log`.
+
+Three fresh-volume rebuilds, the before and after timings and the check that a
+build writes nothing to `clinical` are in `results/05_verify/summary.md`.
 
 ## Repository map
 
@@ -171,6 +174,7 @@ results/02_diagnosis/     raw detection output for the findings memo
 results/readmission/      raw output of the transfer sensitivity calculation
 results/design/           raw output of the design-input queries
 results/reporting/        layer answers, timings and build log
+results/05_verify/        fresh-rebuild logs and before/after comparison
 docs/findings.md          findings ranked by risk, with evidence and cleared items
 docs/design.md            target ERD, grain table and refresh design
 docs/adr/                 decision records for the reporting layer
