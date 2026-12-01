@@ -12,7 +12,7 @@
 | Answers in a leadership meeting | Worst question 0.17 s at 1.5 million encounters, against a 1 s budget |
 | Clinical database never touched | Zero writes to any clinical table during a build, measured before and after |
 | Holds at next year's growth | Same four questions measured at 499,000 and 1.5 million encounters |
-| A refresh your team can explain | Nightly rebuild at 02:00, one command, previous version kept for rollback; 61 s at production size, about 4 minutes at 1.5 million |
+| A refresh your team can explain | Nightly rebuild at 02:00, one command, previous version kept for rollback; 61 s to rebuild at production size, about 4 minutes including the load at 1.5 million |
 | Provider department history from now on | Every provider version kept with dates and a confidence label; reports use the version current at the time |
 
 Before the layer, volume took 1.36 s at the default scale and 5.6 s at 1.5
