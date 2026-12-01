@@ -2,9 +2,9 @@
 
 A separate reporting layer over HealthTech's clinical extract, built so Dr. Efua
 Mensah's four leadership questions can be answered without touching the clinical
-database. This repository currently holds the phase 1 baseline: the extract
-loaded unchanged into PostgreSQL 16, and the four questions timed against the
-clinical schema as it is.
+database. This repository holds the phase 1 baseline, where the four questions
+are timed against the clinical schema as it is, and the reporting layer that
+answers the same questions from pre-computed marts in milliseconds.
 
 ## Prerequisites
 
@@ -19,11 +19,14 @@ clinical schema as it is.
 cp .env.example .env          # then change POSTGRES_PASSWORD
 docker compose up -d --wait
 ./scripts/load_clinical.sh M04_Resources
+./scripts/build_reporting.sh
+./scripts/answer_reporting.sh given
 python measure.py --label given --warm 3
+python measure.py --queries sql/reporting/questions --out results/reporting --label given --warm 3
 ./scripts/run_diagnosis.sh
 ```
 
-`./run_all.sh` runs those last three steps in order.
+`./run_all.sh` runs the load, build and measurement steps in order.
 
 The database listens on `127.0.0.1:5433` by default, so it does not collide with
 a local PostgreSQL on 5432. Credentials come from `.env`, which is never
@@ -91,6 +94,42 @@ A query file can carry its own budget with `-- measure-timeout: <seconds>`, and
 a query that exceeds it is recorded as a timeout with a plan-only EXPLAIN rather
 than dropped.
 
+## Reporting layer
+
+The layer lives in the same PostgreSQL database, in its own schema. `reporting`
+holds views only; `reporting_a` and `reporting_b` hold physical builds.
+
+`./scripts/build_reporting.sh` picks the inactive build schema, runs
+`sql/reporting/schema.sql` and `build.sql`, validates the result against the
+extract, then swaps the published views in one transaction. If validation fails,
+the previous build keeps serving. Nothing writes to `clinical`.
+
+It pre-computes four facts at their own grain, the diagnosis-procedure bridge,
+the provider versions and four marts: volume, condition-procedure, readmission
+and revenue.
+
+Measured the same way as the baseline, median of three warm runs plus one cold
+run at each scale:
+
+| scale | encounters | question | median warm | cold |
+|---|---|---|---|---|
+| default (3.6x) | 498,270 | q1 volume | 0.003 s | 0.003 s |
+| default (3.6x) | 498,270 | q2 conditions + treatments | 0.114 s | 0.123 s |
+| default (3.6x) | 498,270 | q3 readmission | 0.003 s | 0.003 s |
+| default (3.6x) | 498,270 | q4 revenue | 0.002 s | 0.003 s |
+| 3x default (10.8x) | 1,494,377 | q1 volume | 0.003 s | 0.003 s |
+| 3x default (10.8x) | 1,494,377 | q2 conditions + treatments | 0.111 s | 0.117 s |
+| 3x default (10.8x) | 1,494,377 | q3 readmission | 0.002 s | 0.003 s |
+| 3x default (10.8x) | 1,494,377 | q4 revenue | 0.002 s | 0.003 s |
+
+The layer holds fewer encounters than the extract because the duplicate
+encounters are quarantined: 1,007 at 3.6x and 3,453 at 3x default. Answers are
+saved per scale in `results/reporting/<label>/answers/`.
+
+At the largest scale the layer rebuilds in 177 s after a 39 s load, so a nightly
+refresh fits comfortably inside a night. That cost is in
+`results/reporting/build.log`.
+
 ## Repository map
 
 ```
@@ -101,14 +140,18 @@ scale_up.py               grow the extract, defects included
 measure.py                warm and cold timing harness
 scripts/load_clinical.sh  run the given schema and load scripts unmodified
 scripts/run_diagnosis.sh  run every detection query and save the raw output
+scripts/build_reporting.sh build, validate and publish the reporting layer
+scripts/answer_reporting.sh save the four layer answers for one label
 sql/baseline/             the four questions against the clinical schema
 sql/diagnosis/            one detection query per data finding
 sql/readmission/          the transfer sensitivity calculation for question 3
 sql/design/               design-input queries: bridge size, provider exposure
+sql/reporting/            layer DDL, build, validation, publish and questions
 results/baseline/         raw timing output, plans, server metadata
 results/02_diagnosis/     raw detection output for the findings memo
 results/readmission/      raw output of the transfer sensitivity calculation
 results/design/           raw output of the design-input queries
+results/reporting/        layer answers, timings and build log
 docs/findings.md          findings ranked by risk, with evidence and cleared items
 docs/design.md            target ERD, grain table and refresh design
 docs/adr/                 decision records for the reporting layer

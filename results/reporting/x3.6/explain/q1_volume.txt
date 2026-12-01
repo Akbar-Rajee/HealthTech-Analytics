@@ -1,0 +1,21 @@
+measured plan
+Sort  (cost=83.29..85.45 rows=864 width=62) (actual time=1.335..1.372 rows=864 loops=1)
+  Sort Key: dim_specialty.specialty_name, mart_volume_monthly.month, mart_volume_monthly.visit_type
+  Sort Method: quicksort  Memory: 88kB
+  Buffers: shared hit=38
+  ->  Nested Loop  (cost=0.16..41.15 rows=864 width=62) (actual time=0.022..0.500 rows=864 loops=1)
+        Buffers: shared hit=32
+        ->  Seq Scan on mart_volume_monthly  (cost=0.00..16.64 rows=864 width=34) (actual time=0.009..0.080 rows=864 loops=1)
+              Buffers: shared hit=8
+        ->  Memoize  (cost=0.16..0.24 rows=1 width=36) (actual time=0.000..0.000 rows=1 loops=864)
+              Cache Key: mart_volume_monthly.specialty_id
+              Cache Mode: logical
+              Hits: 852  Misses: 12  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+              Buffers: shared hit=24
+              ->  Index Scan using dim_specialty_pkey on dim_specialty  (cost=0.15..0.23 rows=1 width=36) (actual time=0.001..0.001 rows=1 loops=12)
+                    Index Cond: (specialty_id = mart_volume_monthly.specialty_id)
+                    Buffers: shared hit=24
+Planning:
+  Buffers: shared hit=240
+Planning Time: 0.507 ms
+Execution Time: 1.445 ms

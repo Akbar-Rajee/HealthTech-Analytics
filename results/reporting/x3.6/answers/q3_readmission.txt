@@ -1,0 +1,16 @@
+       specialty_name       | index_stays | readmissions | readmission_rate_pct | index_stays_including_transfers | readmissions_including_transfers | rate_including_transfers_pct 
+----------------------------+-------------+--------------+----------------------+---------------------------------+----------------------------------+------------------------------
+ General Surgery            |        5044 |          310 |                 6.15 |                            5409 |                              339 |                         6.27
+ Orthopaedics               |        7094 |          418 |                 5.89 |                            7481 |                              427 |                         5.71
+ Oncology                   |        9565 |          557 |                 5.82 |                           10276 |                              594 |                         5.78
+ Cardiology                 |        5968 |          339 |                 5.68 |                            6355 |                              362 |                         5.70
+ Psychiatry                 |        7101 |          397 |                 5.59 |                            7584 |                              421 |                         5.55
+ Pulmonology                |        7792 |          430 |                 5.52 |                            8361 |                              455 |                         5.44
+ Nephrology                 |        7820 |          427 |                 5.46 |                            8380 |                              461 |                         5.50
+ Emergency Medicine         |        7604 |          414 |                 5.44 |                            8152 |                              434 |                         5.32
+ Neurology                  |        5852 |          318 |                 5.43 |                            6189 |                              344 |                         5.56
+ General Medicine           |       10891 |          583 |                 5.35 |                           11658 |                              621 |                         5.33
+ Obstetrics and Gynaecology |        6337 |          326 |                 5.14 |                            6771 |                              348 |                         5.14
+ Paediatrics                |        8777 |          408 |                 4.65 |                            9337 |                              430 |                         4.61
+(12 rows)
+

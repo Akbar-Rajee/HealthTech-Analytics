@@ -1,0 +1,14 @@
+===== 2026-12-01 09:12:42 built reporting_a in 177 s =====
+readmit index = 269314
+bridge = 1366070
+procedures = 1366070
+diagnoses = 2741111
+billing = 1473396
+encounters = 1494377
+===== 2026-12-01 09:14:33 built reporting_b in 17 s =====
+readmit index = 24921
+bridge = 126377
+procedures = 126377
+billing = 136301
+encounters = 138436
+diagnoses = 253512

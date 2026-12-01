@@ -1,7 +1,8 @@
 # Reporting layer design
 
-Draft for the Phase 3 sign-off. Nothing described here is built yet; Phase 4
-implements it. The four decision records are in `docs/adr/`.
+Accepted in Phase 3 and built in Phase 4. Measured results, answers and the
+build log are in `results/reporting/`. The four decision records are in
+`docs/adr/`.
 
 ## What the layer must answer
 
