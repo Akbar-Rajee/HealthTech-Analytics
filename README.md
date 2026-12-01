@@ -104,10 +104,14 @@ scripts/run_diagnosis.sh  run every detection query and save the raw output
 sql/baseline/             the four questions against the clinical schema
 sql/diagnosis/            one detection query per data finding
 sql/readmission/          the transfer sensitivity calculation for question 3
+sql/design/               design-input queries: bridge size, provider exposure
 results/baseline/         raw timing output, plans, server metadata
 results/02_diagnosis/     raw detection output for the findings memo
 results/readmission/      raw output of the transfer sensitivity calculation
+results/design/           raw output of the design-input queries
 docs/findings.md          findings ranked by risk, with evidence and cleared items
+docs/design.md            target ERD, grain table and refresh design
+docs/adr/                 decision records for the reporting layer
 M04_Resources/            the given extract, schema and load script (read-only)
 ```
 

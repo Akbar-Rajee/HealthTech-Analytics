@@ -1,0 +1,12 @@
+ encounters_with_primary_and_proc | bridge_rows_one_primary | bridge_rows_every_primary | rows_added_by_every_primary 
+----------------------------------+-------------------------+---------------------------+-----------------------------
+                            84536 |                  126377 |                    127726 |                        1349
+
+ encounters | with_department | dept_differs_from_provider_current | specialty_differs_from_provider 
+------------+-----------------+------------------------------------+---------------------------------
+     138448 |           81106 |                               3649 |                            1397
+
+ providers | providers_with_multiple_encounter_departments 
+-----------+-----------------------------------------------
+       318 |                                            29
+
