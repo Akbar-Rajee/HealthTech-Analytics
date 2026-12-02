@@ -36,26 +36,41 @@ credentials from `.env` (never committed).
 
 ## Results
 
-Baseline (clinical schema, warm median, seconds): q1 0.347 / 1.362 / 5.605,
-q2 0.570 / 1.080 / 5.146, q3 correlated times out at 120 s, q3 set-based
-0.071 / 0.292 / 0.908, q4 0.112 / 0.290 / 0.918 at given / 3.6x / 10.8x.
+Baseline (clinical schema, warm median, seconds), given / 3.6x / 10.8x
+encounters: q1 0.347 / 1.362 / 5.605; q2 0.570 / 1.080 / 5.146; q3 correlated
+Times out at 120 s at every scale (kept as evidence); q3 set-based 0.071 / 0.292 /
+0.908; q4 0.112 / 0.290 / 0.918. Raw output and plans in `results/baseline/`.
 
-Layer (warm): worst question 0.167 s at 1.5 M encounters. Full tables and raw
-output in `results/`.
+Layer (warm): worst question 0.167 s at 1.5 M encounters (q2, the join); q1 0.006 s,
+q3 0.003 s, q4 0.002 s. Answers and timings in `results/reporting/`. Independent
+recomputation from `clinical.*` matches q1 and q4 row for row
+(`results/05_verify/independent/`).
 
 ## Improvement beyond the brief
 
-Data-quality gate (`scripts/scorecard.sh`, ADR-005): 16 checks, rate per 1,000
-rows, blocks the build on drift. Evidence: `docs/improvement-dq-gate.md`.
+Data-quality gate (`scripts/scorecard.sh`, ADR-005): 16 checks over `clinical`,
+each a rate per 1,000 exposed rows, compared with the last published run at the
+same scale. Blocks the build in ~19 s at 1.5 M encounters before any build work,
+and leaves the published views on the previous build. Also guards the label
+(`--label` required, registered, matching the recorded encounter count) so a typo
+or a mislabelled extract cannot publish a baseline. Evidence and the stopped-build
+demo: `docs/improvement-dq-gate.md`.
 
-## Repository map
+## Repository tree
 
 ```
-scripts/   load, build, scorecard, diagnosis, independent-check helpers
-sql/       baseline/, diagnosis/, readmission/, design/, independent/, reporting/
-docs/      findings.md, memo.md, design.md, nosql-memo.md, adr/ (5), improvement-dq-gate.md
-results/   baseline/, 02_diagnosis/, reporting/, 05_verify/
-M04_Resources/   given extract, schema, load script (read-only)
+.
+├── scripts/          load, build, scorecard, diagnosis, independent-check helpers
+├── sql/
+│   ├── baseline/     the four questions against the clinical schema
+│   ├── diagnosis/    26 detection queries + investigations/
+│   ├── readmission/  transfer sensitivity for question 3
+│   ├── design/       bridge size and provider exposure inputs
+│   ├── independent/  q1 and q4 recomputed from clinical.*
+│   └── reporting/    DDL, build, validate, audit, publish, questions, dq gate
+├── docs/             findings, memo, design, nosql-memo, adr/ (5), improvement-dq-gate
+├── results/          baseline/, 02_diagnosis/, reporting/, 05_verify/
+└── M04_Resources/    given extract, schema, load script (read-only)
 ```
 
 ## Links
