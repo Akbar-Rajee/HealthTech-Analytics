@@ -1,0 +1,198 @@
+<mxfile host="65bd71144e">
+    <diagram id="source-erd" name="Source system">
+        <mxGraphModel dx="696" dy="489" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=left;spacing=10;" value="SOURCE SYSTEM — clinical schema as provided&lt;br&gt;Dashed connectors show logical references only: the source declares no foreign-key constraints." vertex="1">
+                    <mxGeometry height="60" width="1450" x="70" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-specialties" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;specialties&lt;/b&gt;&lt;br&gt;PK specialty_id : integer&lt;br&gt;specialty_name : text" vertex="1">
+                    <mxGeometry height="110" width="250" x="70" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-departments" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;departments&lt;/b&gt;&lt;br&gt;PK department_id : integer&lt;br&gt;department_name : text&lt;br&gt;hospital_id : integer&lt;br&gt;hospital_name : text" vertex="1">
+                    <mxGeometry height="150" width="270" x="400" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-providers" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;providers&lt;/b&gt;&lt;br&gt;PK provider_id : integer&lt;br&gt;full_name : text&lt;br&gt;specialty_id : integer&lt;br&gt;department_id : integer&lt;br&gt;npi : text&lt;br&gt;active : boolean&lt;br&gt;hired_at : date" vertex="1">
+                    <mxGeometry height="210" width="280" x="760" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-patients" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;patients&lt;/b&gt;&lt;br&gt;PK patient_id : integer&lt;br&gt;first_name : text&lt;br&gt;last_name : text&lt;br&gt;date_of_birth : date&lt;br&gt;sex : text&lt;br&gt;city : text&lt;br&gt;region : text&lt;br&gt;registered_at : date" vertex="1">
+                    <mxGeometry height="220" width="270" x="70" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-encounters" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;encounters&lt;/b&gt;&lt;br&gt;PK encounter_id : integer&lt;br&gt;patient_id : integer&lt;br&gt;provider_id : integer&lt;br&gt;department_id : integer&lt;br&gt;visit_type : text&lt;br&gt;admission_date : date&lt;br&gt;discharge_date : date&lt;br&gt;admission_source : text&lt;br&gt;discharge_disposition : text&lt;br&gt;specialty_id : integer" vertex="1">
+                    <mxGeometry height="270" width="300" x="400" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-diagnoses" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;diagnoses&lt;/b&gt;&lt;br&gt;PK diagnosis_id : integer&lt;br&gt;encounter_id : integer&lt;br&gt;icd10_code : text&lt;br&gt;icd10_description : text&lt;br&gt;is_primary : boolean&lt;br&gt;diagnosed_at : date" vertex="1">
+                    <mxGeometry height="190" width="280" x="800" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-procedures" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;procedures&lt;/b&gt;&lt;br&gt;PK procedure_id : integer&lt;br&gt;encounter_id : integer&lt;br&gt;cpt_code : text&lt;br&gt;cpt_description : text&lt;br&gt;performed_at : date&lt;br&gt;provider_id : integer" vertex="1">
+                    <mxGeometry height="190" width="280" x="1160" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-billing" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;" value="&lt;b&gt;billing&lt;/b&gt;&lt;br&gt;PK billing_id : integer&lt;br&gt;encounter_id : integer&lt;br&gt;charge_amount : numeric(12,2)&lt;br&gt;payer_type : text&lt;br&gt;billed_at : date&lt;br&gt;paid_amount : numeric(12,2)&lt;br&gt;payment_status : text" vertex="1">
+                    <mxGeometry height="210" width="280" x="800" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-1" edge="1" parent="1" source="s-specialties" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-departments" value="specialty_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-2" edge="1" parent="1" source="s-specialties" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-providers" value="specialty_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-3" edge="1" parent="1" source="s-departments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-providers" value="department_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-4" edge="1" parent="1" source="s-patients" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-encounters" value="patient_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-5" edge="1" parent="1" source="s-providers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-encounters" value="provider_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-6" edge="1" parent="1" source="s-departments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-encounters" value="department_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-7" edge="1" parent="1" source="s-specialties" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-encounters" value="specialty_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-8" edge="1" parent="1" source="s-encounters" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#82b366;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-diagnoses" value="encounter_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-9" edge="1" parent="1" source="s-encounters" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#82b366;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-procedures" value="encounter_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-10" edge="1" parent="1" source="s-encounters" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#82b366;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-billing" value="encounter_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s-rel-11" edge="1" parent="1" source="s-providers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="s-procedures" value="provider_id (logical)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="reporting-erd" name="Reporting layer">
+        <mxGraphModel dx="2193" dy="1541" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="r-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=left;spacing=10;" value="REPORTING LAYER — physical build tables behind the published reporting views&lt;br&gt;Solid connectors = declared foreign keys. Dashed connectors = logical join, bridge, or aggregate lineage (not an enforced FK)." vertex="1">
+                    <mxGeometry height="60" width="2100" x="50" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-date" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;dim_date&lt;/b&gt;&lt;br&gt;PK date_key : date&lt;br&gt;year, month, day : smallint&lt;br&gt;day_of_week : smallint&lt;br&gt;is_weekend : boolean" vertex="1">
+                    <mxGeometry height="140" width="250" x="50" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-specialty" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;dim_specialty&lt;/b&gt;&lt;br&gt;PK specialty_id : integer&lt;br&gt;specialty_name : text" vertex="1">
+                    <mxGeometry height="100" width="250" x="350" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-department" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;dim_department&lt;/b&gt;&lt;br&gt;PK department_id : integer&lt;br&gt;department_name : text&lt;br&gt;hospital_id : integer&lt;br&gt;hospital_name : text" vertex="1">
+                    <mxGeometry height="130" width="260" x="650" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-provider" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;dim_provider_history&lt;/b&gt;&lt;br&gt;PK provider_key : bigint&lt;br&gt;provider_id, department_id, specialty_id&lt;br&gt;valid_from, valid_to : date&lt;br&gt;is_current : boolean&lt;br&gt;confidence : text&lt;br&gt;loaded_at : timestamptz&lt;br&gt;UQ (provider_id, valid_from)" vertex="1">
+                    <mxGeometry height="180" width="290" x="960" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-patient" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;dim_patient&lt;/b&gt;&lt;br&gt;PK patient_id : integer&lt;br&gt;sex_as_recorded, sex : text&lt;br&gt;date_of_birth : date&lt;br&gt;birth_anomaly : text&lt;br&gt;city, region : text&lt;br&gt;registered_at : date" vertex="1">
+                    <mxGeometry height="160" width="270" x="1300" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-condition" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;dim_condition&lt;/b&gt;&lt;br&gt;PK condition_key : text&lt;br&gt;icd10_description : text&lt;br&gt;raw_spellings : integer" vertex="1">
+                    <mxGeometry height="120" width="250" x="1620" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-procedure-dim" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;dim_procedure&lt;/b&gt;&lt;br&gt;PK cpt_code : text&lt;br&gt;cpt_description : text" vertex="1">
+                    <mxGeometry height="100" width="250" x="1920" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-encounter" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;fact_encounter&lt;/b&gt;&lt;br&gt;PK encounter_id : integer&lt;br&gt;patient_id : integer (natural key)&lt;br&gt;FK provider_key, specialty_id, department_id&lt;br&gt;admission_date, discharge_date : date&lt;br&gt;visit_type, admission_source, discharge_disposition&lt;br&gt;length_of_stay_days : integer" vertex="1">
+                    <mxGeometry height="190" width="360" x="480" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-diagnosis" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;fact_diagnosis&lt;/b&gt;&lt;br&gt;PK diagnosis_id : integer&lt;br&gt;FK encounter_id, condition_key&lt;br&gt;icd10_code_raw : text&lt;br&gt;is_primary, is_designated_primary : boolean" vertex="1">
+                    <mxGeometry height="150" width="310" x="930" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-procedure-fact" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;fact_procedure&lt;/b&gt;&lt;br&gt;PK procedure_id : integer&lt;br&gt;FK encounter_id, cpt_code" vertex="1">
+                    <mxGeometry height="110" width="260" x="1330" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-billing" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;fact_billing&lt;/b&gt;&lt;br&gt;PK billing_id : integer&lt;br&gt;FK encounter_id&lt;br&gt;charge_amount, paid_amount : numeric&lt;br&gt;payer_type, payment_status : text&lt;br&gt;billed_at : date&lt;br&gt;payment_state : text" vertex="1">
+                    <mxGeometry height="160" width="300" x="70" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-bridge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;bridge_diagnosis_procedure&lt;/b&gt;&lt;br&gt;PK diagnosis_id, procedure_id&lt;br&gt;encounter_id : integer&lt;br&gt;One designated primary diagnosis paired&lt;br&gt;with each procedure on the same encounter" vertex="1">
+                    <mxGeometry height="150" width="330" x="1690" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-mart-volume" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;mart_volume_monthly&lt;/b&gt;&lt;br&gt;PK month, specialty_id, visit_type&lt;br&gt;encounters, distinct patients : bigint&lt;br&gt;Source: fact_encounter" vertex="1">
+                    <mxGeometry height="130" width="340" x="50" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-mart-condition" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;mart_condition_procedure&lt;/b&gt;&lt;br&gt;PK month, specialty_id, condition_key, cpt_code&lt;br&gt;encounters : bigint&lt;br&gt;Source: diagnosis-procedure bridge" vertex="1">
+                    <mxGeometry height="140" width="400" x="510" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-mart-readmission" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;mart_readmission&lt;/b&gt;&lt;br&gt;PK month, specialty_id&lt;br&gt;index_stays, readmissions, rate_pct&lt;br&gt;transfer-sensitivity measures and rate&lt;br&gt;Source: fact_encounter" vertex="1">
+                    <mxGeometry height="150" width="390" x="1040" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-mart-revenue" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;mart_revenue_monthly&lt;/b&gt;&lt;br&gt;PK month, specialty_id&lt;br&gt;charged_total, paid_total, outstanding&lt;br&gt;negative_charge_paid, overpayment_excess&lt;br&gt;net : numeric&lt;br&gt;Source: fact_billing and fact_encounter" vertex="1">
+                    <mxGeometry height="160" width="420" x="1570" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-q-enc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;quarantine_encounter&lt;/b&gt;&lt;br&gt;PK encounter_id : integer&lt;br&gt;reason : text" vertex="1">
+                    <mxGeometry height="90" width="270" x="440" y="1080" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-q-diag" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;quarantine_diagnosis&lt;/b&gt;&lt;br&gt;PK diagnosis_id : integer&lt;br&gt;reason : text" vertex="1">
+                    <mxGeometry height="90" width="270" x="830" y="1080" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-q-bill" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=left;verticalAlign=top;spacingLeft=7;spacingTop=7;" value="&lt;b&gt;quarantine_billing&lt;/b&gt;&lt;br&gt;PK billing_id : integer&lt;br&gt;reason : text" vertex="1">
+                    <mxGeometry height="90" width="270" x="1220" y="1080" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-1" edge="1" parent="1" source="r-patient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-encounter" value="patient_id (logical)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-2" edge="1" parent="1" source="r-provider" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-encounter" value="provider_key">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-3" edge="1" parent="1" source="r-specialty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-encounter" value="specialty_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-4" edge="1" parent="1" source="r-department" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-encounter" value="department_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-5" edge="1" parent="1" source="r-date" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-encounter" value="admission_date">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-6" edge="1" parent="1" source="r-encounter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-diagnosis" value="encounter_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-7" edge="1" parent="1" source="r-encounter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-procedure-fact" value="encounter_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-8" edge="1" parent="1" source="r-encounter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-billing" value="encounter_id">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-9" edge="1" parent="1" source="r-condition" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-diagnosis" value="condition_key">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-10" edge="1" parent="1" source="r-procedure-dim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-procedure-fact" value="cpt_code">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-11" edge="1" parent="1" source="r-diagnosis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-bridge" value="paired by encounter_id (logical)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-12" edge="1" parent="1" source="r-procedure-fact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-bridge" value="paired by encounter_id (logical)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-13" edge="1" parent="1" source="r-encounter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-volume" value="aggregated from facts">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-14" edge="1" parent="1" source="r-specialty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-volume" value="aggregate grain: month + specialty">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-15" edge="1" parent="1" source="r-bridge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-condition" value="aggregated from bridge">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-16" edge="1" parent="1" source="r-specialty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-condition" value="aggregate grain: month + specialty">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-17" edge="1" parent="1" source="r-encounter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-readmission" value="aggregated from encounters">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-18" edge="1" parent="1" source="r-specialty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-readmission" value="aggregate grain: month + specialty">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-19" edge="1" parent="1" source="r-billing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-revenue" value="aggregated from billing + encounters">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r-rel-20" edge="1" parent="1" source="r-specialty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d79b00;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;" target="r-mart-revenue" value="aggregate grain: month + specialty">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
