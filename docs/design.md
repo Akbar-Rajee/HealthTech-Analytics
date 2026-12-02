@@ -83,6 +83,12 @@ A nightly full rebuild into the inactive build schema, validated, then published
 by swapping views in one transaction. The previous build stays available for a
 rollback. Details and alternatives are in ADR-004.
 
+Before the rebuild starts, a data-quality gate measures the 15 findings against
+the last accepted run at the same scale and stops the refresh if a defect rate
+moves beyond its tolerance, leaving the published views on the previous build.
+It adds 6 s to a 23 s refresh at the given extract and 19 s to 199 s at 1.5
+million encounters. See ADR-005 and `docs/improvement-dq-gate.md`.
+
 ```mermaid
 sequenceDiagram
     participant C as clinical schema (read-only)

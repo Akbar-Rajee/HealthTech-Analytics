@@ -19,7 +19,7 @@ answers the same questions from pre-computed marts in milliseconds.
 cp .env.example .env          # then change POSTGRES_PASSWORD
 docker compose up -d --wait
 ./scripts/load_clinical.sh M04_Resources
-./scripts/build_reporting.sh
+./scripts/build_reporting.sh --label given
 ./scripts/answer_reporting.sh given
 python measure.py --label given --warm 3
 python measure.py --queries sql/reporting/questions --out results/reporting --label given --warm 3
@@ -104,6 +104,26 @@ holds views only; `reporting_a` and `reporting_b` hold physical builds.
 extract, then swaps the published views in one transaction. If validation fails,
 the previous build keeps serving. Nothing writes to `clinical`.
 
+## Data-quality gate
+
+Before building, `./scripts/build_reporting.sh` runs `./scripts/scorecard.sh`,
+which measures the 15 findings in `docs/findings.md` against the extract, compares
+each rate per 1,000 exposed rows with the last published run at the same scale,
+and stops the build when one moves beyond its tolerance. Validation ties the layer
+to the extract; the gate catches the extract itself changing, which validation
+cannot see. Runs are kept in `reporting.dq_run` and `reporting.dq_history`.
+
+```bash
+./scripts/build_reporting.sh --label given          # gate, then build and publish
+./scripts/scorecard.sh --label given                # measure only, exit 3 on drift
+./scripts/scorecard.sh --label given --accept \
+    --note "source fixed payment status"            # re-baseline after review
+```
+
+Evidence at the three scales, and a build that the gate stopped on real drifted
+data, are in `docs/improvement-dq-gate.md` and
+`results/reporting/scorecard/`.
+
 It pre-computes four facts at their own grain, the diagnosis-procedure bridge,
 the provider versions and four marts: volume, condition-procedure, readmission
 and revenue.
@@ -168,20 +188,21 @@ scale_up.py               grow the extract, defects included
 measure.py                warm and cold timing harness
 scripts/load_clinical.sh  run the given schema and load scripts unmodified
 scripts/run_diagnosis.sh  run every detection query and save the raw output
-scripts/build_reporting.sh build, validate and publish the reporting layer
+scripts/build_reporting.sh gate, build, validate and publish the reporting layer
+scripts/scorecard.sh     measure the 15 findings, gate the build, record history
 scripts/check_independent_answers.sh compare layer answers with the clinical schema
 scripts/answer_reporting.sh save the four layer answers for one label
 sql/baseline/             the four questions against the clinical schema
 sql/diagnosis/            one detection query per data finding
 sql/readmission/          the transfer sensitivity calculation for question 3
 sql/design/               design-input queries: bridge size, provider exposure
-sql/reporting/            layer DDL, build, validation, audit, publish and questions
+sql/reporting/            layer DDL, build, validation, audit, publish, questions, dq gate
 sql/independent/          q1 and q4 recomputed from the clinical schema
 results/baseline/         raw timing output, plans, server metadata
 results/02_diagnosis/     raw detection output for the findings memo
 results/readmission/      raw output of the transfer sensitivity calculation
 results/design/           raw output of the design-input queries
-results/reporting/        layer answers, timings and build log
+results/reporting/        layer answers, timings, build log and scorecard evidence
 results/05_verify/        fresh-rebuild logs and before/after comparison
 docs/findings.md          findings ranked by risk, with evidence and cleared items
 docs/memo.md              one-page memo to Dr. Mensah
@@ -237,3 +258,6 @@ written as a join finishes in 71 ms at the given scale.
   budget. The two spellings are the same definition, not two definitions.
 - The timeout figures are lower bounds: the query was cancelled at 120 s, so it
   took at least that long, and the true cost is not measured.
+- The data-quality gate's tolerances are judgement calls set from the shape of
+  each measure, not agreed with the client. A drift smaller than a band passes;
+  the rate is visible in `reporting.dq_history` but no one is paged.

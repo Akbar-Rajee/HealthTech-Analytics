@@ -8,7 +8,7 @@ label=${LABEL:-given}
 
 docker compose up -d --wait
 ./scripts/load_clinical.sh M04_Resources
-./scripts/build_reporting.sh
+./scripts/build_reporting.sh --label "$label"
 ./scripts/answer_reporting.sh "$label"
 python measure.py --label "$label" --warm 3
 python measure.py --queries sql/reporting/questions --out results/reporting --label "$label" --warm 3

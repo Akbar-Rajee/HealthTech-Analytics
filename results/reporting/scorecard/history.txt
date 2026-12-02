@@ -1,0 +1,7 @@
+1|09:27:26|given|reporting_b|new|published|
+2|09:27:58|given|reporting_b|pass|pending|
+3|09:28:22|x3.6|reporting_a|new|published|
+4|09:29:39|x3.6|reporting_a|pass|pending|
+5|09:30:29|x10.8|reporting_b|new|published|
+6|09:34:19|x10.8|reporting_b|pass|pending|
+7|09:34:41|given|reporting_a|drift|blocked|

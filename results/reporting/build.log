@@ -280,3 +280,544 @@ procedures = 1366070
 diagnoses = 2741111
 billing = 1473396
 encounters = 1494377
+===== 2026-12-02 09:15:42 building reporting_b at given =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        18096 |  136612 |      132.4627 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |       136301 |  136301 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |       117035 |  137399 |      851.7893 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |        26665 |   29470 |      904.8185 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |          252 |  138688 |        1.8170 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |         2100 |  255612 |        8.2156 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |          141 |  136612 |        1.0321 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |          577 |  136612 |        4.2236 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |          311 |  136612 |        2.2765 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |         1515 |  135882 |       11.1494 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |         2806 |  138688 |       20.2325 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |        57434 |  138688 |      414.1238 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |          180 |  138688 |        1.2979 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |         1715 |   40520 |       42.3248 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |         2681 |   81254 |       32.9953 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |         5229 |  138448 |       37.7687 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|1
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+scorecard run 1 at given: new
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_b
+===== 2026-12-02 09:16:36 building reporting_a at x3.6 =====
+psql:/work/sql/reporting/dq_scorecard.sql:57: ERROR:  could not resize shared memory segment "/PostgreSQL.708013922" to 8388608 bytes: No space left on device
+build blocked at x3.6; published views left on the previous build
+===== 2026-12-02 09:17:42 building reporting_a at x10.8 =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |       195797 | 1477421 |      132.5262 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |      1474311 | 1474311 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |      1265780 | 1486172 |      851.7049 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |       288332 |  317921 |      906.9297 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |         3453 | 1497830 |        2.3053 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |        22709 | 2765591 |        8.2113 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |         1519 | 1477421 |        1.0281 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |         5964 | 1477421 |        4.0368 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |         3110 | 1477421 |        2.1050 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |        16380 | 1469770 |       11.1446 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |        28060 | 1497830 |       18.7338 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |       620243 | 1497830 |      414.0944 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |         1941 | 1497830 |        1.2959 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |        18850 |  445265 |       42.3343 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |        28991 |  877587 |       33.0349 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |        56479 | 1495233 |       37.7727 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|2
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+
+psql:/work/sql/reporting/dq_scorecard.sql:129: ERROR:  syntax error at or near "un_id"
+LINE 1: un_id'));
+        ^
+build blocked at x10.8; published views left on the previous build
+===== 2026-12-02 09:18:06 building reporting_a at given =====
+psql:/work/sql/reporting/dq_scorecard.sql:116: ERROR:  relation "reporting.dq_history" does not exist
+LINE 11: FROM reporting.dq_history
+              ^
+build blocked at given; published views left on the previous build
+===== 2026-12-02 09:18:37 building reporting_a at given =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        18096 |  136612 |      132.4627 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |       136301 |  136301 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |       117035 |  137399 |      851.7893 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |        26665 |   29470 |      904.8185 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |          252 |  138688 |        1.8170 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |         2100 |  255612 |        8.2156 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |          141 |  136612 |        1.0321 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |          577 |  136612 |        4.2236 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |          311 |  136612 |        2.2765 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |         1515 |  135882 |       11.1494 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |         2806 |  138688 |       20.2325 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |        57434 |  138688 |      414.1238 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |          180 |  138688 |        1.2979 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |         1715 |   40520 |       42.3248 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |         2681 |   81254 |       32.9953 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |         5229 |  138448 |       37.7687 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|1
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+scorecard run 1 at given: new
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+encounters_loaded|138688
+encounters_quarantined|252
+encounters_quarantined_groups|252
+encounters_in_fact|138436
+diagnoses_loaded|255612
+diagnoses_on_quarantined|0
+diagnoses_duplicate_rows|2100
+diagnoses_in_fact|253512
+procedures_loaded|126377
+procedures_on_quarantined|0
+procedures_in_fact|126377
+billing_loaded|136612
+billing_quarantined_orphan|311
+billing_quarantined_duplicate|0
+billing_in_fact|136301
+billing_paid_loaded|183612932.65
+billing_paid_quarantined|0.00
+billing_paid_in_fact|183612932.65
+revenue_mart_paid|183612932.65
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_a in 20 s
+readmit index = 24921
+bridge = 126377
+procedures = 126377
+diagnoses = 253512
+encounters = 138436
+billing = 136301
+===== 2026-12-02 09:19:29 building reporting_b at x3.6 =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        65475 |  493320 |      132.7232 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |       492387 |  492387 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |       422730 |  496325 |      851.7201 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |        96151 |  105737 |      909.3411 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |         1007 |  499277 |        2.0169 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |         7591 |  924019 |        8.2152 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |          514 |  493320 |        1.0419 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |         1891 |  493320 |        3.8332 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |          933 |  493320 |        1.8913 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |         5458 |  490859 |       11.1193 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |         8418 |  499277 |       16.8604 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |       206707 |  499277 |      414.0127 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |          641 |  499277 |        1.2839 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |         6756 |  159314 |       42.4068 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |         9691 |  292570 |       33.1237 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |        18871 |  498408 |       37.8626 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|3
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+scorecard run 3 at x3.6: new
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_b
+encounters_loaded|499277
+encounters_quarantined|1007
+encounters_quarantined_groups|851
+encounters_in_fact|498270
+diagnoses_loaded|924019
+diagnoses_on_quarantined|489
+diagnoses_duplicate_rows|7591
+diagnoses_in_fact|915944
+procedures_loaded|456597
+procedures_on_quarantined|226
+procedures_in_fact|456371
+billing_loaded|493320
+billing_quarantined_orphan|933
+billing_quarantined_duplicate|247
+billing_in_fact|492140
+billing_paid_loaded|662698071.48
+billing_paid_quarantined|312562.07
+billing_paid_in_fact|662385509.41
+revenue_mart_paid|662385509.41
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_b in 78 s
+readmit index = 89845
+bridge = 456371
+procedures = 456371
+diagnoses = 915944
+billing = 492140
+encounters = 498270
+===== 2026-12-02 09:21:53 building reporting_a at x10.8 =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |       195797 | 1477421 |      132.5262 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |      1474311 | 1474311 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |      1265780 | 1486172 |      851.7049 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |       288332 |  317921 |      906.9297 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |         3453 | 1497830 |        2.3053 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |        22709 | 2765591 |        8.2113 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |         1519 | 1477421 |        1.0281 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |         5964 | 1477421 |        4.0368 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |         3110 | 1477421 |        2.1050 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |        16380 | 1469770 |       11.1446 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |        28060 | 1497830 |       18.7338 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |       620243 | 1497830 |      414.0944 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |         1941 | 1497830 |        1.2959 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |        18850 |  445265 |       42.3343 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |        28991 |  877587 |       33.0349 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |        56479 | 1495233 |       37.7727 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|5
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+scorecard run 5 at x10.8: new
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+encounters_loaded|1497830
+encounters_quarantined|3453
+encounters_quarantined_groups|2615
+encounters_in_fact|1494377
+diagnoses_loaded|2765591
+diagnoses_on_quarantined|1791
+diagnoses_duplicate_rows|22709
+diagnoses_in_fact|2741111
+procedures_loaded|1366897
+procedures_on_quarantined|827
+procedures_in_fact|1366070
+billing_loaded|1477421
+billing_quarantined_orphan|3110
+billing_quarantined_duplicate|915
+billing_in_fact|1473396
+billing_paid_loaded|1985810632.38
+billing_paid_quarantined|1166012.91
+billing_paid_in_fact|1984644619.47
+revenue_mart_paid|1984644619.47
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_a in 205 s
+readmit index = 269314
+bridge = 1366070
+procedures = 1366070
+diagnoses = 2741111
+billing = 1473396
+encounters = 1494377
+===== 2026-12-02 09:26:12 building reporting_b at given =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |       195405 | 1477421 |      132.2609 |      132.4627 |     -0.15 |         10.00 | pass
+ finding_02  | billing date is the admission date          |      1474311 | 1474311 |     1000.0000 |     1000.0000 |      0.00 |          1.00 | pass
+ finding_03  | one condition written two ways              |      1265780 | 1486172 |      851.7049 |      851.7893 |     -0.01 |          3.00 | pass
+ finding_04  | readmission denominator is contestable      |       288332 |  317921 |      906.9297 |      904.8185 |      0.23 |          2.00 | pass
+ finding_05a | duplicate encounters                        |         3453 | 1497830 |        2.3053 |        1.8170 |     26.87 |         20.00 | drift
+ finding_05b | duplicate diagnosis rows                    |        22709 | 2765591 |        8.2113 |        8.2156 |     -0.05 |         20.00 | pass
+ finding_06  | negative charges with no positive partner   |         1519 | 1477421 |        1.0281 |        1.0321 |     -0.39 |         20.00 | pass
+ finding_07  | paid above charge                           |         5964 | 1477421 |        4.0368 |        4.2236 |     -4.42 |         10.00 | pass
+ finding_08  | money that cannot be attributed             |         3110 | 1477421 |        2.1050 |        2.2765 |     -7.53 |         20.00 | pass
+ finding_09  | more than one primary diagnosis             |        16380 | 1469770 |       11.1446 |       11.1494 |     -0.04 |         10.00 | pass
+ finding_10  | no diagnosis and no billing                 |        28060 | 1497830 |       18.7338 |       20.2325 |     -7.41 |          5.00 | drift
+ finding_11  | department missing before 2025-07           |       620243 | 1497830 |      414.0944 |      414.1238 |     -0.01 |          5.00 | pass
+ finding_12  | dates that run backwards                    |         1941 | 1497830 |        1.2959 |        1.2979 |     -0.15 |         10.00 | pass
+ finding_13  | patient demographics not usable as recorded |        18850 |  445265 |       42.3343 |       42.3248 |      0.02 |          5.00 | pass
+ finding_14  | department and specialty disagree           |        28991 |  877587 |       33.0349 |       32.9953 |      0.12 |         10.00 | pass
+ finding_15  | encounters under inactive providers         |        56479 | 1495233 |       37.7727 |       37.7687 |      0.01 |          5.00 | pass
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|7
+(1 row)
+
+      ?column?      
+--------------------
+ DQ_OUTCOME|drift|2
+(1 row)
+scorecard run 7 at given: drift
+build blocked at given; published views left on the previous build
+===== 2026-12-02 09:27:25 building reporting_b at given =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        18060 |  136612 |      132.1992 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |       136301 |  136301 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |       117035 |  137399 |      851.7893 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |        26665 |   29470 |      904.8185 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |          252 |  138688 |        1.8170 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |         2100 |  255612 |        8.2156 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |          141 |  136612 |        1.0321 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |          577 |  136612 |        4.2236 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |          311 |  136612 |        2.2765 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |         1515 |  135882 |       11.1494 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |         2806 |  138688 |       20.2325 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |        57434 |  138688 |      414.1238 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |          180 |  138688 |        1.2979 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |         1715 |   40520 |       42.3248 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |         2681 |   81254 |       32.9953 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |         5229 |  138448 |       37.7687 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|1
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+scorecard run 1 at given: new
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_b
+encounters_loaded|138688
+encounters_quarantined|252
+encounters_quarantined_groups|252
+encounters_in_fact|138436
+diagnoses_loaded|255612
+diagnoses_on_quarantined|0
+diagnoses_duplicate_rows|2100
+diagnoses_in_fact|253512
+procedures_loaded|126377
+procedures_on_quarantined|0
+procedures_in_fact|126377
+billing_loaded|136612
+billing_quarantined_orphan|311
+billing_quarantined_duplicate|0
+billing_in_fact|136301
+billing_paid_loaded|183612932.65
+billing_paid_quarantined|0.00
+billing_paid_in_fact|183612932.65
+revenue_mart_paid|183612932.65
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_b in 23 s
+readmit index = 24921
+bridge = 126377
+procedures = 126377
+encounters = 138436
+billing = 136301
+diagnoses = 253512
+===== 2026-12-02 09:28:20 building reporting_a at x3.6 =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        65341 |  493320 |      132.4516 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |       492387 |  492387 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |       422730 |  496325 |      851.7201 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |        96151 |  105737 |      909.3411 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |         1007 |  499277 |        2.0169 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |         7591 |  924019 |        8.2152 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |          514 |  493320 |        1.0419 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |         1891 |  493320 |        3.8332 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |          933 |  493320 |        1.8913 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |         5458 |  490859 |       11.1193 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |         8418 |  499277 |       16.8604 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |       206707 |  499277 |      414.0127 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |          641 |  499277 |        1.2839 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |         6756 |  159314 |       42.4068 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |         9691 |  292570 |       33.1237 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |        18871 |  498408 |       37.8626 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|3
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+scorecard run 3 at x3.6: new
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+encounters_loaded|499277
+encounters_quarantined|1007
+encounters_quarantined_groups|851
+encounters_in_fact|498270
+diagnoses_loaded|924019
+diagnoses_on_quarantined|489
+diagnoses_duplicate_rows|7591
+diagnoses_in_fact|915944
+procedures_loaded|456597
+procedures_on_quarantined|226
+procedures_in_fact|456371
+billing_loaded|493320
+billing_quarantined_orphan|933
+billing_quarantined_duplicate|247
+billing_in_fact|492140
+billing_paid_loaded|662698071.48
+billing_paid_quarantined|312562.07
+billing_paid_in_fact|662385509.41
+revenue_mart_paid|662385509.41
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_a in 63 s
+readmit index = 89845
+bridge = 456371
+procedures = 456371
+diagnoses = 915944
+billing = 492140
+encounters = 498270
+===== 2026-12-02 09:30:27 building reporting_b at x10.8 =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |       195405 | 1477421 |      132.2609 |               |           |         10.00 | new
+ finding_02  | billing date is the admission date          |      1474311 | 1474311 |     1000.0000 |               |           |          1.00 | new
+ finding_03  | one condition written two ways              |      1265780 | 1486172 |      851.7049 |               |           |          3.00 | new
+ finding_04  | readmission denominator is contestable      |       288332 |  317921 |      906.9297 |               |           |          2.00 | new
+ finding_05a | duplicate encounters                        |         3453 | 1497830 |        2.3053 |               |           |         20.00 | new
+ finding_05b | duplicate diagnosis rows                    |        22709 | 2765591 |        8.2113 |               |           |         20.00 | new
+ finding_06  | negative charges with no positive partner   |         1519 | 1477421 |        1.0281 |               |           |         20.00 | new
+ finding_07  | paid above charge                           |         5964 | 1477421 |        4.0368 |               |           |         10.00 | new
+ finding_08  | money that cannot be attributed             |         3110 | 1477421 |        2.1050 |               |           |         20.00 | new
+ finding_09  | more than one primary diagnosis             |        16380 | 1469770 |       11.1446 |               |           |         10.00 | new
+ finding_10  | no diagnosis and no billing                 |        28060 | 1497830 |       18.7338 |               |           |          5.00 | new
+ finding_11  | department missing before 2025-07           |       620243 | 1497830 |      414.0944 |               |           |          5.00 | new
+ finding_12  | dates that run backwards                    |         1941 | 1497830 |        1.2959 |               |           |         10.00 | new
+ finding_13  | patient demographics not usable as recorded |        18850 |  445265 |       42.3343 |               |           |          5.00 | new
+ finding_14  | department and specialty disagree           |        28991 |  877587 |       33.0349 |               |           |         10.00 | new
+ finding_15  | encounters under inactive providers         |        56479 | 1495233 |       37.7727 |               |           |          5.00 | new
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|5
+(1 row)
+
+     ?column?     
+------------------
+ DQ_OUTCOME|new|0
+(1 row)
+scorecard run 5 at x10.8: new
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_b
+encounters_loaded|1497830
+encounters_quarantined|3453
+encounters_quarantined_groups|2615
+encounters_in_fact|1494377
+diagnoses_loaded|2765591
+diagnoses_on_quarantined|1791
+diagnoses_duplicate_rows|22709
+diagnoses_in_fact|2741111
+procedures_loaded|1366897
+procedures_on_quarantined|827
+procedures_in_fact|1366070
+billing_loaded|1477421
+billing_quarantined_orphan|3110
+billing_quarantined_duplicate|915
+billing_in_fact|1473396
+billing_paid_loaded|1985810632.38
+billing_paid_quarantined|1166012.91
+billing_paid_in_fact|1984644619.47
+revenue_mart_paid|1984644619.47
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_b in 199 s
+readmit index = 269314
+bridge = 1366070
+procedures = 1366070
+diagnoses = 2741111
+billing = 1473396
+encounters = 1494377
+===== 2026-12-02 09:34:39 building reporting_a at given =====
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |       195405 | 1477421 |      132.2609 |      132.1992 |      0.05 |         10.00 | pass
+ finding_02  | billing date is the admission date          |      1474311 | 1474311 |     1000.0000 |     1000.0000 |      0.00 |          1.00 | pass
+ finding_03  | one condition written two ways              |      1265780 | 1486172 |      851.7049 |      851.7893 |     -0.01 |          3.00 | pass
+ finding_04  | readmission denominator is contestable      |       288332 |  317921 |      906.9297 |      904.8185 |      0.23 |          2.00 | pass
+ finding_05a | duplicate encounters                        |         3453 | 1497830 |        2.3053 |        1.8170 |     26.87 |         20.00 | drift
+ finding_05b | duplicate diagnosis rows                    |        22709 | 2765591 |        8.2113 |        8.2156 |     -0.05 |         20.00 | pass
+ finding_06  | negative charges with no positive partner   |         1519 | 1477421 |        1.0281 |        1.0321 |     -0.39 |         20.00 | pass
+ finding_07  | paid above charge                           |         5964 | 1477421 |        4.0368 |        4.2236 |     -4.42 |         10.00 | pass
+ finding_08  | money that cannot be attributed             |         3110 | 1477421 |        2.1050 |        2.2765 |     -7.53 |         20.00 | pass
+ finding_09  | more than one primary diagnosis             |        16380 | 1469770 |       11.1446 |       11.1494 |     -0.04 |         10.00 | pass
+ finding_10  | no diagnosis and no billing                 |        28060 | 1497830 |       18.7338 |       20.2325 |     -7.41 |          5.00 | drift
+ finding_11  | department missing before 2025-07           |       620243 | 1497830 |      414.0944 |      414.1238 |     -0.01 |          5.00 | pass
+ finding_12  | dates that run backwards                    |         1941 | 1497830 |        1.2959 |        1.2979 |     -0.15 |         10.00 | pass
+ finding_13  | patient demographics not usable as recorded |        18850 |  445265 |       42.3343 |       42.3248 |      0.02 |          5.00 | pass
+ finding_14  | department and specialty disagree           |        28991 |  877587 |       33.0349 |       32.9953 |      0.12 |         10.00 | pass
+ finding_15  | encounters under inactive providers         |        56479 | 1495233 |       37.7727 |       37.7687 |      0.01 |          5.00 | pass
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|7
+(1 row)
+
+      ?column?      
+--------------------
+ DQ_OUTCOME|drift|2
+(1 row)
+scorecard run 7 at given: drift
+build blocked at given; published views left on the previous build

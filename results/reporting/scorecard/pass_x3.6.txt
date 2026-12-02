@@ -1,0 +1,35 @@
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:256: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:272: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:275: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        65341 |  493320 |      132.4516 |      132.4516 |      0.00 |         10.00 | pass
+ finding_02  | billing date is the admission date          |       492387 |  492387 |     1000.0000 |     1000.0000 |      0.00 |          1.00 | pass
+ finding_03  | one condition written two ways              |       422730 |  496325 |      851.7201 |      851.7201 |      0.00 |          3.00 | pass
+ finding_04  | readmission denominator is contestable      |        96151 |  105737 |      909.3411 |      909.3411 |      0.00 |          2.00 | pass
+ finding_05a | duplicate encounters                        |         1007 |  499277 |        2.0169 |        2.0169 |      0.00 |         20.00 | pass
+ finding_05b | duplicate diagnosis rows                    |         7591 |  924019 |        8.2152 |        8.2152 |      0.00 |         20.00 | pass
+ finding_06  | negative charges with no positive partner   |          514 |  493320 |        1.0419 |        1.0419 |      0.00 |         20.00 | pass
+ finding_07  | paid above charge                           |         1891 |  493320 |        3.8332 |        3.8332 |      0.00 |         10.00 | pass
+ finding_08  | money that cannot be attributed             |          933 |  493320 |        1.8913 |        1.8913 |      0.00 |         20.00 | pass
+ finding_09  | more than one primary diagnosis             |         5458 |  490859 |       11.1193 |       11.1193 |      0.00 |         10.00 | pass
+ finding_10  | no diagnosis and no billing                 |         8418 |  499277 |       16.8604 |       16.8604 |      0.00 |          5.00 | pass
+ finding_11  | department missing before 2025-07           |       206707 |  499277 |      414.0127 |      414.0127 |      0.00 |          5.00 | pass
+ finding_12  | dates that run backwards                    |          641 |  499277 |        1.2839 |        1.2839 |      0.00 |         10.00 | pass
+ finding_13  | patient demographics not usable as recorded |         6756 |  159314 |       42.4068 |       42.4068 |      0.00 |          5.00 | pass
+ finding_14  | department and specialty disagree           |         9691 |  292570 |       33.1237 |       33.1237 |      0.00 |         10.00 | pass
+ finding_15  | encounters under inactive providers         |        18871 |  498408 |       37.8626 |       37.8626 |      0.00 |          5.00 | pass
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|4
+(1 row)
+
+     ?column?      
+-------------------
+ DQ_OUTCOME|pass|0
+(1 row)
+scorecard run 4 at x3.6: pass
+gate rerun took 9 s
