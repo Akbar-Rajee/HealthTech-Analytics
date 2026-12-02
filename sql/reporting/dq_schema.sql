@@ -5,6 +5,24 @@
 
 CREATE SCHEMA IF NOT EXISTS reporting;
 
+-- Scale labels the gate accepts. A scale enters this table once, deliberately,
+-- through scripts/scorecard.sh --register-scale; a missing or misspelled --label
+-- has no row here and never reaches a measurement. An unregistered label has no
+-- baseline, so every check would read 'new' and the build would publish without
+-- a comparison (ADR-005).
+CREATE TABLE IF NOT EXISTS reporting.dq_scale (
+    scale_label   text PRIMARY KEY,
+    registered_at timestamptz NOT NULL DEFAULT now(),
+    note          text
+);
+
+INSERT INTO reporting.dq_scale (scale_label, note)
+VALUES
+    ('given', 'extract as provided'),
+    ('x3.6', 'default growth factor, about 500,000 encounters'),
+    ('x10.8', 'three times the default factor, about 1.5 million encounters')
+ON CONFLICT (scale_label) DO NOTHING;
+
 -- Tolerance is the percentage change in the rate per 1,000 exposed rows, so a
 -- larger extract does not trip the gate on volume alone. Tight bands sit on the
 -- checks where a move changes a published number or a definition (billing date,

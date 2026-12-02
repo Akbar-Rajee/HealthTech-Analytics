@@ -104,6 +104,10 @@ holds views only; `reporting_a` and `reporting_b` hold physical builds.
 extract, then swaps the published views in one transaction. If validation fails,
 the previous build keeps serving. Nothing writes to `clinical`.
 
+It pre-computes four facts at their own grain, the diagnosis-procedure bridge,
+the provider versions and four marts: volume, condition-procedure, readmission
+and revenue.
+
 ## Data-quality gate
 
 Before building, `./scripts/build_reporting.sh` runs `./scripts/scorecard.sh`,
@@ -113,20 +117,27 @@ and stops the build when one moves beyond its tolerance. Validation ties the lay
 to the extract; the gate catches the extract itself changing, which validation
 cannot see. Runs are kept in `reporting.dq_run` and `reporting.dq_history`.
 
+`--label` is required and has no default. The comparison only means something
+against a named scale, and a new label has no baseline, so every check would come
+back `new` and the build would publish without one. The accepted scales are the
+rows in `reporting.dq_scale`, seeded with `given`, `x3.6` and `x10.8`; another
+scale is added once, on purpose, with `--register-scale`. A missing, empty,
+misspelled or unregistered label stops the build with exit 64 before anything is
+measured, and a scorecard run cannot be marked published unless it passed at its
+own label.
+
 ```bash
 ./scripts/build_reporting.sh --label given          # gate, then build and publish
 ./scripts/scorecard.sh --label given                # measure only, exit 3 on drift
 ./scripts/scorecard.sh --label given --accept \
     --note "source fixed payment status"            # re-baseline after review
+./scripts/scorecard.sh --register-scale x20 \
+    --note "extract for the next growth step"       # allow a new scale, once
 ```
 
-Evidence at the three scales, and a build that the gate stopped on real drifted
-data, are in `docs/improvement-dq-gate.md` and
+Evidence at the three scales, a build that the gate stopped on real drifted data,
+and each label guard failing, are in `docs/improvement-dq-gate.md` and
 `results/reporting/scorecard/`.
-
-It pre-computes four facts at their own grain, the diagnosis-procedure bridge,
-the provider versions and four marts: volume, condition-procedure, readmission
-and revenue.
 
 Measured the same way as the baseline, median of three warm runs plus one cold
 run at each scale:
@@ -165,7 +176,7 @@ excluded billing row had zero paid, so the two totals matched exactly.
 
 Answers are saved per scale in `results/reporting/<label>/answers/`.
 
-At 3x default the layer rebuilds in 187 s after a 39 s load (177 to 192 s across
+At 3x default the layer rebuilds in 187 s after a 39 s load (176 to 205 s across
 runs), so a nightly refresh fits comfortably inside a night. That cost is in
 `results/reporting/build.log`.
 
@@ -261,3 +272,8 @@ written as a join finishes in 71 ms at the given scale.
 - The data-quality gate's tolerances are judgement calls set from the shape of
   each measure, not agreed with the client. A drift smaller than a band passes;
   the rate is visible in `reporting.dq_history` but no one is paged.
+- The gate checks that its label is a registered scale, not that the loaded
+  extract is the one that scale was created for. A 1.5 million-row extract
+  labelled `given` is measured as `given`, which is how the blocked build in
+  `docs/improvement-dq-gate.md` was produced. A row count recorded per label at
+  load time would close that.

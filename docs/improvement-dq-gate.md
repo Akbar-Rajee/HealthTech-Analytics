@@ -117,6 +117,57 @@ A fall is flagged on purpose as well as a rise. The duplicate rate rising 27%
 means the extract changed; the no-diagnosis rate falling 7% means the same, and a
 reviewer should confirm it is a fix rather than a check that stopped matching.
 
+## A label cannot skip the comparison
+
+The gate compares with the last published run at the same scale, so a run under a
+label with no history has nothing to compare against. The first version of
+`scorecard.sh` defaulted `--label` to `default`: a build started without the flag
+measured sixteen `new` checks, published, and became the baseline for a scale
+nobody had loaded. A misspelling did the same under a fresh name.
+
+Three changes close it:
+
+- `--label` is required, with no default, in `build_reporting.sh` and
+  `scorecard.sh`.
+- The label must be a row in `reporting.dq_scale`. The three measured scales are
+  seeded; a fourth is added once, with `--register-scale` and a note. Anything
+  else is refused before the extract is scanned, so a typo cannot create a
+  baseline.
+- `scorecard.sh --mark-published` updates only a run that passed, is still
+  pending, and belongs to the label it is given. A blocked run cannot be promoted
+  to a baseline by a wrong id or a stale one.
+
+| Command | Exit | What happens |
+|---|---|---|
+| `scripts/build_reporting.sh` | 64 | `--label is required`, before any query |
+| `scripts/build_reporting.sh --label ""` | 64 | same |
+| `scripts/build_reporting.sh --label givn` | 64 | `scale 'givn' is not registered` |
+| `scripts/build_reporting.sh --label x11` | 64 | same, with the register hint |
+| `scripts/scorecard.sh --label given --accept` | 64 | `--accept needs --note` |
+| `scripts/scorecard.sh --mark-published 7 --label given` | 1 | a blocked run stays unpublished |
+| `scripts/scorecard.sh --mark-published 6 --label given` | 1 | a run at another scale stays unpublished |
+
+Raw output for all seven, with the published view and the run count checked
+before and after: `results/reporting/scorecard/label_guard.txt`. The failed paths
+measured nothing and left the run table at eight rows, on `reporting_b`. A gate
+run at a registered scale after them still passes, sixteen of sixteen.
+
+A full build then ran through the hardened path at `x10.8`: gate 16 of 16, `built
+reporting_a in 176 s`, run 10 marked published, and `reporting.fact_encounter`
+moved to `reporting_a` (`results/reporting/scorecard/build_x10.8_after_hardening.txt`).
+
+`sql/reporting/dq_scorecard.sql` repeats the registry check, so a direct `psql`
+call cannot measure an unregistered scale either. That check reads the label
+through a transaction-local setting, because psql does not substitute `:'label'`
+inside a dollar-quoted block, and an earlier attempt with a temporary table failed
+with `constraints on temporary tables may reference only temporary tables`.
+
+The residual gap is that the label is trusted. The gate proves the label is a
+scale, not that the extract is the one that scale was created for: a 1.5 million
+row extract labelled `given` still measures as `given`, which is how the blocked
+build above was produced. Recording the loaded row count per label at load time
+would close it, and is a revisit trigger in ADR-005.
+
 ## Worth to Dr. Mensah
 
 - **The monthly review in the memo becomes one command.** "Review duplicates and
@@ -135,6 +186,9 @@ reviewer should confirm it is a fix rather than a check that stopped matching.
 - **No new product, no new access.** It reads `clinical` only, in the same
   PostgreSQL database, and adds nothing to the nightly window beyond the seconds
   above.
+- **A typo cannot switch the check off.** A build without a scale, or with a
+  misspelled one, stops with exit 64 instead of publishing against an empty
+  baseline. The scales that exist are a table, not a convention.
 
 ## What it can't do
 
@@ -154,3 +208,16 @@ reviewer should confirm it is a fix rather than a check that stopped matching.
 - **Not a substitute for the unprovided test suite.** It is a regression check on
   the data, not the brief's missing tests, which remain listed in the memo under
   what could not be verified.
+
+## What I couldn't verify
+
+- Whether the tolerances match Dr. Mensah's tolerance for change. They are
+  judgement calls from the shape of each measure, and no one at HealthTech has
+  run the gate through a real monthly refresh yet.
+- That a real source regression would arrive inside these bands. The drift here
+  was produced by loading a larger extract under one label; a slow upstream
+  regression over several months has not been observed.
+- That the monthly review the history supports is someone's job. The gate stops a
+  build; it does not page anyone.
+- Anything about the test suite the brief mentions and the bundle did not
+  include. The gate is not that suite.

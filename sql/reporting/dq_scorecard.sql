@@ -15,6 +15,25 @@ BEGIN;
 -- opts out of parallelism rather than depending on the host's shared memory.
 SET LOCAL max_parallel_workers_per_gather = 0;
 
+-- The script refuses an unregistered label before it gets here. This check
+-- fails the same way, so a direct psql call cannot measure a scale that has no
+-- history and come back with sixteen 'new' checks that pass. The label travels
+-- through a transaction-local setting because psql does not substitute :'var'
+-- inside a dollar-quoted block.
+SELECT set_config('dq.label', :'label', true);
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM reporting.dq_scale
+        WHERE scale_label = current_setting('dq.label')
+    ) THEN
+        RAISE EXCEPTION 'scale % is not registered in reporting.dq_scale',
+            current_setting('dq.label');
+    END IF;
+END
+$$;
+
 CREATE TEMP TABLE dq_assessed ON COMMIT DROP AS
 WITH rated AS (
     SELECT

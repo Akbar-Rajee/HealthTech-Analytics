@@ -1,0 +1,129 @@
+
+===== restore run 2 to pending, which an earlier attempt at this evidence marked published =====
+2 pending
+
+===== state before the fail paths =====
+reporting.fact_encounter reads from reporting_b
+dq_run rows: 8
+
+===== scorecard with no label =====
+$ ./scripts/scorecard.sh
+--label is required: the scale the extract was loaded as (given, x3.6, x10.8)
+exit code: 64
+
+===== build with no label =====
+$ ./scripts/build_reporting.sh
+--label is required: the scale the loaded extract came from (given, x3.6, x10.8)
+exit code: 64
+
+===== build with an empty label =====
+$ ./scripts/build_reporting.sh --label 
+--label is required: the scale the loaded extract came from (given, x3.6, x10.8)
+exit code: 64
+
+===== build with a misspelled label =====
+$ ./scripts/build_reporting.sh --label givn
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+scale 'givn' is not registered, so the gate will not measure it
+register it once if the extract really was loaded at that scale:
+  scripts/scorecard.sh --register-scale 'givn' --note 'why'
+
+build stopped: the scorecard refused this run at givn
+exit code: 64
+
+===== build with an unregistered scale =====
+$ ./scripts/build_reporting.sh --label x11
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+scale 'x11' is not registered, so the gate will not measure it
+register it once if the extract really was loaded at that scale:
+  scripts/scorecard.sh --register-scale 'x11' --note 'why'
+
+build stopped: the scorecard refused this run at x11
+exit code: 64
+
+===== accept without a note =====
+$ ./scripts/scorecard.sh --label given --accept
+--accept needs --note saying why the new level is correct
+exit code: 64
+
+===== mark a blocked run published =====
+$ ./scripts/scorecard.sh --mark-published 7 --label given
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+run 7 is not a pending pass at given; left unpublished
+exit code: 1
+
+===== mark a run at another scale =====
+$ ./scripts/scorecard.sh --mark-published 6 --label given
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+run 6 is not a pending pass at given; left unpublished
+exit code: 1
+
+===== state after the fail paths =====
+reporting.fact_encounter reads from reporting_b
+dq_run rows: 8
+
+===== gate at a registered scale =====
+$ ./scripts/scorecard.sh --label x10.8
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+ set_config 
+------------
+ x10.8
+(1 row)
+
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |       195405 | 1477421 |      132.2609 |      132.2609 |      0.00 |         10.00 | pass
+ finding_02  | billing date is the admission date          |      1474311 | 1474311 |     1000.0000 |     1000.0000 |      0.00 |          1.00 | pass
+ finding_03  | one condition written two ways              |      1265780 | 1486172 |      851.7049 |      851.7049 |      0.00 |          3.00 | pass
+ finding_04  | readmission denominator is contestable      |       288332 |  317921 |      906.9297 |      906.9297 |      0.00 |          2.00 | pass
+ finding_05a | duplicate encounters                        |         3453 | 1497830 |        2.3053 |        2.3053 |      0.00 |         20.00 | pass
+ finding_05b | duplicate diagnosis rows                    |        22709 | 2765591 |        8.2113 |        8.2113 |      0.00 |         20.00 | pass
+ finding_06  | negative charges with no positive partner   |         1519 | 1477421 |        1.0281 |        1.0281 |      0.00 |         20.00 | pass
+ finding_07  | paid above charge                           |         5964 | 1477421 |        4.0368 |        4.0368 |      0.00 |         10.00 | pass
+ finding_08  | money that cannot be attributed             |         3110 | 1477421 |        2.1050 |        2.1050 |      0.00 |         20.00 | pass
+ finding_09  | more than one primary diagnosis             |        16380 | 1469770 |       11.1446 |       11.1446 |      0.00 |         10.00 | pass
+ finding_10  | no diagnosis and no billing                 |        28060 | 1497830 |       18.7338 |       18.7338 |      0.00 |          5.00 | pass
+ finding_11  | department missing before 2025-07           |       620243 | 1497830 |      414.0944 |      414.0944 |      0.00 |          5.00 | pass
+ finding_12  | dates that run backwards                    |         1941 | 1497830 |        1.2959 |        1.2959 |      0.00 |         10.00 | pass
+ finding_13  | patient demographics not usable as recorded |        18850 |  445265 |       42.3343 |       42.3343 |      0.00 |          5.00 | pass
+ finding_14  | department and specialty disagree           |        28991 |  877587 |       33.0349 |       33.0349 |      0.00 |         10.00 | pass
+ finding_15  | encounters under inactive providers         |        56479 | 1495233 |       37.7727 |       37.7727 |      0.00 |          5.00 | pass
+(16 rows)
+
+ ?column? 
+----------
+ DQ_RUN|9
+(1 row)
+
+     ?column?      
+-------------------
+ DQ_OUTCOME|pass|0
+(1 row)
+scorecard run 9 at x10.8: pass
+exit code: 0
+
+===== scale registry =====
+given|extract as provided
+x10.8|three times the default factor, about 1.5 million encounters
+x20|extract for the next growth step, not loaded yet
+x3.6|default growth factor, about 500,000 encounters

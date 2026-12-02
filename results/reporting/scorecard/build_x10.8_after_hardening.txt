@@ -1,0 +1,103 @@
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+ set_config 
+------------
+ x10.8
+(1 row)
+
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |       195405 | 1477421 |      132.2609 |      132.2609 |      0.00 |         10.00 | pass
+ finding_02  | billing date is the admission date          |      1474311 | 1474311 |     1000.0000 |     1000.0000 |      0.00 |          1.00 | pass
+ finding_03  | one condition written two ways              |      1265780 | 1486172 |      851.7049 |      851.7049 |      0.00 |          3.00 | pass
+ finding_04  | readmission denominator is contestable      |       288332 |  317921 |      906.9297 |      906.9297 |      0.00 |          2.00 | pass
+ finding_05a | duplicate encounters                        |         3453 | 1497830 |        2.3053 |        2.3053 |      0.00 |         20.00 | pass
+ finding_05b | duplicate diagnosis rows                    |        22709 | 2765591 |        8.2113 |        8.2113 |      0.00 |         20.00 | pass
+ finding_06  | negative charges with no positive partner   |         1519 | 1477421 |        1.0281 |        1.0281 |      0.00 |         20.00 | pass
+ finding_07  | paid above charge                           |         5964 | 1477421 |        4.0368 |        4.0368 |      0.00 |         10.00 | pass
+ finding_08  | money that cannot be attributed             |         3110 | 1477421 |        2.1050 |        2.1050 |      0.00 |         20.00 | pass
+ finding_09  | more than one primary diagnosis             |        16380 | 1469770 |       11.1446 |       11.1446 |      0.00 |         10.00 | pass
+ finding_10  | no diagnosis and no billing                 |        28060 | 1497830 |       18.7338 |       18.7338 |      0.00 |          5.00 | pass
+ finding_11  | department missing before 2025-07           |       620243 | 1497830 |      414.0944 |      414.0944 |      0.00 |          5.00 | pass
+ finding_12  | dates that run backwards                    |         1941 | 1497830 |        1.2959 |        1.2959 |      0.00 |         10.00 | pass
+ finding_13  | patient demographics not usable as recorded |        18850 |  445265 |       42.3343 |       42.3343 |      0.00 |          5.00 | pass
+ finding_14  | department and specialty disagree           |        28991 |  877587 |       33.0349 |       33.0349 |      0.00 |         10.00 | pass
+ finding_15  | encounters under inactive providers         |        56479 | 1495233 |       37.7727 |       37.7727 |      0.00 |          5.00 | pass
+(16 rows)
+
+ ?column?  
+-----------
+ DQ_RUN|10
+(1 row)
+
+     ?column?      
+-------------------
+ DQ_OUTCOME|pass|0
+(1 row)
+scorecard run 10 at x10.8: pass
+building reporting_a
+psql:/work/sql/reporting/schema.sql:5: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/schema.sql:7: NOTICE:  drop cascades to 19 other objects
+DETAIL:  drop cascades to table reporting_a.dim_date
+drop cascades to table reporting_a.dim_specialty
+drop cascades to table reporting_a.dim_department
+drop cascades to table reporting_a.dim_patient
+drop cascades to table reporting_a.dim_condition
+drop cascades to table reporting_a.dim_procedure
+drop cascades to table reporting_a.dim_provider_history
+drop cascades to table reporting_a.fact_encounter
+drop cascades to table reporting_a.fact_diagnosis
+drop cascades to table reporting_a.fact_procedure
+drop cascades to table reporting_a.fact_billing
+drop cascades to table reporting_a.bridge_diagnosis_procedure
+drop cascades to table reporting_a.quarantine_encounter
+drop cascades to table reporting_a.quarantine_diagnosis
+drop cascades to table reporting_a.quarantine_billing
+drop cascades to table reporting_a.mart_volume_monthly
+drop cascades to table reporting_a.mart_condition_procedure
+drop cascades to table reporting_a.mart_readmission
+drop cascades to table reporting_a.mart_revenue_monthly
+psql:/work/sql/reporting/validate.sql:95: NOTICE:  validation passed for reporting_a
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+encounters_loaded|1497830
+encounters_quarantined|3453
+encounters_quarantined_groups|2615
+encounters_in_fact|1494377
+diagnoses_loaded|2765591
+diagnoses_on_quarantined|1791
+diagnoses_duplicate_rows|22709
+diagnoses_in_fact|2741111
+procedures_loaded|1366897
+procedures_on_quarantined|827
+procedures_in_fact|1366070
+billing_loaded|1477421
+billing_quarantined_orphan|3110
+billing_quarantined_duplicate|915
+billing_in_fact|1473396
+billing_paid_loaded|1985810632.38
+billing_paid_quarantined|1166012.91
+billing_paid_in_fact|1984644619.47
+revenue_mart_paid|1984644619.47
+volume_rows|864
+volume_months|24
+volume_specialties|12
+volume_visit_types|3
+provider_versions|318
+provider_versions_reconstructed|318
+provider_versions_observed|0
+provider_current_versions|318
+providers_loaded|318
+built reporting_a in 176 s
+readmit index = 269314
+bridge = 1366070
+procedures = 1366070
+diagnoses = 2741111
+billing = 1473396
+encounters = 1494377

@@ -38,6 +38,12 @@ when a measure moves beyond its stated tolerance.
   finding: 1% on the billing-date identity and 2% on the readmission
   denominator, where a move changes a published number; 20% on small integer
   counts such as unpaired negative charges, where one extra row is already 5%.
+- **Which scales exist.** `--label` is required, and must be a row in
+  `reporting.dq_scale`, seeded with `given`, `x3.6` and `x10.8`; a new scale is
+  registered once with a note. An unregistered label has no history, so every
+  check would read `new` and the run would publish with nothing to compare it to.
+  `--mark-published` likewise refuses a run that did not pass, or that belongs to
+  another scale.
 - **When it runs.** First, before the build. The scorecard takes seconds where
   the build takes minutes at 1.5 million encounters, so a drifting extract fails
   before any work is done and the published views are never touched.
@@ -88,7 +94,9 @@ the layer builds as before. No fact table, mart or published view depends on it.
 ## What would make us revisit
 
 The source gaining a change log, in which case the gate could compare only the
-new rows instead of the whole extract. Tolerances drifting into permanent
+new rows instead of the whole extract. A row count recorded per scale at load
+time, which would let the gate check that the extract matches its label instead
+of trusting it. Tolerances drifting into permanent
 `--accept` use, which would mean the gate is measuring the wrong thing. A
 finding being fixed at source, at which point its check should move to a
 zero-tolerance assertion rather than a band.

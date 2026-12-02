@@ -1,3 +1,4 @@
+reporting_a
 1|09:27:26|given|reporting_b|new|published|
 2|09:27:58|given|reporting_b|pass|pending|
 3|09:28:22|x3.6|reporting_a|new|published|
@@ -5,3 +6,6 @@
 5|09:30:29|x10.8|reporting_b|new|published|
 6|09:34:19|x10.8|reporting_b|pass|pending|
 7|09:34:41|given|reporting_a|drift|blocked|
+8|09:59:25|x10.8|none|pass|pending|
+9|10:00:48|x10.8|none|pass|pending|
+10|10:04:40|x10.8|reporting_a|pass|published|
