@@ -209,11 +209,11 @@ in 240 s`, run 15 published (`build_x10.8_extract_guard.txt`). The 240 s
 overlapped the tail of the previous build's audit; the uncontended rebuilds in
 `results/reporting/build.log` are 176 to 205 s.
 
-The check is a count, so it proves the extract is the size the label names, not
-that it holds the same rows. A different extract with 1,497,830 encounters
-labelled `x10.8` would pass, and a content hash per load is the next step if that
-matters. What it closes is the case behind the blocked build: an extract loaded
-at one scale can no longer be measured or published as another.
+The count proves the extract is the size the label names; the hash proves its key
+rows are the ones that were loaded. A change confined to a column outside the
+hash (patient demographics, for example) or a hash collision would still pass, and
+that is the residual. What it closes is the case behind the blocked build: an
+extract loaded at one scale can no longer be measured or published as another.
 
 ## Is the scale registry redundant?
 

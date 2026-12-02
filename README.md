@@ -208,7 +208,8 @@ docker-compose.yml        PostgreSQL 16, default settings, credentials from .env
 run_all.sh                bring up, load the given extract, measure
 scale_up.py               grow the extract, defects included
 measure.py                warm and cold timing harness
-scripts/load_clinical.sh  run the given load scripts and record the scale's row count
+scripts/load_clinical.sh  run the given load scripts and record the scale's row count and content hash
+scripts/security.sql      (optional) least-privilege roles and grants for production
 scripts/run_diagnosis.sh  run every detection query and save the raw output
 scripts/build_reporting.sh gate, build, validate and publish the reporting layer
 scripts/scorecard.sh     measure the 15 findings, gate the build, record history
@@ -284,7 +285,7 @@ written as a join finishes in 71 ms at the given scale.
 - The data-quality gate's tolerances are judgement calls set from the shape of
   each measure, not agreed with the client. A drift smaller than a band passes;
   the rate is visible in `reporting.dq_history` but no one is paged.
-- The gate checks the extract's size against the count recorded at load time,
-  not its contents. A different extract with the same number of encounters under
-  the same label would pass. Recording a content hash per load would close that;
-  a row count cannot.
+- The gate checks the extract's size and a hash of its key columns against the
+  values recorded at load time. A change confined to a column outside the hash,
+  or a hash collision, would still pass. The hash is stored in
+  `reporting.dq_scale.extract_hash`.

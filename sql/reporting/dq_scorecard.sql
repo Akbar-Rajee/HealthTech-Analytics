@@ -48,6 +48,21 @@ BEGIN
             'the extract holds % encounters but scale % was loaded with %',
             actual, current_setting('dq.label'), expected;
     END IF;
+
+    IF (SELECT extract_hash FROM reporting.dq_scale
+        WHERE scale_label = current_setting('dq.label')) IS NULL THEN
+        RAISE EXCEPTION 'no extract hash recorded for scale %', current_setting('dq.label');
+    END IF;
+    IF (SELECT extract_hash FROM reporting.dq_scale
+        WHERE scale_label = current_setting('dq.label')) <> (
+            SELECT md5(string_agg(
+                e.encounter_id::text || ':' || e.patient_id::text || ':' ||
+                e.provider_id::text || ':' || e.admission_date::text || ':' ||
+                COALESCE(e.discharge_date::text, ''),
+                ',' ORDER BY e.encounter_id))
+            FROM clinical.encounters AS e) THEN
+        RAISE EXCEPTION 'the extract content does not match scale %', current_setting('dq.label');
+    END IF;
 END
 $$;
 

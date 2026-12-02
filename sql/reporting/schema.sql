@@ -68,7 +68,7 @@ CREATE TABLE :"build_schema".dim_provider_history (
 
 CREATE TABLE :"build_schema".fact_encounter (
     encounter_id          integer PRIMARY KEY,
-    patient_id            integer REFERENCES :"build_schema".dim_patient (patient_id),
+    patient_id            integer,  -- natural key from the source; no FK, because the extract has encounters with missing patients
     provider_key          bigint REFERENCES :"build_schema".dim_provider_history (provider_key),
     specialty_id          integer NOT NULL REFERENCES :"build_schema".dim_specialty (specialty_id),
     department_id         integer REFERENCES :"build_schema".dim_department (department_id),

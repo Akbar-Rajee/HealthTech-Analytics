@@ -137,7 +137,7 @@ INSERT INTO :"build_schema".fact_encounter (
 )
 SELECT
     e.encounter_id,
-    pt.patient_id,
+    e.patient_id,
     ph.provider_key,
     e.specialty_id,
     e.department_id,
@@ -148,7 +148,6 @@ SELECT
     e.discharge_disposition,
     e.discharge_date - e.admission_date
 FROM clinical.encounters AS e
-LEFT JOIN :"build_schema".dim_patient AS pt ON pt.patient_id = e.patient_id
 LEFT JOIN LATERAL (
     SELECT h.provider_key
     FROM :"build_schema".dim_provider_history AS h
@@ -163,18 +162,33 @@ WHERE NOT EXISTS (
     WHERE q.encounter_id = e.encounter_id
 );
 
+-- Diagnosis-level quarantine, mutually exclusive with the encounter-level one:
+-- a diagnosis on a quarantined encounter is accounted for by
+-- diagnoses_on_quarantined in the audit, not here. orphan_encounter covers a
+-- diagnosis whose encounter does not exist at all; duplicate_diagnosis_row
+-- covers a repeated (encounter, code, primary) among retained encounters.
 INSERT INTO :"build_schema".quarantine_diagnosis (diagnosis_id, reason)
-SELECT diagnosis_id, 'duplicate_diagnosis_row'
+SELECT diagnosis_id, reason
 FROM (
     SELECT
-        diagnosis_id,
-        row_number() OVER (
-            PARTITION BY encounter_id, icd10_code, is_primary
-            ORDER BY diagnosis_id
-        ) AS rn
-    FROM clinical.diagnoses
+        d.diagnosis_id,
+        CASE
+            WHEN NOT EXISTS (
+                SELECT 1 FROM clinical.encounters AS e
+                WHERE e.encounter_id = d.encounter_id
+            ) THEN 'orphan_encounter'
+            WHEN row_number() OVER (
+                PARTITION BY d.encounter_id, d.icd10_code, d.is_primary
+                ORDER BY d.diagnosis_id
+            ) > 1 THEN 'duplicate_diagnosis_row'
+        END AS reason
+    FROM clinical.diagnoses AS d
+    WHERE NOT EXISTS (
+        SELECT 1 FROM :"build_schema".quarantine_encounter AS q
+        WHERE q.encounter_id = d.encounter_id
+    )
 ) AS ranked
-WHERE rn > 1;
+WHERE reason IS NOT NULL;
 
 INSERT INTO :"build_schema".fact_diagnosis (
     diagnosis_id, encounter_id, condition_key, icd10_code_raw,
@@ -232,6 +246,7 @@ SELECT
     b.payment_status,
     b.billed_at,
     CASE
+        WHEN b.charge_amount IS NULL OR b.paid_amount IS NULL THEN 'missing_amount'
         WHEN b.charge_amount < 0 THEN 'negative_charge'
         WHEN b.paid_amount <= 0 THEN 'unpaid'
         WHEN b.paid_amount >= b.charge_amount THEN 'paid'
@@ -265,7 +280,7 @@ SELECT
     e.specialty_id,
     d.condition_key,
     p.cpt_code,
-    count(*)
+    count(DISTINCT e.encounter_id)
 FROM :"build_schema".bridge_diagnosis_procedure AS b
 JOIN :"build_schema".fact_encounter AS e ON e.encounter_id = b.encounter_id
 JOIN :"build_schema".fact_diagnosis AS d ON d.diagnosis_id = b.diagnosis_id
@@ -287,6 +302,7 @@ WITH index_stays AS (
     WHERE visit_type = 'inpatient'
       AND discharge_date IS NOT NULL
       AND discharge_date >= admission_date
+      AND discharge_disposition IS NOT NULL
       AND discharge_disposition NOT IN ('expired', 'planned_readmission')
 ),
 readmitted AS (

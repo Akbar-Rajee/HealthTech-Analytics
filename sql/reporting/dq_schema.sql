@@ -24,6 +24,8 @@ ALTER TABLE reporting.dq_scale
     ADD COLUMN IF NOT EXISTS expected_encounters bigint;
 ALTER TABLE reporting.dq_scale
     ADD COLUMN IF NOT EXISTS recorded_at timestamptz;
+ALTER TABLE reporting.dq_scale
+    ADD COLUMN IF NOT EXISTS extract_hash text;
 
 INSERT INTO reporting.dq_scale (scale_label, note)
 VALUES

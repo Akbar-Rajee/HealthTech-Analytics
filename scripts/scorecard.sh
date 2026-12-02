@@ -120,6 +120,20 @@ if [ "$actual" != "$expected" ]; then
     exit 64
 fi
 
+recorded_hash=$(psql_value -c "SELECT extract_hash FROM reporting.dq_scale WHERE scale_label = '$label'")
+recorded_hash=$(printf '%s' "$recorded_hash" | tr -d '[:space:]')
+current_hash=$(psql_value -c "SELECT md5(string_agg(e.encounter_id::text || ':' || e.patient_id::text || ':' || e.provider_id::text || ':' || e.admission_date::text || ':' || COALESCE(e.discharge_date::text, ''), ',' ORDER BY e.encounter_id)) FROM clinical.encounters AS e")
+current_hash=$(printf '%s' "$current_hash" | tr -d '[:space:]')
+if [ -z "$recorded_hash" ]; then
+    echo "no extract hash recorded for '$label'; load the extract that scale names first" >&2
+    exit 64
+fi
+if [ "$current_hash" != "$recorded_hash" ]; then
+    echo "the extract content does not match '$label' ($current_hash vs $recorded_hash)" >&2
+    echo "refusing to compare it against a baseline from another scale" >&2
+    exit 64
+fi
+
 set +e
 output=$(psql_run \
     -v label="$label" \
