@@ -17,7 +17,8 @@ One database, two schemas. `clinical` is the given extract and stays as it is.
 `reporting` holds the published views. A loader role reads `clinical` and writes
 only the build schemas; a reader role can select from `reporting` and nothing
 else. The schema boundary is the decision (section 3, Phase 3), and it is
-enforced by grants rather than by a second database or server.
+enforced by grants rather than by a second database or server. The document and
+key-value alternatives are assessed in `docs/nosql-memo.md`.
 
 ## Source shape
 

@@ -168,6 +168,42 @@ row extract labelled `given` still measures as `given`, which is how the blocked
 build above was produced. Recording the loaded row count per label at load time
 would close it, and is a revisit trigger in ADR-005.
 
+## Is the scale registry redundant?
+
+As a security control, mostly yes. As an inventory, no.
+
+Three rules already carry the weight: `--label` has no default, a run with no
+baseline is not a pass, and `--mark-published` promotes only a pending pass. The
+registry is a fourth refusal, but the simpler design reaches the same place:
+drop `dq_scale`, and make a label with no baseline exit non-zero unless
+`--accept --note` is supplied. Under either design a person has to write down why
+a new baseline is trustworthy before anything is compared against it. The
+registry therefore adds no protection the baseline rule cannot, and it costs a
+table, a command and a second way to create a baseline (register, then measure)
+where the alternative has one.
+
+What it does buy is speed and a sentence: a typo is refused before the extract is
+scanned, which is 19 s at 1.5 million encounters, and the message says what to do
+next instead of only that the run failed.
+
+The two designs are only equivalent if the note is required on both paths. It was
+not. `--register-scale` accepted an empty note even though ADR-005 and the README
+said a scale is registered with one, so `--register-scale givn` followed by
+`--label givn` would have created and published a baseline with nothing written
+down. The script now refuses it with exit 64, like `--accept`; the evidence is
+`results/reporting/scorecard/register_guard.txt`.
+
+The row for `x20` is the other thing to know about this table: it was registered
+with a note but has never been loaded, so `dq_scale` records intent, not state. It
+cannot tell whether the extract in the database is really 20x, any more than a
+label can. The per-label row count in ADR-005's revisit trigger is what would
+make it state.
+
+Recommendation: keep it as it is and build nothing more on it. If one rule is
+worth more than the 19 s and the hint, drop `dq_scale` and `--register-scale` and
+make "no baseline" a refusal unless `--accept --note` is passed. No fact, mart or
+published view depends on the table, so that change is minutes either way.
+
 ## Worth to Dr. Mensah
 
 - **The monthly review in the memo becomes one command.** "Review duplicates and

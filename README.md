@@ -121,10 +121,10 @@ cannot see. Runs are kept in `reporting.dq_run` and `reporting.dq_history`.
 against a named scale, and a new label has no baseline, so every check would come
 back `new` and the build would publish without one. The accepted scales are the
 rows in `reporting.dq_scale`, seeded with `given`, `x3.6` and `x10.8`; another
-scale is added once, on purpose, with `--register-scale`. A missing, empty,
-misspelled or unregistered label stops the build with exit 64 before anything is
-measured, and a scorecard run cannot be marked published unless it passed at its
-own label.
+scale is added once, on purpose, with `--register-scale` and a note. A missing,
+empty, misspelled or unregistered label stops the build with exit 64 before
+anything is measured, and a scorecard run cannot be marked published unless it
+passed at its own label.
 
 ```bash
 ./scripts/build_reporting.sh --label given          # gate, then build and publish
@@ -219,6 +219,7 @@ docs/findings.md          findings ranked by risk, with evidence and cleared ite
 docs/memo.md              one-page memo to Dr. Mensah
 docs/design.md            target ERD, grain table and refresh design
 docs/adr/                 decision records for the reporting layer
+docs/nosql-memo.md        document or key-value store: where it fits, why this stays relational
 M04_Resources/            the given extract, schema and load script (read-only)
 ```
 

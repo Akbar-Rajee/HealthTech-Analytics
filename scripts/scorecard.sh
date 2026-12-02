@@ -56,6 +56,13 @@ if [ "$accept" = "yes" ] && [ -z "$note" ]; then
     echo "--accept needs --note saying why the new level is correct" >&2
     exit 64
 fi
+# A registered scale with no note is a baseline with no explanation. Registering
+# is the deliberate act that makes the label believable, so the reason is part of
+# it, the same way it is for --accept.
+if [ -n "$register" ] && [ -z "$note" ]; then
+    echo "--register-scale needs --note saying which extract was loaded at that scale" >&2
+    exit 64
+fi
 
 psql_run -f /work/sql/reporting/dq_schema.sql
 

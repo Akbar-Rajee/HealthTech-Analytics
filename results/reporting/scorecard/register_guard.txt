@@ -1,0 +1,29 @@
+register note guard
+2026-12-02 10:33:20 UTC
+
+== scales before ==
+4
+
+$ scripts/scorecard.sh --register-scale zztest
+--register-scale needs --note saying which extract was loaded at that scale
+exit: 64
+
+$ scripts/scorecard.sh --register-scale zztest --note ""
+--register-scale needs --note saying which extract was loaded at that scale
+exit: 64
+
+$ scripts/scorecard.sh --register-scale x20 --note "extract for the next growth step, not loaded yet"
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:273: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:289: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:292: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+                           ?column?                            
+---------------------------------------------------------------
+ DQ_SCALE|x20|extract for the next growth step, not loaded yet
+(1 row)
+
+exit: 0
+
+== scales after ==
+4
