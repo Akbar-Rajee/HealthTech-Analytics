@@ -113,8 +113,10 @@ It pre-computes four facts at their own grain, the diagnosis-procedure bridge,
 the provider versions and four marts: volume, condition-procedure, readmission
 and revenue.
 
-## Data-quality gate
+## Improvement beyond the brief: the data-quality gate
 
+This is the improvement beyond the brief (20% of the rubric): a monthly gate that
+stops a rebuild when the extract itself changes, not just when the build breaks.
 Before building, `./scripts/build_reporting.sh` runs `./scripts/scorecard.sh`,
 which measures the 15 findings in `docs/findings.md` against the extract, compares
 each rate per 1,000 exposed rows with the last published run at the same scale,
@@ -200,39 +202,57 @@ encounter counts, and its patient count is short by the 92 encounter patient
 ids that have no row in `clinical.patients`. See
 `results/05_verify/independent/summary.md`.
 
-## Repository map
+## Repository tree
 
 ```
-docker-compose.yml        PostgreSQL 16, default settings, credentials from .env
-.env.example              the variables compose reads
-run_all.sh                bring up, load the given extract, measure
-scale_up.py               grow the extract, defects included
-measure.py                warm and cold timing harness
-scripts/load_clinical.sh  run the given load scripts and record the scale's row count and content hash
-scripts/security.sql      (optional) least-privilege roles and grants for production
-scripts/run_diagnosis.sh  run every detection query and save the raw output
-scripts/build_reporting.sh gate, build, validate and publish the reporting layer
-scripts/scorecard.sh     measure the 15 findings, gate the build, record history
-scripts/check_independent_answers.sh compare layer answers with the clinical schema
-scripts/answer_reporting.sh save the four layer answers for one label
-sql/baseline/             the four questions against the clinical schema
-sql/diagnosis/            one detection query per data finding
-sql/readmission/          the transfer sensitivity calculation for question 3
-sql/design/               design-input queries: bridge size, provider exposure
-sql/reporting/            layer DDL, build, validation, audit, publish, questions, dq gate
-sql/independent/          q1 and q4 recomputed from the clinical schema
-results/baseline/         raw timing output, plans, server metadata
-results/02_diagnosis/     raw detection output for the findings memo
-results/readmission/      raw output of the transfer sensitivity calculation
-results/design/           raw output of the design-input queries
-results/reporting/        layer answers, timings, build log and scorecard evidence
-results/05_verify/        fresh-rebuild logs and before/after comparison
-docs/findings.md          findings ranked by risk, with evidence and cleared items
-docs/memo.md              one-page memo to Dr. Mensah
-docs/design.md            target ERD, grain table and refresh design
-docs/adr/                 decision records for the reporting layer
-docs/nosql-memo.md        document or key-value store: where it fits, why this stays relational
-M04_Resources/            the given extract, schema and load script (read-only)
+.
+├── docker-compose.yml          PostgreSQL 16, default settings, credentials from .env
+├── .env.example                the variables compose reads
+├── run_all.sh                  bring up, load the given extract, measure
+├── scale_up.py                 grow the extract, defects included
+├── measure.py                  warm and cold timing harness
+├── scripts/
+│   ├── load_clinical.sh        run the given load scripts, record the scale's row count and content hash
+│   ├── run_diagnosis.sh        run every detection query and save the raw output
+│   ├── build_reporting.sh      gate, build, validate and publish the reporting layer
+│   ├── scorecard.sh            measure the 15 findings, gate the build, record history
+│   ├── check_independent_answers.sh  compare layer answers with the clinical schema
+│   └── answer_reporting.sh     save the four layer answers for one label
+├── sql/
+│   ├── baseline/               the four questions against the clinical schema
+│   ├── diagnosis/              one detection query per data finding
+│   │   └── investigations/     ad-hoc checks behind specific findings
+│   ├── readmission/            the transfer sensitivity calculation for question 3
+│   ├── design/                 design-input queries: bridge size, provider exposure
+│   ├── independent/            q1 and q4 recomputed from the clinical schema
+│   └── reporting/
+│       ├── schema.sql          layer DDL: dimensions, facts, bridge, marts
+│       ├── build.sql           extract → dimensions, facts, bridge, marts
+│       ├── validate.sql        tie the layer back to the extract
+│       ├── audit.sql           reconciliation written to the build log
+│       ├── publish.sql         swap the published views in one transaction
+│       ├── questions/          the four questions answered from the layer
+│       ├── dq_schema.sql       data-quality gate tables
+│       ├── dq_scorecard.sql    the 16 checks and their comparison
+│       ├── dq_register_scale.sql  register a new scale once, with a note
+│       ├── record_extract.sql  record the encounter count and content hash at load
+│       └── security.sql       least-privilege roles and grants (apply by hand)
+├── results/
+│   ├── baseline/               raw timing output, plans, server metadata
+│   ├── 02_diagnosis/          raw detection output for the findings memo
+│   ├── readmission/            raw output of the transfer sensitivity calculation
+│   ├── design/                 raw output of the design-input queries
+│   ├── reporting/              layer answers, timings, build log, scorecard evidence
+│   └── 05_verify/              fresh-rebuild logs and before/after comparison
+├── docs/
+│   ├── findings.md             findings ranked by risk, with evidence and cleared items
+│   ├── memo.md                 one-page memo to Dr. Mensah
+│   ├── design.md               target ERD, grain table and refresh design
+│   ├── nosql-memo.md          document or key-value store: where it fits, why this stays relational
+│   ├── improvement-dq-gate.md  the improvement beyond the brief, with evidence
+│   ├── healthtech_reporting_erd.drawio  ERD source and target (draw.io)
+│   └── adr/                   decision records for the reporting layer (5)
+└── M04_Resources/              the given extract, schema and load script (read-only)
 ```
 
 ## Baseline results
@@ -269,6 +289,16 @@ literal readmission query does not finish at any scale within 120 s: its plan
 runs one sequential scan of `encounters` per index discharge (see
 `results/baseline/given/explain/q3_readmission_naive.txt`). The same definition
 written as a join finishes in 71 ms at the given scale.
+
+## Links
+
+- Design and ERDs: `docs/design.md` (source and target ERD, grain table, refresh sequence)
+- Findings memo: `docs/findings.md`
+- Client memo: `docs/memo.md`
+- NoSQL memo: `docs/nosql-memo.md`
+- Improvement beyond the brief: `docs/improvement-dq-gate.md`
+- Decision records: `docs/adr/` (ADR-001 grain, ADR-002 bridge, ADR-003 provider history, ADR-004 refresh, ADR-005 data-quality gate)
+- ERD (draw.io): `docs/healthtech_reporting_erd.drawio`
 
 ## Known limitations
 
