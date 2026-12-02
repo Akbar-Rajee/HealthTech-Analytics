@@ -16,6 +16,15 @@ CREATE TABLE IF NOT EXISTS reporting.dq_scale (
     note          text
 );
 
+-- Size the label was loaded with, recorded by scripts/load_clinical.sh after a
+-- successful load. NULL means no extract has been recorded for the scale, and
+-- the gate refuses to measure one. ALTER rather than a column in the CREATE so
+-- an existing gate picks it up on the next run.
+ALTER TABLE reporting.dq_scale
+    ADD COLUMN IF NOT EXISTS expected_encounters bigint;
+ALTER TABLE reporting.dq_scale
+    ADD COLUMN IF NOT EXISTS recorded_at timestamptz;
+
 INSERT INTO reporting.dq_scale (scale_label, note)
 VALUES
     ('given', 'extract as provided'),

@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 label=${LABEL:-given}
 
 docker compose up -d --wait
-./scripts/load_clinical.sh M04_Resources
+./scripts/load_clinical.sh --label "$label" M04_Resources
 ./scripts/build_reporting.sh --label "$label"
 ./scripts/answer_reporting.sh "$label"
 python measure.py --label "$label" --warm 3

@@ -9,3 +9,8 @@ reporting_a
 8|09:59:25|x10.8|none|pass|pending|
 9|10:00:48|x10.8|none|pass|pending|
 10|10:04:40|x10.8|reporting_a|pass|published|
+11|10:43:11|given|none|pass|pending|
+12|10:43:40|x3.6|none|pass|pending|
+13|10:44:48|x10.8|none|pass|pending|
+14|10:46:24|x10.8|reporting_b|pass|published|
+15|10:51:27|x10.8|reporting_a|pass|published|

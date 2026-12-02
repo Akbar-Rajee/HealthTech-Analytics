@@ -113,6 +113,9 @@ drift exit code: 3
 `views_after_drift.txt`), and the run is recorded as blocked, so it cannot become
 a baseline. The full output is `results/reporting/scorecard/drift_blocked.txt`.
 
+That run predates the extract-size check. Today the same mislabelling is refused
+before anything is measured, with exit 64, as the next section shows.
+
 A fall is flagged on purpose as well as a rise. The duplicate rate rising 27%
 means the extract changed; the no-diagnosis rate falling 7% means the same, and a
 reviewer should confirm it is a fix rather than a check that stopped matching.
@@ -162,11 +165,55 @@ through a transaction-local setting, because psql does not substitute `:'label'`
 inside a dollar-quoted block, and an earlier attempt with a temporary table failed
 with `constraints on temporary tables may reference only temporary tables`.
 
-The residual gap is that the label is trusted. The gate proves the label is a
-scale, not that the extract is the one that scale was created for: a 1.5 million
-row extract labelled `given` still measures as `given`, which is how the blocked
-build above was produced. Recording the loaded row count per label at load time
-would close it, and is a revisit trigger in ADR-005.
+That left the label trusted: the gate proved the label was a scale, not that the
+extract was the one that scale was created for. The section below closes that.
+
+## The extract must match its label
+
+A label alone says what someone believes was loaded. Nothing recorded what was
+loaded, so a 1.5 million-row extract measured as `given` produced the drift block
+above and the gate could not tell a mislabelled extract from a source that had
+changed.
+
+`scripts/load_clinical.sh` now requires `--label`, refuses a label that is not
+registered, and writes the encounter count it just loaded into
+`reporting.dq_scale.expected_encounters` with the time. The gate refuses a run in
+two cases, before it measures anything:
+
+- the label has no recorded load, so there is no extract the gate can vouch for;
+- `clinical.encounters` does not match the recorded count.
+
+Both exit 64, the code for an operator mistake rather than data drift, and
+`dq_scorecard.sql` repeats both checks so a direct `psql` call is refused too.
+
+| Scale | Recorded encounters | Loaded from |
+|---|---|---|
+| given | 138,688 | M04_Resources |
+| x3.6 | 499,277 | data/scaled/x3.6 |
+| x10.8 | 1,497,830 | data/scaled/x10.8 |
+| x20 | none | never loaded |
+
+Evidence, all in `results/reporting/scorecard/extract_guard.txt`:
+
+- Load with no label, and load with an unregistered label (`givn`): exit 64,
+before the load.
+- Gate at `x3.6` while the given extract was loaded: `no load recorded`, exit 64.
+- Gate at `x20`: the same, because registering a scale does not load it.
+- Gate at `x10.8` while the given extract was loaded: `the extract holds 138688
+encounters but 'x10.8' was loaded with 1497830`, exit 64. The run table stayed at
+13 rows, so a refused run leaves no measurement behind.
+- Gate at `given`, `x3.6` and `x10.8` with the matching extract loaded: 16 of 16
+pass each time (runs 11, 12 and 13).
+- A full build at `x10.8` through the guarded path: 16 of 16, `built reporting_a
+in 240 s`, run 15 published (`build_x10.8_extract_guard.txt`). The 240 s
+overlapped the tail of the previous build's audit; the uncontended rebuilds in
+`results/reporting/build.log` are 176 to 205 s.
+
+The check is a count, so it proves the extract is the size the label names, not
+that it holds the same rows. A different extract with 1,497,830 encounters
+labelled `x10.8` would pass, and a content hash per load is the next step if that
+matters. What it closes is the case behind the blocked build: an extract loaded
+at one scale can no longer be measured or published as another.
 
 ## Is the scale registry redundant?
 

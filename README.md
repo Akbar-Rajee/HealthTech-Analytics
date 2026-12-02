@@ -18,7 +18,7 @@ answers the same questions from pre-computed marts in milliseconds.
 ```bash
 cp .env.example .env          # then change POSTGRES_PASSWORD
 docker compose up -d --wait
-./scripts/load_clinical.sh M04_Resources
+./scripts/load_clinical.sh --label given M04_Resources
 ./scripts/build_reporting.sh --label given
 ./scripts/answer_reporting.sh given
 python measure.py --label given --warm 3
@@ -42,9 +42,14 @@ directory, which is why the script sets the working directory rather than
 rewriting paths.
 
 ```bash
-./scripts/load_clinical.sh M04_Resources      # the extract as given
-./scripts/load_clinical.sh data/scaled/x3.6   # a scaled extract
+./scripts/load_clinical.sh --label given M04_Resources   # the extract as given
+./scripts/load_clinical.sh --label x3.6 data/scaled/x3.6 # a scaled extract
 ```
+
+It also records how many encounters it loaded against the label, in
+`reporting.dq_scale`, because that number is what the gate later compares the
+live extract with. The label must already be registered, so a typo stops the
+load instead of creating a scale nothing can be compared against.
 
 `schema.sql` drops and recreates the `clinical` schema, so every load starts
 clean. Load times from `\timing` are printed by `load.sql` itself.
@@ -126,6 +131,11 @@ empty, misspelled or unregistered label stops the build with exit 64 before
 anything is measured, and a scorecard run cannot be marked published unless it
 passed at its own label.
 
+Each label also carries the encounter count recorded when the extract was last
+loaded under it. The gate refuses a run whose `clinical.encounters` count
+differs from that number, and refuses a registered scale that was never loaded,
+so an extract cannot be measured or published as a scale it is not.
+
 ```bash
 ./scripts/build_reporting.sh --label given          # gate, then build and publish
 ./scripts/scorecard.sh --label given                # measure only, exit 3 on drift
@@ -176,8 +186,9 @@ excluded billing row had zero paid, so the two totals matched exactly.
 
 Answers are saved per scale in `results/reporting/<label>/answers/`.
 
-At 3x default the layer rebuilds in 187 s after a 39 s load (176 to 205 s across
-runs), so a nightly refresh fits comfortably inside a night. That cost is in
+At 3x default the layer rebuilds in 187 s after a 39 s load (176 to 240 s across
+runs, the slowest with another build finishing at the same time), so a nightly
+refresh fits comfortably inside a night. That cost is in
 `results/reporting/build.log`.
 
 Three fresh-volume rebuilds, the before and after timings and the check that a
@@ -197,7 +208,7 @@ docker-compose.yml        PostgreSQL 16, default settings, credentials from .env
 run_all.sh                bring up, load the given extract, measure
 scale_up.py               grow the extract, defects included
 measure.py                warm and cold timing harness
-scripts/load_clinical.sh  run the given schema and load scripts unmodified
+scripts/load_clinical.sh  run the given load scripts and record the scale's row count
 scripts/run_diagnosis.sh  run every detection query and save the raw output
 scripts/build_reporting.sh gate, build, validate and publish the reporting layer
 scripts/scorecard.sh     measure the 15 findings, gate the build, record history
@@ -273,8 +284,7 @@ written as a join finishes in 71 ms at the given scale.
 - The data-quality gate's tolerances are judgement calls set from the shape of
   each measure, not agreed with the client. A drift smaller than a band passes;
   the rate is visible in `reporting.dq_history` but no one is paged.
-- The gate checks that its label is a registered scale, not that the loaded
-  extract is the one that scale was created for. A 1.5 million-row extract
-  labelled `given` is measured as `given`, which is how the blocked build in
-  `docs/improvement-dq-gate.md` was produced. A row count recorded per label at
-  load time would close that.
+- The gate checks the extract's size against the count recorded at load time,
+  not its contents. A different extract with the same number of encounters under
+  the same label would pass. Recording a content hash per load would close that;
+  a row count cannot.

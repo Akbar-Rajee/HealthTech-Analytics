@@ -44,6 +44,10 @@ when a measure moves beyond its stated tolerance.
   check would read `new` and the run would publish with nothing to compare it to.
   `--mark-published` likewise refuses a run that did not pass, or that belongs to
   another scale.
+- **Which extract.** Each scale records the encounter count the loader measured
+  when it was last loaded. A run is refused when the live extract does not match
+  that count, or when the scale has no recorded load, so a 1.5 million-row
+  extract cannot be measured as `given` even though the label is registered.
 - **When it runs.** First, before the build. The scorecard takes seconds where
   the build takes minutes at 1.5 million encounters, so a drifting extract fails
   before any work is done and the published views are never touched.
@@ -79,7 +83,9 @@ one command with a history. Every published build carries evidence of the data
 it was built from.
 
 **Bad.** Sixteen checks over the extract cost time before every build, seconds at
-the given extract and about fifteen at 1.5 million encounters. Tolerances are
+the given extract and about fifteen at 1.5 million encounters. Every load now has
+to name its scale, and a scale loaded before this rule carries no count until it
+is loaded again. Tolerances are
 judgement calls and need review as the client's data matures. A genuinely
 intended change in the source will block a build until someone runs `--accept`,
 which is friction by design but still friction.
@@ -94,9 +100,9 @@ the layer builds as before. No fact table, mart or published view depends on it.
 ## What would make us revisit
 
 The source gaining a change log, in which case the gate could compare only the
-new rows instead of the whole extract. A row count recorded per scale at load
-time, which would let the gate check that the extract matches its label instead
-of trusting it. Tolerances drifting into permanent
+new rows instead of the whole extract. Two extracts with the same row count and
+one label, which the recorded count cannot tell apart and a content hash could.
+Tolerances drifting into permanent
 `--accept` use, which would mean the gate is measuring the wrong thing. A
 finding being fixed at source, at which point its check should move to a
 zero-tolerance assertion rather than a band.

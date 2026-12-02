@@ -1,0 +1,382 @@
+extract label guard
+2026-12-02 10:42:56 UTC
+
+$ scripts/load_clinical.sh M04_Resources
+--label is required: the scale this extract is being loaded as
+  a new scale first: scripts/scorecard.sh --register-scale <label> --note 'why'
+exit: 64
+
+$ scripts/load_clinical.sh --label givn M04_Resources
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+scale 'givn' is not registered; refusing to load an extract under it
+  scripts/scorecard.sh --register-scale 'givn' --note 'why'
+exit: 64
+
+$ scripts/load_clinical.sh --label given M04_Resources
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+psql:/work/M04_Resources/schema.sql:6: NOTICE:  drop cascades to 9 other objects
+DETAIL:  drop cascades to table clinical.specialties
+drop cascades to table clinical.departments
+drop cascades to table clinical.providers
+drop cascades to table clinical.patients
+drop cascades to table clinical.encounters
+drop cascades to table clinical.diagnoses
+drop cascades to table clinical.procedures
+drop cascades to table clinical.billing
+drop cascades to view reporting.dq_check
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+SET
+Time: 0.181 ms
+COPY 12
+Time: 4.185 ms
+COPY 33
+Time: 4.468 ms
+COPY 318
+Time: 6.042 ms
+COPY 40520
+Time: 123.297 ms
+COPY 138688
+Time: 497.561 ms
+COPY 255612
+Time: 922.921 ms
+COPY 126377
+Time: 477.368 ms
+COPY 136612
+Time: 381.642 ms
+ANALYZE
+Time: 5273.131 ms (00:05.273)
+ table_name  | count  
+-------------+--------
+ billing     | 136612
+ departments |     33
+ diagnoses   | 255612
+ encounters  | 138688
+ patients    |  40520
+ procedures  | 126377
+ providers   |    318
+ specialties |     12
+(8 rows)
+
+Time: 34.648 ms
+given
+DQ_EXTRACT|given|138688|2026-12-02 10:43:08
+exit: 0
+
+== recorded scales ==
+given|138688|2026-12-02 10:43:08.024987+00
+x10.8||
+x20||
+x3.6||
+
+$ scripts/scorecard.sh --label given
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+ set_config 
+------------
+ given
+(1 row)
+
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        18060 |  136612 |      132.1992 |      132.1992 |      0.00 |         10.00 | pass
+ finding_02  | billing date is the admission date          |       136301 |  136301 |     1000.0000 |     1000.0000 |      0.00 |          1.00 | pass
+ finding_03  | one condition written two ways              |       117035 |  137399 |      851.7893 |      851.7893 |      0.00 |          3.00 | pass
+ finding_04  | readmission denominator is contestable      |        26665 |   29470 |      904.8185 |      904.8185 |      0.00 |          2.00 | pass
+ finding_05a | duplicate encounters                        |          252 |  138688 |        1.8170 |        1.8170 |      0.00 |         20.00 | pass
+ finding_05b | duplicate diagnosis rows                    |         2100 |  255612 |        8.2156 |        8.2156 |      0.00 |         20.00 | pass
+ finding_06  | negative charges with no positive partner   |          141 |  136612 |        1.0321 |        1.0321 |      0.00 |         20.00 | pass
+ finding_07  | paid above charge                           |          577 |  136612 |        4.2236 |        4.2236 |      0.00 |         10.00 | pass
+ finding_08  | money that cannot be attributed             |          311 |  136612 |        2.2765 |        2.2765 |      0.00 |         20.00 | pass
+ finding_09  | more than one primary diagnosis             |         1515 |  135882 |       11.1494 |       11.1494 |      0.00 |         10.00 | pass
+ finding_10  | no diagnosis and no billing                 |         2806 |  138688 |       20.2325 |       20.2325 |      0.00 |          5.00 | pass
+ finding_11  | department missing before 2025-07           |        57434 |  138688 |      414.1238 |      414.1238 |      0.00 |          5.00 | pass
+ finding_12  | dates that run backwards                    |          180 |  138688 |        1.2979 |        1.2979 |      0.00 |         10.00 | pass
+ finding_13  | patient demographics not usable as recorded |         1715 |   40520 |       42.3248 |       42.3248 |      0.00 |          5.00 | pass
+ finding_14  | department and specialty disagree           |         2681 |   81254 |       32.9953 |       32.9953 |      0.00 |         10.00 | pass
+ finding_15  | encounters under inactive providers         |         5229 |  138448 |       37.7687 |       37.7687 |      0.00 |          5.00 | pass
+(16 rows)
+
+ ?column?  
+-----------
+ DQ_RUN|11
+(1 row)
+
+     ?column?      
+-------------------
+ DQ_OUTCOME|pass|0
+(1 row)
+scorecard run 11 at given: pass
+exit: 0
+
+$ scripts/scorecard.sh --label x3.6
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+no load recorded for 'x3.6'; load the extract that scale names first:
+  scripts/load_clinical.sh --label 'x3.6' <directory>
+exit: 64
+
+$ scripts/scorecard.sh --label x20
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+no load recorded for 'x20'; load the extract that scale names first:
+  scripts/load_clinical.sh --label 'x20' <directory>
+exit: 64
+
+$ scripts/load_clinical.sh --label x3.6 data/scaled/x3.6
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+psql:/work/M04_Resources/schema.sql:6: NOTICE:  drop cascades to 9 other objects
+DETAIL:  drop cascades to table clinical.specialties
+drop cascades to table clinical.departments
+drop cascades to table clinical.providers
+drop cascades to table clinical.patients
+drop cascades to table clinical.encounters
+drop cascades to table clinical.diagnoses
+drop cascades to table clinical.procedures
+drop cascades to table clinical.billing
+drop cascades to view reporting.dq_check
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+SET
+Time: 0.224 ms
+COPY 12
+Time: 5.071 ms
+COPY 33
+Time: 4.651 ms
+COPY 318
+Time: 6.442 ms
+COPY 159314
+Time: 593.699 ms
+COPY 499277
+Time: 2433.940 ms (00:02.434)
+COPY 924019
+Time: 4969.856 ms (00:04.970)
+COPY 456597
+Time: 2361.385 ms (00:02.361)
+COPY 493320
+Time: 1819.558 ms (00:01.820)
+ANALYZE
+Time: 2915.409 ms (00:02.915)
+ table_name  | count  
+-------------+--------
+ billing     | 493320
+ departments |     33
+ diagnoses   | 924019
+ encounters  | 499277
+ patients    | 159314
+ procedures  | 456597
+ providers   |    318
+ specialties |     12
+(8 rows)
+
+Time: 81.811 ms
+x3.6
+DQ_EXTRACT|x3.6|499277|2026-12-02 10:43:36
+exit: 0
+
+$ scripts/scorecard.sh --label x3.6
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+ set_config 
+------------
+ x3.6
+(1 row)
+
+  check_key  |                   finding                   | defect_count | exposed | rate_per_1000 | baseline_rate | delta_pct | tolerance_pct | outcome 
+-------------+---------------------------------------------+--------------+---------+---------------+---------------+-----------+---------------+---------
+ finding_01  | payment status contradicts the amounts      |        65341 |  493320 |      132.4516 |      132.4516 |      0.00 |         10.00 | pass
+ finding_02  | billing date is the admission date          |       492387 |  492387 |     1000.0000 |     1000.0000 |      0.00 |          1.00 | pass
+ finding_03  | one condition written two ways              |       422730 |  496325 |      851.7201 |      851.7201 |      0.00 |          3.00 | pass
+ finding_04  | readmission denominator is contestable      |        96151 |  105737 |      909.3411 |      909.3411 |      0.00 |          2.00 | pass
+ finding_05a | duplicate encounters                        |         1007 |  499277 |        2.0169 |        2.0169 |      0.00 |         20.00 | pass
+ finding_05b | duplicate diagnosis rows                    |         7591 |  924019 |        8.2152 |        8.2152 |      0.00 |         20.00 | pass
+ finding_06  | negative charges with no positive partner   |          514 |  493320 |        1.0419 |        1.0419 |      0.00 |         20.00 | pass
+ finding_07  | paid above charge                           |         1891 |  493320 |        3.8332 |        3.8332 |      0.00 |         10.00 | pass
+ finding_08  | money that cannot be attributed             |          933 |  493320 |        1.8913 |        1.8913 |      0.00 |         20.00 | pass
+ finding_09  | more than one primary diagnosis             |         5458 |  490859 |       11.1193 |       11.1193 |      0.00 |         10.00 | pass
+ finding_10  | no diagnosis and no billing                 |         8418 |  499277 |       16.8604 |       16.8604 |      0.00 |          5.00 | pass
+ finding_11  | department missing before 2025-07           |       206707 |  499277 |      414.0127 |      414.0127 |      0.00 |          5.00 | pass
+ finding_12  | dates that run backwards                    |          641 |  499277 |        1.2839 |        1.2839 |      0.00 |         10.00 | pass
+ finding_13  | patient demographics not usable as recorded |         6756 |  159314 |       42.4068 |       42.4068 |      0.00 |          5.00 | pass
+ finding_14  | department and specialty disagree           |         9691 |  292570 |       33.1237 |       33.1237 |      0.00 |         10.00 | pass
+ finding_15  | encounters under inactive providers         |        18871 |  498408 |       37.8626 |       37.8626 |      0.00 |          5.00 | pass
+(16 rows)
+
+ ?column?  
+-----------
+ DQ_RUN|12
+(1 row)
+
+     ?column?      
+-------------------
+ DQ_OUTCOME|pass|0
+(1 row)
+scorecard run 12 at x3.6: pass
+exit: 0
+
+
+== 10.8x ==
+$ scripts/load_clinical.sh --label x10.8 data/scaled/x10.8
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+psql:/work/M04_Resources/schema.sql:6: NOTICE:  drop cascades to 9 other objects
+DETAIL:  drop cascades to table clinical.specialties
+drop cascades to table clinical.departments
+drop cascades to table clinical.providers
+drop cascades to table clinical.patients
+drop cascades to table clinical.encounters
+drop cascades to table clinical.diagnoses
+drop cascades to table clinical.procedures
+drop cascades to table clinical.billing
+drop cascades to view reporting.dq_check
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+SET
+Time: 0.195 ms
+COPY 12
+Time: 4.295 ms
+COPY 33
+Time: 6.382 ms
+COPY 318
+Time: 5.292 ms
+COPY 445265
+Time: 1193.910 ms (00:01.194)
+COPY 1497830
+Time: 4902.958 ms (00:04.903)
+COPY 2765591
+Time: 13041.179 ms (00:13.041)
+COPY 1366897
+Time: 6029.618 ms (00:06.030)
+COPY 1477421
+Time: 5596.334 ms (00:05.596)
+ANALYZE
+Time: 5425.406 ms (00:05.425)
+ table_name  |  count  
+-------------+---------
+ billing     | 1477421
+ departments |      33
+ diagnoses   | 2765591
+ encounters  | 1497830
+ patients    |  445265
+ procedures  | 1366897
+ providers   |     318
+ specialties |      12
+(8 rows)
+
+Time: 207.333 ms
+x10.8
+DQ_EXTRACT|x10.8|1497830|2026-12-02 10:44:45
+exit: 0
+
+$ scripts/scorecard.sh --label x10.8
+ DQ_RUN|13
+(1 row)
+
+     ?column?      
+-------------------
+ DQ_OUTCOME|pass|0
+(1 row)
+scorecard run 13 at x10.8: pass
+exit: 0
+
+runs before the mismatch: 13
+
+$ scripts/load_clinical.sh --label given M04_Resources
+Time: 27.424 ms
+given
+DQ_EXTRACT|given|138688|2026-12-02 10:45:16
+exit: 0
+
+== recorded scales ==
+given|138688
+x10.8|1497830
+x20|
+x3.6|499277
+
+actual encounters now: 138688
+
+$ scripts/scorecard.sh --label x10.8
+psql:/work/sql/reporting/dq_schema.sql:6: NOTICE:  schema "reporting" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:17: NOTICE:  relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:24: NOTICE:  column "expected_encounters" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:26: NOTICE:  column "recorded_at" of relation "dq_scale" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:282: NOTICE:  relation "dq_run" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:298: NOTICE:  relation "dq_history" already exists, skipping
+psql:/work/sql/reporting/dq_schema.sql:301: NOTICE:  relation "dq_run_scale_idx" already exists, skipping
+the extract holds 138688 encounters but 'x10.8' was loaded with 1497830
+refusing to compare it against a baseline from another scale
+exit: 64
+
+runs after the mismatch: 13
+

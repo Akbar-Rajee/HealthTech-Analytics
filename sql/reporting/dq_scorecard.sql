@@ -23,6 +23,9 @@ SET LOCAL max_parallel_workers_per_gather = 0;
 SELECT set_config('dq.label', :'label', true);
 
 DO $$
+DECLARE
+    expected bigint;
+    actual bigint;
 BEGIN
     IF NOT EXISTS (
         SELECT 1 FROM reporting.dq_scale
@@ -30,6 +33,20 @@ BEGIN
     ) THEN
         RAISE EXCEPTION 'scale % is not registered in reporting.dq_scale',
             current_setting('dq.label');
+    END IF;
+
+    SELECT expected_encounters INTO expected
+    FROM reporting.dq_scale
+    WHERE scale_label = current_setting('dq.label');
+    SELECT count(*) INTO actual FROM clinical.encounters;
+
+    IF expected IS NULL THEN
+        RAISE EXCEPTION 'no load recorded for scale %', current_setting('dq.label');
+    END IF;
+    IF expected <> actual THEN
+        RAISE EXCEPTION
+            'the extract holds % encounters but scale % was loaded with %',
+            actual, current_setting('dq.label'), expected;
     END IF;
 END
 $$;

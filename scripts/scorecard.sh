@@ -100,6 +100,26 @@ if [ "$known" != "1" ]; then
     exit 64
 fi
 
+# The label names a scale, and the scale names the extract it was loaded from.
+# Without this, a 1.5 million-row extract labelled `given` is measured as given
+# and compared with a baseline from 138,688 rows.
+expected=$(psql_value -c "SELECT expected_encounters FROM reporting.dq_scale
+                          WHERE scale_label = '$label'")
+expected=$(printf '%s' "$expected" | tr -d '[:space:]')
+if [ -z "$expected" ]; then
+    echo "no load recorded for '$label'; load the extract that scale names first:" >&2
+    echo "  scripts/load_clinical.sh --label '$label' <directory>" >&2
+    exit 64
+fi
+
+actual=$(psql_value -c "SELECT count(*) FROM clinical.encounters")
+actual=$(printf '%s' "$actual" | tr -d '[:space:]')
+if [ "$actual" != "$expected" ]; then
+    echo "the extract holds $actual encounters but '$label' was loaded with $expected" >&2
+    echo "refusing to compare it against a baseline from another scale" >&2
+    exit 64
+fi
+
 set +e
 output=$(psql_run \
     -v label="$label" \
