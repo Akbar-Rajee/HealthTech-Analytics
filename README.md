@@ -99,6 +99,31 @@ A query file can carry its own budget with `-- measure-timeout: <seconds>`, and
 a query that exceeds it is recorded as a timeout with a plan-only EXPLAIN rather
 than dropped.
 
+## Design overview
+
+One database, two schemas. `clinical` is the given extract and is never touched.
+`reporting` holds the published views; `reporting_a` and `reporting_b` hold the
+physical builds, swapped in one transaction. Four facts at their own grain, six
+dimensions, one bridge for question 2, four marts for the answers leadership
+pulls up.
+
+```mermaid
+erDiagram
+    DIM_PATIENT ||--o{ FACT_ENCOUNTER : "patient_key"
+    DIM_PROVIDER_HISTORY ||--o{ FACT_ENCOUNTER : "provider_key"
+    DIM_SPECIALTY ||--o{ FACT_ENCOUNTER : "specialty_key"
+    DIM_DEPARTMENT ||--o{ FACT_ENCOUNTER : "department_key"
+    DIM_DATE ||--o{ FACT_ENCOUNTER : "admission_date_key"
+    FACT_ENCOUNTER ||--o{ FACT_DIAGNOSIS : "encounter_id"
+    FACT_ENCOUNTER ||--o{ FACT_PROCEDURE : "encounter_id"
+    FACT_ENCOUNTER ||--o{ FACT_BILLING : "encounter_id"
+    DIM_CONDITION ||--o{ FACT_DIAGNOSIS : "condition_key"
+    FACT_DIAGNOSIS ||--o{ BRIDGE_DIAGNOSIS_PROCEDURE : "diagnosis_id"
+    FACT_PROCEDURE ||--o{ BRIDGE_DIAGNOSIS_PROCEDURE : "procedure_id"
+```
+
+Full ERD, grain table and refresh sequence: `docs/design.md`.
+
 ## Reporting layer
 
 The layer lives in the same PostgreSQL database, in its own schema. `reporting`
