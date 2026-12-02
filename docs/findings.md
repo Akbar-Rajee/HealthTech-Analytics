@@ -34,6 +34,15 @@ overlap by 35 rows: 8 deaths and 27 planned returns recorded with no discharge
 date. The rate must quote 26,665, the count the query returns, not a figure
 derived by subtraction.
 
+When the layer is built this number moves, and both figures are right for their
+step. 26,665 is every eligible clinical discharge, transfers included. The
+published `mart_readmission` reports 24,921 at the given extract and 269,314 at
+1.5 million encounters, because it drops the transfers the Phase 2 decision
+excludes and the duplicate encounters quarantined at load
+(`results/reporting/given/answers/q3_readmission.txt` and
+`results/reporting/verify_x10.8/answers/q3_readmission.txt`). The sensitivity
+columns carry the inclusive view, 26,615 and 287,636, in the same two files.
+
 ## Correction to the Phase 0 profile
 
 Three numbers in the recon profile were wrong, and one pair was right in

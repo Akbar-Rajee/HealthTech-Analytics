@@ -107,8 +107,14 @@ sequenceDiagram
 
 - **Duplicates:** 252 encounters and 2,100 diagnosis rows leave the facts into
   quarantine and are counted in every report's caveat.
-- **Readmissions:** transfers are excluded from the index, so the published
-  denominator is 24,969 with 26,665 carried as the sensitivity figure.
+- **Readmissions:** transfers are excluded from the index, so the built layer
+  publishes 24,921 index stays with 26,615 carried as the sensitivity figure at
+  the given extract, and 269,314 with 287,636 at 1.5 million encounters
+  (`results/reporting/given/answers/q3_readmission.txt` and
+  `results/reporting/verify_x10.8/answers/q3_readmission.txt`). The 26,665 in
+  `docs/findings.md` is the Phase 2 count from the clinical tables before the
+  transfer exclusion and the duplicate quarantine; it is not the published
+  denominator.
 - **Revenue:** grouped by admission month and labelled "admission-month
   revenue", because `billed_at` is the admission date.
 - **Money:** `paid_amount` is the measure, payment state is derived from the

@@ -25,8 +25,12 @@ Each refresh is a full rebuild into the inactive build schema: load the extract,
 deduplicate and quarantine, normalise ICD-10, build the dimensions, the four
 facts, the bridge, the provider history versions and four marts. Then validation
 runs: source and layer row counts, quarantine counts, billing reconciliation and
-the readmission denominator. Only if every check passes are the `reporting`
-views swapped in one transaction. The previous build is kept for rollback.
+the readmission denominator, which the build recomputes from the fact as 24,921
+index stays at the given extract and 269,314 at 1.5 million encounters
+(`results/reporting/given/answers/q3_readmission.txt`,
+`results/reporting/verify_x10.8/answers/q3_readmission.txt`). Only if every check
+passes are the `reporting` views swapped in one transaction. The previous build
+is kept for rollback.
 
 Pre-computed objects:
 
