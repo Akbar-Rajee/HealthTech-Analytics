@@ -57,7 +57,7 @@ same scale. Blocks the build in ~19 s at 1.5 M encounters before any build work,
 and leaves the published views on the previous build. Also guards the label
 (`--label` required, registered, matching the recorded encounter count) so a typo
 or a mislabelled extract cannot publish a baseline. Evidence and the stopped-build
-demo: `docs/improvement-dq-gate.md`.
+demo: `docs/improvement-beyond-the-brief.md`.
 
 ## Repository tree
 
@@ -71,7 +71,7 @@ demo: `docs/improvement-dq-gate.md`.
 │   ├── design/       bridge size and provider exposure inputs
 │   ├── independent/  q1 and q4 recomputed from clinical.*
 │   └── reporting/    DDL, build, validate, audit, publish, questions, dq gate
-├── docs/             findings, memo, design, nosql-memo, adr/ (5), improvement-dq-gate
+├── docs/             findings, memo, design, nosql-memo, adr/ (5), improvement-beyond-the-brief
 ├── results/          baseline/, 02_diagnosis/, reporting/, 05_verify/
 └── M04_Resources/    given extract, schema, load script (read-only)
 ```
@@ -82,7 +82,7 @@ demo: `docs/improvement-dq-gate.md`.
 - Findings: `docs/findings.md`
 - Client memo: `docs/memo.md`
 - NoSQL memo: `docs/nosql-memo.md`
-- Improvement: `docs/improvement-dq-gate.md`
+- Improvement: `docs/improvement-beyond-the-brief.md`
 - ADRs: `docs/adr/`
 - ERD: `docs/healthtech_reporting_erd.drawio`
 

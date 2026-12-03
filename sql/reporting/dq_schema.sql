@@ -1,7 +1,7 @@
 -- Data-quality scorecard. One row per finding in docs/findings.md, measured on
 -- the clinical extract itself, plus the history of every build's measurement.
 -- scripts/scorecard.sh runs the comparison; dq_scorecard.sql writes the history
--- row. See ADR-005 and docs/improvement-dq-gate.md.
+-- row. See ADR-005 and docs/improvement-beyond-the-brief.md.
 
 CREATE SCHEMA IF NOT EXISTS reporting;
 

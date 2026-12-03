@@ -90,7 +90,7 @@ encounter count does not match the one recorded when that scale was loaded, and
 stops the refresh if a defect rate moves beyond its tolerance, leaving the
 published views on the previous build.
 It adds 6 s to a 23 s refresh at the given extract and 19 s to 199 s at 1.5
-million encounters. See ADR-005 and `docs/improvement-dq-gate.md`.
+million encounters. See ADR-005 and `docs/improvement-beyond-the-brief.md`.
 
 ```mermaid
 sequenceDiagram

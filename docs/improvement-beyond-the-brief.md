@@ -1,4 +1,4 @@
-# Monthly data-quality gate
+# Improvement beyond the brief: the monthly data-quality gate
 
 One command measures the 15 findings in `docs/findings.md` against the extract,
 keeps every run as history, and stops the nightly rebuild when a defect rate
