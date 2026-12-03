@@ -3,7 +3,9 @@
 One command measures the 15 findings in `docs/findings.md` against the extract,
 keeps every run as history, and stops the nightly rebuild when a defect rate
 moves beyond a stated tolerance. It closes the gap between "the layer matches the
-extract" and "the extract is still the extract we signed off".
+extract" and "the extract is still the extract we signed off". The memo's fifth
+recommendation, to review duplicates and orphans monthly, had no mechanism behind
+it; this is that mechanism.
 
 Built in `sql/reporting/dq_schema.sql`, `sql/reporting/dq_scorecard.sql` and
 `scripts/scorecard.sh`, wired into `scripts/build_reporting.sh`. The reasoning is
@@ -35,6 +37,11 @@ says, including an upstream regression.
 4. Exits non-zero when any check moves beyond its tolerance, which stops
    `build_reporting.sh` before the build starts. The published views stay on the
    previous build.
+
+```bash
+./scripts/scorecard.sh --label given         # measure only; exit 3 on drift, 64 on a bad label
+./scripts/build_reporting.sh --label given   # gate first, then build; the build never starts on drift
+```
 
 A rate, not a count, because a monthly extract brings more rows. A count that
 grows with the extract would fail every month; the rate per 1,000 exposed rows
@@ -254,9 +261,10 @@ published view depends on the table, so that change is minutes either way.
 ## Worth to Dr. Mensah
 
 - **The monthly review in the memo becomes one command.** "Review duplicates and
-  orphans monthly" was a paragraph of instructions; it is now
-  `scripts/scorecard.sh`, and the result is a table in the build log with history
-  behind it.
+  orphans monthly" was a paragraph of instructions, backed by the 26 detection
+  queries in `sql/diagnosis/` and 15 comparisons made by hand. It is now
+  `scripts/scorecard.sh`, and the result is one table in the build log with
+  history behind it.
 - **A source regression is caught in seconds, not after the board paper.** The
   duplicate rate rising 27% blocks the build in about 20 seconds instead of
   publishing volume and readmission numbers that include the copies.
