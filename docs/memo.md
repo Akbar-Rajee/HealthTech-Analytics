@@ -10,7 +10,7 @@
 | Your success criterion | What you have |
 |---|---|
 | Answers in a leadership meeting | 0.17 s worst question at 1.5 million encounters, against a 1 s budget |
-| Clinical database never touched | Zero writes to any clinical table, measured before and after each build |
+| Clinical database not modified | Reporting reads the clinical extract in its own schema and writes nothing to it: zero writes to any clinical table, measured before and after each build |
 | Holds at next year's growth | The same questions measured at 499,000 and 1.5 million encounters |
 | A refresh your team can explain | Nightly rebuild at 02:00, one command, previous version kept; 61 s at production size, about 4 minutes at 1.5 million with the load |
 | Provider department history from now on | Every version kept with dates and a confidence label; reports use the version current then |
@@ -34,8 +34,9 @@ Four of fifteen data problems change a number you would act on:
    primary diagnoses sit on a split code, doubling one condition in a
    most-common list.
 4. **The readmission definition has holes.** Transfers, deaths, planned returns
-   and unclosed stays move the denominator; we exclude transfers from the
-   headline and publish the inclusive version beside it.
+   and unclosed stays move the denominator. The headline counts inpatient stays
+   readmitted as inpatients within 30 days of discharge, not every new encounter;
+   we exclude transfers from it and publish the inclusive version beside it.
 
 Also counted, not hidden: 252 duplicate encounters, 2,100 duplicate diagnosis
 rows, 311 orphan billing rows and 92 patient numbers with no patient record.

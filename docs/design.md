@@ -9,7 +9,7 @@ build log are in `results/reporting/`. The four decision records are in
 Four questions, each inside 1 s warm and 3 s cold at three times the default
 scale: volume by specialty and month with distinct patients, diagnosis-procedure
 combinations, readmission by specialty, and revenue by specialty and month. The
-clinical schema is read-only and is never touched.
+clinical schema is read-only: reporting reads it and writes nothing to it.
 
 ## Where the layer lives
 

@@ -1,8 +1,9 @@
 # HealthTech Analytics reporting layer
 
 A separate reporting layer over HealthTech's clinical extract: Dr. Efua Mensah's
-four leadership questions answer in milliseconds without touching the clinical
-database. PostgreSQL only. Work complete through Phase 8; see `docs/`.
+four leadership questions answer in milliseconds from their own schemas. Reporting
+reads the clinical extract and writes nothing to it, measured before and after
+every build. PostgreSQL only. Work complete through Phase 8; see `docs/`.
 
 ## Prerequisites
 
@@ -42,9 +43,11 @@ Times out at 120 s at every scale (kept as evidence); q3 set-based 0.071 / 0.292
 0.908; q4 0.112 / 0.290 / 0.918. Raw output and plans in `results/baseline/`.
 
 Layer (warm): worst question 0.167 s at 1.5 M encounters (q2, the join); q1 0.006 s,
-q3 0.003 s, q4 0.002 s. Answers and timings in `results/reporting/`. Independent
-recomputation from `clinical.*` matches q1 and q4 row for row
-(`results/05_verify/independent/`).
+q3 0.003 s, q4 0.002 s. The q3 headline counts inpatient-to-inpatient readmissions
+within 30 days of discharge, not every new encounter; transfer-inclusive and
+all-encounter variants are published beside it. Answers and timings in
+`results/reporting/`. Independent recomputation from `clinical.*` matches q1 and q4
+row for row (`results/05_verify/independent/`).
 
 ## Improvement beyond the brief
 
