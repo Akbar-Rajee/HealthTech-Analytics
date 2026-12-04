@@ -1,3 +1,5 @@
+-- Two result sets: the sign anomalies overall (this query), then the negative-charge
+-- rows broken down by payer and payment status (the query below).
 SELECT
     'negative charge' AS anomaly,
     count(*) AS rows,
@@ -14,6 +16,7 @@ SELECT
 FROM clinical.billing
 WHERE paid_amount > charge_amount;
 
+-- Second result set: who carries the negative charges, and how much was paid on them.
 SELECT
     payer_type,
     payment_status,

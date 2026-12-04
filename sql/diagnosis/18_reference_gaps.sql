@@ -1,3 +1,6 @@
+-- Three independent NOT EXISTS passes, each rescanning the referenced table.
+-- Fine for a one-off audit; repeated runs at scale would consolidate them into
+-- a single grouped join per relationship.
 SELECT
     (SELECT count(*)
      FROM clinical.encounters AS e

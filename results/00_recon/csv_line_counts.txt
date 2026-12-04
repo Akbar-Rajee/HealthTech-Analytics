@@ -1,4 +1,5 @@
-# raw: wc -l M04_Resources/data/*.csv  (run 2026-11-30T16:29:54Z)
+# raw: wc -l M04_Resources/data/*.csv
+# context: run from the repository root in Git Bash (bash) on Windows, 2026-11-30T16:29:54Z
   136613 M04_Resources/data/billing.csv
       34 M04_Resources/data/departments.csv
   255613 M04_Resources/data/diagnoses.csv

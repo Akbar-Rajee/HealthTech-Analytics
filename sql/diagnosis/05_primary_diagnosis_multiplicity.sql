@@ -1,3 +1,6 @@
+-- The last column subtracts encounters that have any diagnosis row from all
+-- encounters, so it assumes every diagnosis encounter_id resolves. An orphan
+-- diagnosis row would be counted here as an encounter with no diagnosis.
 WITH per_encounter AS (
     SELECT
         encounter_id,

@@ -1,3 +1,5 @@
+-- The join fans out to one row per diagnosis row x procedure row on an encounter;
+-- count(DISTINCT d.encounter_id) collapses that fan-out, one encounter per code pair.
 SELECT
     d.icd10_code,
     d.icd10_description,

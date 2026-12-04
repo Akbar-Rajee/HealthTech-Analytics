@@ -8,7 +8,8 @@ every build. PostgreSQL only. Work complete through Phase 8; see `docs/`.
 ## Prerequisites
 
 - Docker with Compose
-- Python 3.11+ (standard library only)
+- Python 3.11+ (standard library only; the published timings were produced with
+  CPython 3.15.2)
 - ~6 GB free disk
 - On Windows: Git Bash or WSL, with Docker Desktop running. The commands below are
   Bash syntax; in PowerShell create the env file with
@@ -20,10 +21,10 @@ every build. PostgreSQL only. Work complete through Phase 8; see `docs/`.
 cp .env.example .env          # then change POSTGRES_PASSWORD
 docker compose up -d --wait
 ./scripts/load_clinical.sh --label given M04_Resources
+./scripts/run_diagnosis.sh
 ./scripts/build_reporting.sh --label given
 ./scripts/answer_reporting.sh given
 python measure.py --label given --warm 3
-./scripts/run_diagnosis.sh
 ```
 
 `./run_all.sh` runs load, build and measurement. DB on `127.0.0.1:5433`;
@@ -40,17 +41,25 @@ credentials from `.env` (never committed).
 
 ## Results
 
-Baseline (clinical schema, warm median, seconds), given / 3.6x / 10.8x
-encounters: q1 0.347 / 1.362 / 5.605; q2 0.570 / 1.080 / 5.146; q3 correlated
-Times out at 120 s at every scale (kept as evidence); q3 set-based 0.071 / 0.292 /
-0.908; q4 0.112 / 0.290 / 0.918. Raw output and plans in `results/baseline/`.
+Baseline (clinical schema, warm median), given / 3.6x / 10.8x encounters:
+
+| Question | given | 3.6x | 10.8x |
+| --- | --- | --- | --- |
+| q1 monthly volume | 0.347 s | 1.362 s | 5.605 s |
+| q2 conditions and procedures | 0.570 s | 1.080 s | 5.146 s |
+| q3 readmission, correlated | 120 s timeout | 120 s timeout | 120 s timeout |
+| q3 readmission, set-based | 0.071 s | 0.292 s | 0.908 s |
+| q4 revenue | 0.112 s | 0.290 s | 0.918 s |
+
+The correlated q3 timeout is kept as evidence; raw output and plans in
+`results/baseline/`.
 
 Layer (warm): worst question 0.167 s at 1.5 M encounters (q2, the join); q1 0.006 s,
 q3 0.003 s, q4 0.002 s. The q3 headline counts inpatient-to-inpatient readmissions
-within 30 days of discharge, not every new encounter; the transfer-inclusive rate is published beside it.
-Answers and timings in
-`results/reporting/`. Independent recomputation from `clinical.*` matches q1 and q4
-row for row (`results/05_verify/independent/`).
+within 30 days of discharge, not every new encounter; the transfer-inclusive rate is
+published beside it. Answers and timings in `results/reporting/`. Independent
+recomputation from `clinical.*` matches q1 and q4 row for row
+(`results/05_verify/independent/`).
 
 ## Improvement beyond the brief
 
@@ -74,7 +83,8 @@ demo: `docs/improvement-beyond-the-brief.md`.
 │   ├── design/       bridge size and provider exposure inputs
 │   ├── independent/  q1 and q4 recomputed from clinical.*
 │   └── reporting/    DDL, build, validate, audit, publish, questions, dq gate
-├── docs/             findings, memo, design, nosql-memo, adr/ (5), improvement-beyond-the-brief
+├── docs/             findings, memo, design, nosql-memo, adr/ (ADR-001 to ADR-005),
+│                     improvement-beyond-the-brief
 ├── results/          baseline/, 02_diagnosis/, reporting/, 05_verify/
 └── M04_Resources/    given extract, schema, load script (read-only)
 ```
@@ -95,5 +105,6 @@ demo: `docs/improvement-beyond-the-brief.md`.
 - Cold timings optimistic (host page cache not evicted).
 - q3 correlated query times out at 120 s (kept as evidence).
 - Gate tolerances are judgement calls, not agreed SLAs.
-- Test scripts named in the brief were not in the bundle.
+- The bundle carries no test or check scripts beyond `schema.sql`, `load.sql` and
+  the CSVs, so the brief's shared measurement template could not be run as supplied.
 ```

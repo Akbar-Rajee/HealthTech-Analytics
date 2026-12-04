@@ -1,5 +1,5 @@
  duplicate_groups | rows_in_groups 
 ------------------+----------------
-                0 |               
+                0 |              0
 (1 row)
 

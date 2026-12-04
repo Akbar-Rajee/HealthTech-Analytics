@@ -1,6 +1,6 @@
 SELECT
     count(*) AS duplicate_groups,
-    sum(rows_in_group) AS rows_in_groups
+    coalesce(sum(rows_in_group), 0) AS rows_in_groups
 FROM (
     SELECT
         encounter_id,

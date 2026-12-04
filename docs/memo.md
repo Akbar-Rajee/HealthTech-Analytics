@@ -58,8 +58,8 @@ rows, 311 orphan billing rows and 92 patient numbers with no patient record.
 
 ## What I couldn't verify
 
-- **The test scripts named in the brief were not in the bundle.** No suite was
-  provided, so coverage rests on the build's own checks and an independent
+- **No test suite was in the bundle.** `M04_Resources` carries only the schema,
+  load script and CSVs, so coverage rests on the build's own checks and an independent
   recomputation from the clinical tables: revenue matched exactly and volume on
   every encounter count, though patient counts leave out 95 visits with no
   patient record.
