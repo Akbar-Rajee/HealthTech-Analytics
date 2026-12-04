@@ -10,6 +10,9 @@ every build. PostgreSQL only. Work complete through Phase 8; see `docs/`.
 - Docker with Compose
 - Python 3.11+ (standard library only)
 - ~6 GB free disk
+- On Windows: Git Bash or WSL, with Docker Desktop running. The commands below are
+  Bash syntax; in PowerShell create the env file with
+  `Copy-Item .env.example .env` before running the rest from Git Bash.
 
 ## Quick start
 
@@ -44,8 +47,8 @@ Times out at 120 s at every scale (kept as evidence); q3 set-based 0.071 / 0.292
 
 Layer (warm): worst question 0.167 s at 1.5 M encounters (q2, the join); q1 0.006 s,
 q3 0.003 s, q4 0.002 s. The q3 headline counts inpatient-to-inpatient readmissions
-within 30 days of discharge, not every new encounter; transfer-inclusive and
-all-encounter variants are published beside it. Answers and timings in
+within 30 days of discharge, not every new encounter; the transfer-inclusive rate is published beside it.
+Answers and timings in
 `results/reporting/`. Independent recomputation from `clinical.*` matches q1 and q4
 row for row (`results/05_verify/independent/`).
 

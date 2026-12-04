@@ -1,7 +1,7 @@
 # Reporting layer design
 
 Accepted in Phase 3 and built in Phase 4. Measured results, answers and the
-build log are in `results/reporting/`. The four decision records are in
+build log are in `results/reporting/`. The five decision records are in
 `docs/adr/`.
 
 ## What the layer must answer
@@ -82,7 +82,9 @@ the Phase 2 duplicate decision.
 
 A nightly full rebuild into the inactive build schema, validated, then published
 by swapping views in one transaction. The previous build stays available for a
-rollback. Details and alternatives are in ADR-004.
+rollback. The 02:00 nightly time is the proposed schedule; this repository ships
+the command, not the job, so the hospital's scheduler or an operator must invoke
+it. Details and alternatives are in ADR-004.
 
 Before the rebuild starts, a data-quality gate measures the 15 findings against
 the last accepted run at the same registered scale, refuses an extract whose

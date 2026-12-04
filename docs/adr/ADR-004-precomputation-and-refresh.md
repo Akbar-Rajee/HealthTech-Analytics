@@ -43,8 +43,11 @@ Pre-computed objects:
   ADR-003.
 
 Nothing is aggregated above month and specialty, because department and hospital
-cuts are still needed. The schedule is nightly at 02:00 local time, documented
-in the README, with a manual rerun using the same one command.
+cuts are still needed. The proposed operating schedule is nightly at 02:00 local
+time, with a manual rerun using the same one command. No scheduler is installed
+by this repository: the hospital's scheduler, or an operator, must invoke the
+build. Wiring and monitoring that job is a deployment step, and the 02:00 time is
+a proposal until it exists there.
 
 ## Alternatives considered
 

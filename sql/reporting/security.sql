@@ -3,16 +3,29 @@
 --
 -- The lab's default connection still uses the configured superuser; these roles
 -- exist so a production deployment can connect as the right identity instead.
+--
+-- Both roles are NOLOGIN permission holders: they own the grants, and no password
+-- is stored here. Create the login accounts separately at deployment, through
+-- the hospital's credential process, and grant membership, for example:
+--   CREATE ROLE reporting_loader LOGIN;          -- password set interactively
+--   GRANT healthtech_loader TO reporting_loader;
+--   CREATE ROLE reporting_reader LOGIN;
+--   GRANT healthtech_reader TO reporting_reader;
+-- A password must never be committed, in this file or anywhere else.
 
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'healthtech_loader') THEN
-        CREATE ROLE healthtech_loader LOGIN PASSWORD 'change-me-loader';
+        CREATE ROLE healthtech_loader NOLOGIN;
     END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'healthtech_reader') THEN
-        CREATE ROLE healthtech_reader LOGIN PASSWORD 'change-me-reader';
+        CREATE ROLE healthtech_reader NOLOGIN;
     END IF;
 END $$;
+
+-- Idempotent hardening for roles created by an earlier version of this file.
+ALTER ROLE healthtech_loader NOLOGIN;
+ALTER ROLE healthtech_reader NOLOGIN;
 
 -- Loader: reads the clinical extract and owns the reporting build objects.
 GRANT USAGE ON SCHEMA clinical TO healthtech_loader;

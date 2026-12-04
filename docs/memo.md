@@ -12,7 +12,7 @@
 | Answers in a leadership meeting | 0.17 s worst question at 1.5 million encounters, against a 1 s budget |
 | Clinical database not modified | Reporting reads the clinical extract in its own schema and writes nothing to it: zero writes to any clinical table, measured before and after each build |
 | Holds at next year's growth | The same questions measured at 499,000 and 1.5 million encounters |
-| A refresh your team can explain | Nightly rebuild at 02:00, one command, previous version kept; 61 s at production size, about 4 minutes at 1.5 million with the load |
+| A refresh your team can explain | One command, previous version kept; a measured 61 s build at 499,000 encounters, about 4 minutes end to end at 1.5 million (39 s load, 187 s build). The 02:00 nightly run is the proposed schedule: your scheduler or an operator invokes it, and no job is installed yet |
 | Provider department history from now on | Every version kept with dates and a confidence label; reports use the version current then |
 
 Before the layer, volume took 1.36 s at the default scale and 5.6 s at 1.5
@@ -26,8 +26,10 @@ traces to `results/`; the design is in `docs/adr/`.
 Four of fifteen data problems change a number you would act on:
 
 1. **Payment status contradicts the amounts.** 9,056 rows say paid with nothing
-   paid and 9,004 say outstanding but are paid in full, so status filtering
-   reports 72.5 million collected instead of 183.6 million.
+   paid and 9,004 say outstanding but are paid in full, so a status filter shows
+   72.5 million of the 183.6 million recorded as paid in the billing data. That
+   is an amount in the extract, not confirmed cash received: there is no
+   reliable payment date to prove when the money arrived.
 2. **The billing date is the admission date.** All 136,301 matched rows bill on
    the day of admission, so "revenue in March" means "patients admitted in March".
 3. **Conditions are written two ways.** 37 codes are 20 conditions, and 85.2% of
@@ -44,7 +46,7 @@ rows, 311 orphan billing rows and 92 patient numbers with no patient record.
 ## What I recommend next
 
 1. **Approve the layer and switch on the nightly rebuild.** No new spend, one
-   command, about two minutes at production size.
+   command, about 90 seconds at 499,000 encounters for load, gate and build.
 2. **Decide how transfers count as readmissions.** One clinical meeting; both
    versions are published, so only the headline changes.
 3. **Ask finance for the real payment date.** Their effort, no build cost; until
